@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Get Elements Example</title>
+</head>
+<body>
+
+    <!-- HTML elements -->
+    <h1 id="title">Hello World</h1>
+    <p class="text">Paragraph 1</p>
+    <p class="text">Paragraph 2</p>
+    <button onclick="changeText()">Click Me</button>
+
+    <script>
+        // ===== 1. getElementById =====
+        // This selects a single element using its unique ID
+        let heading = document.getElementById("title");
+        // "document" → represents the whole HTML page
+        // "getElementById" → method to find element by ID
+        // "title" → ID of the element
+        // heading now stores the <h1> element
+
+        console.log(heading); 
+        // Prints the <h1> element in console
+
+
+        // ===== 2. getElementsByClassName =====
+        // Selects all elements with the same class name
+        let paragraphs = document.getElementsByClassName("text");
+        // Returns a collection (array-like object)
+
+        console.log(paragraphs);
+        // Shows all <p> elements with class "text"
+
+        console.log(paragraphs[0]);
+        // Access first paragraph (index starts from 0)
+
+
+        // ===== 3. getElementsByTagName =====
+        // Selects all elements by tag name
+        let allParagraphs = document.getElementsByTagName("p");
+        // Returns all <p> elements in the page
+
+        console.log(allParagraphs);
+
+
+        // ===== 4. querySelector =====
+        // Selects FIRST matching element using CSS selector
+        let firstPara = document.querySelector(".text");
+        // ".text" → class selector
+        // Returns only the first matching element
+
+        console.log(firstPara);
+
+
+        // ===== 5. querySelectorAll =====
+        // Selects ALL matching elements using CSS selector
+        let allTextParas = document.querySelectorAll(".text");
+        // Returns a NodeList (similar to array)
+
+        console.log(allTextParas);
+
+
+        // ===== Function Example =====
+        function changeText() {
+            // Change text of heading when button is clicked
+            heading.innerHTML = "Yaswanthinfotech!";
+            // innerHTML → changes content inside element
+        }
+    </script>
+
+</body>
+</html>

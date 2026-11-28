@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Yaswanthinfotech</title>
+<link rel="icon" href="Yaswanthinnfotech_CEO.jpeg">
+
+<!-- ICONS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+/* GLOBAL */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#020617,#0f172a);
+  color: white;
+}
+
+/* NAV */
+nav {
+  background: rgba(0,0,0,0.7);
+  padding: 15px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+}
+nav a {
+  margin: 0 15px;
+  color: #00ffcc;
+  text-decoration: none;
+}
+
+/* SECTIONS */
+section {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+/* PROFILE */
+.home img {
+  width:150px;
+  height:150px;
+  border-radius:10px;
+  object-fit:cover;
+  border:3px solid #00ffcc;
+}
+
+/* GRID */
+.products-grid, .testimonials-grid, .results-grid {
+  display:grid;
+  gap:20px;
+}
+@media(min-width:600px){
+  .products-grid, .testimonials-grid, .results-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+@media(min-width:900px){
+  .products-grid, .testimonials-grid, .results-grid {
+    grid-template-columns:repeat(3,1fr);
+  }
+}
+
+/* CARD */
+.product, .testimonial, .result-card {
+  background:#1c1c1c;
+  padding:20px;
+  border-radius:12px;
+}
+
+/* BUTTON */
+.btn {
+  display:inline-block;
+  padding:10px 15px;
+  background:#00ffcc;
+  color:black;
+  border-radius:8px;
+  text-decoration:none;
+  margin-top:10px;
+}
+
+/* TESTIMONIAL */
+.reviewer {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.reviewer img {
+  width:45px;
+  height:45px;
+  border-radius:50%;
+}
+
+/* STARS */
+.stars { color: gold; }
+
+/* STATS */
+.stats {
+  display:grid;
+  gap:20px;
+}
+@media(min-width:600px){
+  .stats { grid-template-columns:repeat(3,1fr); }
+}
+.stat {
+  background:#1c1c1c;
+  padding:20px;
+  border-radius:10px;
+}
+.stat h2 { color:#00ffcc; }
+
+/* FOOTER */
+footer {
+  background:#020617;
+  padding:30px;
+}
+.contact-links a {
+  margin:10px;
+  font-size:20px;
+  color:white;
+}
+
+/* STICKY BUTTON */
+.sticky-buy {
+  position:fixed;
+  bottom:15px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#00ffcc;
+  padding:15px;
+  border-radius:10px;
+  text-decoration:none;
+  color:black;
+  font-weight:bold;
+}
+.products-grid {
+    margin-left: 20%;
+}
+.results-grid {
+    margin-left: 20%;
+}
+.testimonials-grid {
+    margin-left: 0.5%;
+}
+footer {
+    text-align: center;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home">Home</a>
+  <a href="product.html">Products</a>
+  <a href="#testimonials">Reviews</a>
+  <a href="#results">Results</a>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="home">
+  <img src="Yaswanthinnfotech_CEO.jpeg">
+  <h1>🚀 Yaswanthinfotech</h1>
+  <p>Learn • Build • Earn • Grow</p>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+<h2>🔥 Products</h2>
+
+<div class="products-grid">
+
+<div class="product">
+  <h3>AI Prompt Mastery</h3>
+  <img src="Digital Product.png" style="width: 250px;height: 250px;">
+  <p>₹199</p>
+  <a class="btn" href="product.html">View Details</a>
+</div>
+
+<div class="product">
+  <h3>Digital Growth Blueprint</h3>
+  <img src="DIGITAL PRODUCTS GUIDE.png" style="width: 250px;height: 250px;">
+  <p>₹149</p>
+  <a class="btn" href="product.html">View Details</a>
+</div>
+
+</div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+<h2>⭐ Reviews</h2>
+
+<div class="testimonials-grid">
+
+<div class="testimonial">
+  <div class="reviewer">
+    <img src="Rahul.jpeg">
+    <strong>Rahul</strong>
+  </div>
+  <div class="stars">★★★★★</div>
+  <p>“AI Prompt Mastery is worth the price alone”
+I was mainly interested in the AI Prompt Mastery to optimize my workflow. Yaswanthinfotech provides a PDF of 500+ prompts that is worth the entry price. The Grow Instagram Followers 2k+ methods are solid (specifically the "share to stories" loops), but I felt the Digital Growth Blueprint was too focused on Instagram and lacked TikTok/YT Shorts strategy. However, for a comprehensive AI + IG product, it’s a 9/10. The dashboard layout is clean and easy to navigate.
+
+</p>
+</div>
+
+<div class="testimonial">
+  <div class="reviewer">
+    <img src="sneha.jpeg">
+    <strong>Sneha</strong>
+  </div>
+  <div class="stars">★★★★★</div>
+  <p>I purchased the Digital Growth Blueprint bundle primarily for the Instagram guide. I was skeptical about the "Grow Instagram Followers 2k+" claim, but within 3 weeks of implementing their specific hashtag strategy and reel timing method, I gained about 1,500 relevant local followers. The AI Prompt Mastery section is decent, though some prompts felt repetitive. The customer support via WhatsApp is responsive. For $47, the ROI is there, but don't expect miracles overnight—you still have to do the manual engagement work. Worth the money for small business owners.</p>
+</div>
+
+<div class="testimonial">
+  <div class="reviewer">
+    <img src="Harish.jpeg">
+    <strong>Harish</strong>
+  </div>
+  <div class="stars">★★★★★</div>
+  <p>AI tools, including text and image generators, are heavily used to create high-converting sales pages and marketing materials quickly..</p>
+</div>
+
+<div class="testimonial">
+  <div class="reviewer">
+    <img src="Priyanka chowdary.jpeg">
+    <strong>Priyanka Chowdary</strong>
+  </div>
+  <div class="stars">★★★★★</div>
+  <p>Actually delivers on the 2k promise (if you follow it)”.I've wasted money on countless e-books, so I was ready to be scammed by the Yaswanthinfotech Grow Instagram Followers course. I was wrong. The Digital Growth Blueprint breaks down the algorithm in a way that is stupidly simple. I hit the 2k+ mark exactly on day 26. The AI Prompt Mastery helped me write captions 10x faster. My only gripe is that the video audio quality in module 3 is a little low, but the content itself is gold..</p>
+</div>
+
+<div class="testimonial">
+  <div class="reviewer">
+    <img src="Sunil.jpeg">
+    <strong>Sunil</strong>
+  </div>
+  <div class="stars">★★★★★</div>
+  <p>Great for beginners, light on advanced tactics”
+The AI Prompt Mastery was the main reason I signed up. It taught me how to stop writing generic "write a caption" prompts and start using structured inputs, which saved me hours. However, the Grow Instagram Followers 2k+ strategy is very 2024-specific; Reels are dying down for carousels now, and I wish they’d update the module faster. The Digital Growth Blueprint is a good checklist, but you can find most of this info on YouTube for free. You’re paying for the convenience of having it all in one organized portal.</p>
+</div>
+
+<div class="testimonial">
+  <div class="reviewer">
+    <img src="sunitha.jpeg">
+    <strong>sunitha</strong>
+  </div>
+  <div class="stars">★★★★</div>
+  <p>“AI Prompt Mastery is the hidden gem here”
+I bought the bundle for the Instagram growth, but I stayed for the AI Prompt Mastery. The section on using AI to repurpose one blog post into 10 tweets, 3 LI posts, and 5 IG captions is brilliant. Regarding the 2k+ followers, I am only 2 weeks in and sitting at +850 followers, so it seems legit. The Digital Growth Blueprint helps connect the dots between SEO and social signals. Highly recommend the Saturday live Q&As they offer with the purchase..</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+<h2>📈 Results</h2>
+
+<div class="results-grid">
+
+<div class="result-card">
+  <p>Earned ₹5000 in first month</p>
+  <img src="result1.jpeg">
+</div>
+
+<div class="result-card">
+  <p>Grew Instagram to 2K followers</p>
+  <img src="result2.jpeg">
+</div>
+
+</div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+
+<div class="stat">
+<h2>100+</h2>
+<p>Students</p>
+</div>
+
+<div class="stat">
+<h2>50+</h2>
+<p>Sales</p>
+</div>
+
+<div class="stat">
+<h2>₹25K+</h2>
+<p>Earnings</p>
+</div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+<h3>Contact</h3>
+
+<div class="contact-links">
+<a href="https://wa.me/918125807927"><i class="fab fa-whatsapp"></i></a>
+<a href="mailto:yaswanthinfotech@gmail.com"><i class="fas fa-envelope"></i></a>
+<a href="https://instagram.com/yaswanthinfotech.in"><i class="fab fa-instagram"></i></a>
+<a href="https://linkedin.com/in/korivi-yaswanth-55277a2b1"><i class="fab fa-linkedin"></i></a>
+</div>
+
+<p>© 2026 Yaswanthinfotech</p>
+
+</footer>
+
+<!-- STICKY BUY -->
+<a class="sticky-buy"
+href="upi://pay?pa=koriviyaswanth4@oksbi&pn=Korivi%20Yaswanth&cu=INR">
+Buy Now ₹199
+</a>
+<br><br><br><br><br>
+</body>
+</html>
+
+
