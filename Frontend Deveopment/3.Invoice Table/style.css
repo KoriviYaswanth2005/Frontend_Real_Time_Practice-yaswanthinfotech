@@ -1,0 +1,199 @@
+/* Removes default spacing from all elements */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* Styles the complete webpage */
+body {
+    font-family: Arial, sans-serif;
+    /* Sets the font */
+
+    background-color: #f2f2f2;
+    /* Gives the page a light background */
+
+    padding: 30px;
+    /* Adds space around the invoice */
+}
+
+
+/* Styles the main invoice box */
+.invoice {
+    width: 700px;
+    /* Sets invoice width */
+
+    max-width: 100%;
+    /* Prevents overflow on small screens */
+
+    margin: auto;
+    /* Centers the invoice */
+
+    background-color: white;
+    /* Gives the invoice a white background */
+
+    padding: 30px;
+    /* Adds inside spacing */
+
+    border: 1px solid #ddd;
+    /* Adds a light border */
+
+    border-radius: 10px;
+    /* Rounds the corners */
+
+    box-shadow: 0 3px 10px #ccc;
+    /* Adds a simple shadow */
+}
+
+
+/* Styles the restaurant name */
+h1 {
+    text-align: center;
+    /* Centers the restaurant name */
+
+    color: #b30000;
+    /* Gives the name a dark red color */
+
+    margin-bottom: 5px;
+    /* Adds space below the heading */
+}
+
+
+/* Styles normal paragraphs */
+.invoice > p {
+    text-align: center;
+    /* Centers the restaurant information */
+
+    margin-bottom: 10px;
+    /* Adds bottom spacing */
+}
+
+
+/* Styles the INVOICE heading */
+h2 {
+    text-align: center;
+    /* Centers the heading */
+
+    margin: 20px 0;
+    /* Adds top and bottom spacing */
+
+    color: #b30000;
+    /* Dark red color */
+}
+
+
+/* Styles customer details heading */
+h3 {
+    margin-top: 20px;
+    /* Adds space above the heading */
+
+    margin-bottom: 10px;
+    /* Adds space below the heading */
+}
+
+
+/* Styles the invoice table */
+table {
+    width: 100%;
+    /* Makes the table use the full invoice width */
+
+    border-collapse: collapse;
+    /* Removes double borders */
+
+    margin-top: 20px;
+    /* Adds space above the table */
+}
+
+
+/* Styles table headings and cells */
+th,
+td {
+    border: 1px solid #ccc;
+    /* Adds borders */
+
+    padding: 12px;
+    /* Adds space inside cells */
+
+    text-align: center;
+    /* Centers the text */
+}
+
+
+/* Styles the table heading */
+th {
+    background-color: #b30000;
+    /* Dark red background */
+
+    color: white;
+    /* White heading text */
+}
+
+
+/* Adds a light background when the mouse moves over a row */
+tr:hover {
+    background-color: #fff0f0;
+}
+
+
+/* Styles the total section */
+.total {
+    width: 250px;
+    /* Sets the width of the total box */
+
+    margin-left: auto;
+    /* Moves the box to the right */
+
+    margin-top: 20px;
+    /* Adds space above the total section */
+}
+
+
+/* Styles each total paragraph */
+.total p {
+    padding: 6px;
+    /* Adds inside spacing */
+
+    text-align: right;
+    /* Aligns amount to the right */
+}
+
+
+/* Styles the final thank-you message */
+.thanks {
+    color: #b30000;
+    /* Dark red text */
+
+    font-weight: bold;
+    /* Makes text bold */
+
+    font-size: 18px;
+    /* Increases text size */
+
+    margin-top: 20px;
+    /* Adds space above message */
+}
+
+
+/* Responsive design for mobile screens */
+@media (max-width: 600px) {
+
+    body {
+        padding: 10px;
+        /* Reduces page spacing on mobile */
+    }
+
+    .invoice {
+        padding: 15px;
+        /* Reduces invoice padding */
+    }
+
+    th,
+    td {
+        padding: 8px 4px;
+        /* Makes table cells smaller */
+        
+        font-size: 12px;
+        /* Makes text smaller */
+    }
+}

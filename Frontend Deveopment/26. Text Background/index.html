@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<!-- Declares that this is an HTML5 document -->
+
+<html lang="en">
+<!-- Root HTML element.
+     lang="en" tells the browser that the page language is English -->
+
+
+<head>
+<!-- Starts the head section of the HTML document -->
+
+
+<meta charset="UTF-8">
+<!-- Sets the character encoding to UTF-8.
+     It supports characters, symbols, emojis, etc. -->
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Makes the webpage responsive.
+     width=device-width makes the page fit the device screen.
+     initial-scale=1.0 sets the initial zoom level to normal -->
+
+
+<title>Text + Background Animation</title>
+<!-- Sets the title displayed in the browser tab -->
+
+
+<style>
+<!-- Starts the CSS section -->
+
+
+/* =================================================
+   FULL SCREEN BACKGROUND
+   ================================================= */
+
+body {
+    /* Selects the <body> element */
+
+    margin: 0;
+    /* Removes the browser's default margin */
+
+    height: 100vh;
+    /* Makes the body 100% of the browser window height.
+       vh means viewport height.
+       100vh = full screen height */
+
+    overflow: hidden;
+    /* Hides anything that goes outside the screen.
+       It also prevents scrollbars from appearing */
+}
+
+
+/* =================================================
+   BACKGROUND IMAGE ANIMATION
+   ================================================= */
+
+.bg {
+    /* Selects the element whose class is "bg" */
+
+    position: absolute;
+    /* Allows the background element to be positioned freely.
+       It is removed from the normal document flow */
+
+    width: 200%;
+    /* Makes the background element twice as wide
+       as the screen.
+       
+       100% = normal screen width
+       200% = twice the screen width
+       
+       The extra width allows the background to slide */
+
+    height: 100vh;
+    /* Makes the background as tall as the full screen */
+
+    background-image: url("https://images.unsplash.com/photo-1506744038136-46273834b3fb");
+    /* Sets the image as the background */
+
+    background-size: cover;
+    /* Makes the background image cover the entire .bg element.
+       The image may be cropped slightly to fill the area */
+
+    background-position: center;
+    /* Positions the background image in the center */
+
+    animation: moveBG 10s linear infinite;
+    /* Applies the moveBG animation.
+       
+       moveBG = animation name
+       10s = animation takes 10 seconds
+       linear = moves at a constant speed
+       infinite = repeats forever */
+}
+
+
+/* =================================================
+   TEXT OVERLAY
+   ================================================= */
+
+.text {
+    /* Selects the element whose class is "text" */
+
+    position: absolute;
+    /* Allows the text to be positioned freely */
+
+    top: 50%;
+    /* Places the top edge of the text at 50%
+       of the screen height */
+
+    left: 50%;
+    /* Places the left edge of the text at 50%
+       of the screen width */
+
+    transform: translate(-50%, -50%);
+    /* Moves the text backward by half of its own
+       width and height.
+       
+       This makes the actual text perfectly centered */
+
+    color: white;
+    /* Makes the text color white */
+
+    font-size: 60px;
+    /* Sets the text size to 60 pixels */
+
+    font-weight: bold;
+    /* Makes the text thick/bold */
+
+    font-family: Arial, sans-serif;
+    /* Uses Arial as the font.
+       If Arial is unavailable, a sans-serif font is used */
+
+    text-shadow: 2px 2px 10px black;
+    /* Adds a shadow around the text.
+       
+       2px = horizontal shadow position
+       2px = vertical shadow position
+       10px = blur amount
+       black = shadow color
+       
+       This makes the WELCOME text easier to see */
+}
+
+
+/* =================================================
+   BACKGROUND ANIMATION KEYFRAMES
+   ================================================= */
+
+@keyframes moveBG {
+    /* Creates an animation called "moveBG".
+       This name matches:
+       
+       animation: moveBG 10s linear infinite;
+       
+       above */
+
+
+    0% {
+        /* 0% means the beginning of the animation */
+
+        transform: translateX(0);
+        /* Starts the background at its original position.
+           No horizontal movement occurs here */
+    }
+
+
+    100% {
+        /* 100% means the end of the animation */
+
+        transform: translateX(-50%);
+        /* Moves the background 50% of its own width to the left.
+           
+           Because .bg has width: 200%,
+           moving it by -50% creates the sliding effect */
+    }
+}
+
+
+/* End of the moveBG animation */
+
+
+</style>
+<!-- Ends the CSS section -->
+
+
+</head>
+<!-- Ends the head section -->
+
+
+<body>
+<!-- Starts the visible content of the webpage -->
+
+
+<div class="bg"></div>
+<!-- Creates an empty div with class="bg".
+     
+     The div itself has no text or image.
+     CSS gives it the background image and animation.
+     
+     class="bg" connects this HTML element to:
+     
+     .bg {
+         ...
+     }
+     
+     in the CSS -->
+
+
+<div class="text">WELCOME</div>
+<!-- Creates a div containing the word "WELCOME".
+     
+     class="text" connects this element to the
+     .text CSS rules.
+     
+     The CSS positions the word in the center
+     of the screen and gives it styling -->
+
+
+</body>
+<!-- Ends the body section -->
+
+
+</html>
+<!-- Ends the HTML document -->

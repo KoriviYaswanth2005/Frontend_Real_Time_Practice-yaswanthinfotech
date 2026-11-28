@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<!-- Tells the browser that this document is an HTML5 document -->
+
+<html lang="en">
+<!-- Starts the HTML document.
+     lang="en" tells the browser that the page is written in English -->
+
+<head>
+<!-- Starts the head section.
+     The head contains information about the webpage that is not
+     directly displayed inside the webpage -->
+
+    <meta charset="UTF-8">
+    <!-- Defines the character encoding as UTF-8.
+         This allows characters, symbols, emojis, etc. to display correctly -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Makes the webpage responsive.
+         width=device-width means the page width matches the device width.
+         initial-scale=1.0 means the page starts at normal zoom -->
+
+    <title>Background Animation</title>
+    <!-- Sets the title of the webpage.
+         This text appears on the browser tab -->
+
+
+    <style>
+    /* Starts the CSS section.
+       CSS is used to control the appearance and animation of the webpage */
+
+
+        /* =================================================
+           BODY STYLING
+           ================================================= */
+
+        body {
+        /* Selects the <body> element.
+           All visible webpage content is inside the body */
+
+            margin: 0;
+            /* Removes the browser's default margin.
+               Without this, there may be empty space around the page */
+
+            height: 100vh;
+            /* Sets the body height to 100vh.
+               100vh means 100% of the browser window's height */
+
+            overflow: hidden;
+            /* Hides anything that goes outside the screen.
+               It also prevents scrollbars from appearing */
+        }
+
+
+        /* =================================================
+           BACKGROUND CONTAINER
+           ================================================= */
+
+        .bg {
+        /* Selects the HTML element whose class is "bg".
+           In this program, the div has class="bg" */
+
+            position: absolute;
+            /* Allows the element to be positioned freely.
+               It is removed from the normal document layout */
+
+            width: 200%;
+            /* Makes the background container twice as wide
+               as the screen.
+               
+               100% = screen width
+               200% = two times the screen width
+               
+               This extra width gives the animation space
+               to move the background horizontally */
+
+            height: 100vh;
+            /* Makes the background container as tall
+               as the entire browser window */
+
+            background-image: url(Image_Overlay.jpeg);
+            /* Sets "Transistion.jpeg" as the background image.
+               The image file must be available in the correct location */
+
+            background-size: cover;
+            /* Makes the image cover the entire .bg element.
+               The image may be cropped slightly so there are
+               no empty spaces */
+
+            background-position: center;
+            /* Places the background image in the center
+               of the .bg element */
+
+            animation: moveBG 10s linear infinite;
+            /* Starts the CSS animation.
+               
+               moveBG  = name of the animation
+               10s     = animation takes 10 seconds
+               linear  = animation moves at a constant speed
+               infinite = animation repeats forever */
+        }
+
+
+        /* =================================================
+           ANIMATION STEPS
+           ================================================= */
+
+        @keyframes moveBG {
+        /* Creates an animation called "moveBG".
+           The animation controls how the background moves */
+
+
+            0% {
+            /* 0% means the beginning of the animation */
+
+                transform: translateX(0);
+                /* Moves the .bg element horizontally.
+                   
+                   translateX(0) means:
+                   Start at the original position.
+                   
+                   There is no horizontal movement at the beginning */
+            }
+
+
+            100% {
+            /* 100% means the end of the animation */
+
+                transform: translateX(-50%);
+                /* Moves the .bg element to the left by 50%
+                   of its own width.
+                   
+                   Because the .bg width is 200%, moving it
+                   by -50% creates the horizontal movement effect */
+            }
+
+        }
+        /* End of @keyframes moveBG */
+
+
+    </style>
+    <!-- End of the CSS section -->
+
+</head>
+<!-- End of the head section -->
+
+
+<body>
+<!-- Starts the visible webpage content -->
+
+
+    <div class="bg"></div>
+    <!-- Creates an empty div with the class "bg".
+         
+         The div itself contains no text or image.
+         CSS gives it the background image and animation.
+         
+         class="bg" connects this HTML element to:
+         
+         .bg {
+             ...
+         }
+         
+         in the CSS -->
+
+
+</body>
+<!-- End of the body section -->
+
+
+</html>
+<!-- End of the HTML document -->

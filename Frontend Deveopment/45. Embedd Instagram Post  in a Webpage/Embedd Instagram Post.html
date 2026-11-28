@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!-- HTML5 document -->
+
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Instagram Grid Animation</title>
+
+<style>
+
+/* ===== BACKGROUND ===== */
+body {
+  margin: 0;
+  font-family: Arial;
+
+  background: linear-gradient(-45deg, #111, #222, #333);
+  /* Dark animated background base */
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+
+/* ===== GRID LAYOUT ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 30px;
+  padding: 30px;
+
+  animation: fadeIn 1.5s ease-in-out;
+  /* Smooth page load animation */
+}
+
+/* Fade animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ===== INSTAGRAM BOX ===== */
+.post {
+  background: white;
+  border-radius: 15px;
+  padding: 10px;
+
+  transition: 0.4s;
+  /* Smooth hover effect */
+}
+
+/* Hover animation */
+.post:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 30px rgba(255,255,255,0.2);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ===== GRID CONTAINER ===== -->
+<div class="grid">
+
+  <!-- ===== YOUR INSTAGRAM POST ===== -->
+  <div class="post">
+
+    <!-- Instagram embed -->
+    <blockquote class="instagram-media"
+      data-instgrm-captioned
+      data-instgrm-permalink="https://www.instagram.com/p/DVfdRXtEys9/"
+      data-instgrm-version="14"
+      style="margin:auto;">
+    </blockquote>
+
+  </div>
+<br><br><br><br><br><br>
+</div>
+
+<!-- Instagram script (must be last) -->
+<script async src="https://www.instagram.com/embed.js"></script>
+
+</body>
+</html>

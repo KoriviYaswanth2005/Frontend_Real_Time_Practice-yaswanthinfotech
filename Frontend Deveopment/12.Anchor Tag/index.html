@@ -1,0 +1,553 @@
+
+<!DOCTYPE html>
+<!-- Tells the browser that this is an HTML5 document -->
+
+<html lang="en">
+<!-- Starts the HTML document and sets English as the language -->
+
+<head>
+
+    <!-- Defines the character encoding -->
+    <meta charset="UTF-8">
+
+    <!-- Makes the webpage responsive on mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Browser tab title -->
+    <title>Anusha Biryani Paradise - Anchor Examples</title>
+
+
+    <style>
+
+        /* Styles the complete webpage */
+        body {
+            font-family: Arial, sans-serif;
+            /* Sets the font */
+
+            background-color: #fff3e0;
+            /* Gives the page a light food-style background */
+
+            margin: 0;
+            /* Removes default browser margin */
+
+            padding: 30px;
+            /* Adds space around the webpage */
+        }
+
+
+        /* Main restaurant heading */
+        h1 {
+            text-align: center;
+            /* Centers the heading */
+
+            color: darkred;
+            /* Gives the restaurant name a dark-red color */
+        }
+
+
+        /* Creates a white box for each example */
+        .example {
+            background-color: white;
+            /* Makes the example box white */
+
+            padding: 20px;
+            /* Adds space inside the box */
+
+            margin: 20px auto;
+            /* Adds space around the box and centers it */
+
+            max-width: 600px;
+            /* Limits the width of the box */
+
+            border-radius: 10px;
+            /* Creates rounded corners */
+
+            box-shadow: 0 0 8px #ccc;
+            /* Adds a soft shadow */
+        }
+
+
+        /* Styles normal anchor links */
+        a {
+            color: darkred;
+            /* Makes links dark red */
+
+            text-decoration: none;
+            /* Removes the default underline */
+        }
+
+
+        /* Changes the link when the mouse moves over it */
+        a:hover {
+            color: orange;
+            /* Changes the link color to orange */
+
+            text-decoration: underline;
+            /* Adds an underline */
+        }
+
+
+        /* Creates a button-style anchor */
+        .button-link {
+            display: inline-block;
+            /* Allows padding to work like a button */
+
+            background-color: darkred;
+            /* Sets dark-red background */
+
+            color: white;
+            /* Makes button text white */
+
+            padding: 10px 20px;
+            /* Adds space inside the button */
+
+            border-radius: 5px;
+            /* Rounds the button corners */
+        }
+
+
+        /* Button hover effect */
+        .button-link:hover {
+            background-color: orange;
+            /* Changes button background on hover */
+
+            color: white;
+            /* Keeps the text white */
+
+            text-decoration: none;
+            /* Removes underline */
+        }
+
+
+        /* Navigation links */
+        .nav a {
+            margin-right: 20px;
+            /* Adds space between navigation links */
+        }
+
+
+        /* Food menu links */
+        .food-link {
+            display: block;
+            /* Places each food link on a separate line */
+
+            padding: 8px;
+            /* Adds space around the food link */
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- Main restaurant heading -->
+    <h1>🍗 Anusha Biryani Paradise</h1>
+
+
+    <!-- Small restaurant description -->
+    <p style="text-align:center;">
+        Authentic Taste • Delicious Biryani • Happy Moments ❤️
+    </p>
+
+
+    <!-- ================================================= -->
+    <!-- EXAMPLE 1 - BASIC RESTAURANT LINK -->
+    <!-- ================================================= -->
+
+    <div class="example">
+
+        <h2>1. Restaurant Website Link</h2>
+        <!-- Heading for the first example -->
+
+
+        <a href="Restaurant_page.html">
+            Visit Anusha Biryani Paradise
+        </a>
+        <!--
+            <a> creates an anchor/link.
+
+            href="index.html"
+            tells the browser which page to open.
+
+            Clicking the text opens index.html.
+        -->
+
+    </div>
+
+
+
+    <!-- ================================================= -->
+    <!-- EXAMPLE 2 - OPEN MENU IN NEW TAB -->
+    <!-- ================================================= -->
+
+    <div class="example">
+
+        <h2>2. Open Menu in New Tab</h2>
+
+
+        <a
+            href="Food_menu.html"
+            target="_blank"
+        >
+            🍛 Open Food Menu
+        </a>
+
+        <!--
+            href="menu.html"
+            opens the restaurant menu page.
+
+            target="_blank"
+            opens the page in a new browser tab.
+        -->
+
+    </div>
+
+
+
+    <!-- ================================================= -->
+    <!-- EXAMPLE 3 - EMAIL LINK -->
+    <!-- ================================================= -->
+
+    <div class="example">
+
+        <h2>3. Email Us</h2>
+
+
+        <a href="mailto:anushabiryaniparadise@gmail.com">
+            📧 Send Us an Email
+        </a>
+
+        <!--
+            mailto:
+            opens the user's email application.
+
+            The email address after mailto:
+            is the restaurant email address.
+        -->
+
+    </div>
+
+
+
+    <!-- ================================================= -->
+    <!-- EXAMPLE 4 - PHONE LINK -->
+    <!-- ================================================= -->
+
+    <div class="example">
+
+        <h2>4. Call Restaurant</h2>
+
+
+        <a href="tel:+911234567890">
+            📞 Call Anusha Biryani Paradise
+        </a>
+
+        <!--
+            tel:
+            creates a telephone link.
+
+            On supported mobile devices,
+            clicking the link can open the
+            phone calling application.
+
+            Replace the number with
+            the restaurant's actual number.
+        -->
+
+    </div>
+
+
+
+    <!-- ================================================= -->
+    <!-- EXAMPLE 5 - DOWNLOAD MENU -->
+    <!-- ================================================= -->
+
+    <div class="example">
+
+        <h2>5. Download Menu</h2>
+
+
+        <a href="menu.pdf" download>
+            📥 Download Restaurant Menu
+        </a>
+
+        <!--
+            href="menu.pdf"
+            points to the restaurant menu PDF.
+
+            download
+            tells the browser to download
+            the file instead of opening it normally.
+
+            Keep menu.pdf in the same folder
+            as this HTML file.
+        -->
+
+    </div>
+
+
+
+    <!-- ================================================= -->
+    <!-- EXAMPLE 6 - ABOUT RESTAURANT -->
+    <!-- ================================================= -->
+
+    <div class="example">
+
+        <h2>6. About Us</h2>
+
+
+        <a href="about.html">
+            👨‍🍳 About Anusha Biryani Paradise
+        </a>
+
+        <!--
+            about.html is another webpage.
+
+            Clicking the link opens
+            the restaurant About page.
+        -->
+
+    </div>
+
+
+
+    <!-- ================================================= -->
+    <!-- EXAMPLE 7 - JUMP TO CONTACT -->
+    <!-- ================================================= -->
+
+    <div class="example">
+
+        <h2>7. Jump to Contact</h2>
+
+
+        <a href="#contact">
+            📍 Go to Contact Section
+        </a>
+
+        <!--
+            #contact points to an HTML element
+            whose id is "contact".
+
+            Clicking this link moves the page
+            to that section.
+        -->
+
+    </div>
+
+
+
+    <!-- ================================================= -->
+    <!-- CONTACT SECTION -->
+    <!-- ================================================= -->
+
+    <div class="example">
+
+        <h2 id="contact">
+            📞 Contact Anusha Biryani Paradise
+        </h2>
+
+        <!--
+            id="contact"
+            creates the destination for:
+
+            href="#contact"
+        -->
+
+
+        <p>
+            Visit us and enjoy delicious biryani!
+        </p>
+
+    </div>
+
+
+
+    <!-- ================================================= -->
+    <!-- EXAMPLE 8 - NAVIGATION MENU -->
+    <!-- ================================================= -->
+
+    <div class="example nav">
+
+        <h2>8. Restaurant Navigation</h2>
+
+
+        <a href="index.html">
+            Home
+        </a>
+        <!-- Link to the Home page -->
+
+
+        <a href="menu.html">
+            Menu
+        </a>
+        <!-- Link to the Food Menu page -->
+
+
+        <a href="about.html">
+            About
+        </a>
+        <!-- Link to the About page -->
+
+
+        <a href="contact.html">
+            Contact
+        </a>
+        <!-- Link to the Contact page -->
+
+    </div>
+
+
+
+    <!-- ================================================= -->
+    <!-- EXAMPLE 9 - FOOD MENU LINKS -->
+    <!-- ================================================= -->
+
+    <div class="example">
+
+        <h2>9. Food Items</h2>
+
+
+        <a
+            href="chicken-biryani.html"
+            class="food-link"
+        >
+            🍗 Chicken Biryani
+        </a>
+        <!-- Link to Chicken Biryani page -->
+
+
+        <a
+            href="mutton-biryani.html"
+            class="food-link"
+        >
+            🍖 Mutton Biryani
+        </a>
+        <!-- Link to Mutton Biryani page -->
+
+
+        <a
+            href="veg-biryani.html"
+            class="food-link"
+        >
+            🥗 Veg Biryani
+        </a>
+        <!-- Link to Veg Biryani page -->
+
+
+        <a
+            href="chicken-65.html"
+            class="food-link"
+        >
+            🍗 Chicken 65
+        </a>
+        <!-- Link to Chicken 65 page -->
+
+    </div>
+
+
+
+    <!-- ================================================= -->
+    <!-- EXAMPLE 10 - BUTTON STYLE LINK -->
+    <!-- ================================================= -->
+
+    <div class="example">
+
+        <h2>10. Order Now Button</h2>
+
+
+        <a
+            href="order.html"
+            class="button-link"
+        >
+            🍛 Order Now
+        </a>
+
+        <!--
+            href="order.html"
+            opens the restaurant order page.
+
+            class="button-link"
+            applies the CSS button design.
+
+            The anchor now looks like
+            a normal website button.
+        -->
+
+    </div>
+
+
+
+    <!-- ================================================= -->
+    <!-- EXAMPLE 11 - IMAGE AS A LINK -->
+    <!-- ================================================= -->
+
+    <div class="example">
+
+        <h2>11. Biryani Image as a Link</h2>
+
+
+        <a href="menu.html">
+
+            <img
+                src="biryani.jpeg"
+                alt="Delicious Chicken Biryani"
+                width="200"
+            >
+
+        </a>
+
+        <!--
+            The image is placed inside <a>.
+
+            Clicking the image opens menu.html.
+
+            src="biryani.jpg"
+            specifies the image file.
+
+            alt provides alternative text
+            if the image cannot be displayed.
+
+            width="200"
+            sets the image width to 200 pixels.
+        -->
+
+    </div>
+
+
+
+    <!-- ================================================= -->
+    <!-- EXAMPLE 12 - WHATSAPP LINK -->
+    <!-- ================================================= -->
+
+    <div class="example">
+
+        <h2>12. WhatsApp Order</h2>
+
+
+        <a href="https://wa.me/911234567890">
+            💬 Order on WhatsApp
+        </a>
+
+        <!--
+            wa.me creates a WhatsApp chat link.
+
+            Replace 911234567890 with
+            the restaurant's actual WhatsApp number.
+
+            Clicking the link opens WhatsApp
+            on supported devices.
+        -->
+
+    </div>
+
+
+
+</body>
+<!-- Ends the visible webpage -->
+
+
+</html>
+<!-- Ends the HTML document -->
+```

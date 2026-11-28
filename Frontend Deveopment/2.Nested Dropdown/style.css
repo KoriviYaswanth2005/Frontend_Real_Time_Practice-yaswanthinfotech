@@ -1,0 +1,340 @@
+/*
+    This CSS file is used
+    to design our restaurant website.
+*/
+
+
+* {
+    /* Selects all HTML elements */
+
+    margin: 0;
+    /* Removes default outside space */
+
+    padding: 0;
+    /* Removes default inside space */
+
+    box-sizing: border-box;
+    /* Makes width and height easier to control */
+}
+
+
+/* =========================
+   NAVIGATION BAR
+========================= */
+
+nav {
+
+    background-color: #8b0000;
+    /* Dark red background */
+
+    height: 70px;
+    /* Navigation bar height */
+
+    display: flex;
+    /* Places logo and menu side by side */
+
+    align-items: center;
+    /* Centers items vertically */
+
+    justify-content: space-between;
+    /* Creates space between logo and menu */
+
+    padding: 0 40px;
+    /* Adds left and right space */
+}
+
+
+/* =========================
+   LOGO
+========================= */
+
+.logo {
+
+    color: white;
+    /* Makes restaurant name white */
+
+    font-size: 22px;
+    /* Makes logo text bigger */
+
+    font-weight: bold;
+    /* Makes logo text bold */
+}
+
+
+/* =========================
+   MAIN MENU
+========================= */
+
+nav > ul {
+
+    list-style: none;
+    /* Removes bullet points */
+
+    display: flex;
+    /* Places menu items horizontally */
+}
+
+
+/* =========================
+   MENU ITEMS
+========================= */
+
+nav ul li {
+
+    position: relative;
+    /* Allows dropdowns to position correctly */
+}
+
+
+/* =========================
+   MENU LINKS
+========================= */
+
+nav ul li a {
+
+    display: block;
+    /* Makes the complete link clickable */
+
+    color: white;
+    /* Makes text white */
+
+    text-decoration: none;
+    /* Removes underline */
+
+    padding: 25px 18px;
+    /* Adds space around menu items */
+
+    font-size: 16px;
+    /* Sets text size */
+}
+
+
+/* =========================
+   MENU HOVER
+========================= */
+
+nav ul li a:hover {
+
+    background-color: #ff4500;
+    /* Changes background when mouse moves over link */
+}
+
+
+/* =========================
+   FIRST DROPDOWN
+========================= */
+
+.dropdown-menu {
+
+    display: none;
+    /* Hides dropdown initially */
+
+    position: absolute;
+    /* Positions dropdown relative to Menu */
+
+    top: 70px;
+    /* Places dropdown below navigation bar */
+
+    left: 0;
+    /* Starts dropdown from the left */
+
+    background-color: #8b0000;
+    /* Dropdown background */
+
+    width: 200px;
+    /* Sets dropdown width */
+
+    list-style: none;
+    /* Removes bullet points */
+
+    flex-direction: column;
+    /* Places dropdown items vertically */
+
+    z-index: 1000;
+    /* Keeps dropdown above other content */
+}
+
+
+/* =========================
+   SHOW FIRST DROPDOWN
+========================= */
+
+.dropdown:hover .dropdown-menu {
+
+    display: flex;
+    /* Shows dropdown when mouse is over Menu */
+}
+
+
+/* =========================
+   DROPDOWN ITEMS
+========================= */
+
+.dropdown-menu li {
+
+    width: 100%;
+    /* Makes each dropdown item full width */
+}
+
+
+/* =========================
+   DROPDOWN LINKS
+========================= */
+
+.dropdown-menu li a {
+
+    padding: 15px;
+    /* Adds space around dropdown text */
+}
+
+
+/* =========================
+   NESTED SUBMENU
+========================= */
+
+.submenu {
+
+    display: none;
+    /* Hides nested menu initially */
+
+    position: absolute;
+    /* Positions submenu relative to parent */
+
+    left: 200px;
+    /* Places submenu to the right */
+
+    top: 0;
+    /* Aligns submenu with parent item */
+
+    background-color: #8b0000;
+    /* Submenu background */
+
+    width: 200px;
+    /* Sets submenu width */
+
+    list-style: none;
+    /* Removes bullet points */
+
+    flex-direction: column;
+    /* Places submenu items vertically */
+
+    z-index: 1000;
+    /* Keeps submenu above content */
+}
+
+
+/* =========================
+   SHOW NESTED SUBMENU
+========================= */
+
+.dropdown-submenu:hover .submenu {
+
+    display: flex;
+    /* Shows submenu when mouse is over Biryani/Starters/Beverages */
+}
+
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+
+    min-height: 500px;
+    /* Makes the hero section 500px tall */
+
+    background-color: #fff5e6;
+    /* Light background color */
+
+    display: flex;
+    /* Enables flexbox */
+
+    flex-direction: column;
+    /* Places content vertically */
+
+    justify-content: center;
+    /* Centers content vertically */
+
+    align-items: center;
+    /* Centers content horizontally */
+
+    text-align: center;
+    /* Centers text */
+
+    padding: 30px;
+    /* Adds space inside the section */
+}
+
+
+/* =========================
+   HERO HEADING
+========================= */
+
+.hero h1 {
+
+    color: #8b0000;
+    /* Dark red heading */
+
+    font-size: 40px;
+    /* Makes heading large */
+
+    margin-bottom: 15px;
+    /* Adds space below heading */
+}
+
+
+/* =========================
+   HERO PARAGRAPH
+========================= */
+
+.hero p {
+
+    color: #555;
+    /* Makes paragraph gray */
+
+    font-size: 20px;
+    /* Makes paragraph text bigger */
+
+    margin-bottom: 25px;
+    /* Adds space below paragraph */
+}
+
+
+/* =========================
+   ORDER BUTTON
+========================= */
+
+.hero button {
+
+    background-color: #ff4500;
+    /* Orange button */
+
+    color: white;
+    /* White button text */
+
+    border: none;
+    /* Removes default border */
+
+    padding: 14px 30px;
+    /* Adds space inside button */
+
+    border-radius: 8px;
+    /* Makes button corners rounded */
+
+    font-size: 16px;
+    /* Sets button text size */
+
+    cursor: pointer;
+    /* Changes mouse cursor to hand */
+}
+
+
+/* =========================
+   BUTTON HOVER
+========================= */
+
+.hero button:hover {
+
+    background-color: #cc3700;
+    /* Makes button darker when mouse is over it */
+}

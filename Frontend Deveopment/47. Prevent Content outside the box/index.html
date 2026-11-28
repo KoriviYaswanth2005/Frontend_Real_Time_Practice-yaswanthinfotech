@@ -1,0 +1,619 @@
+
+<!DOCTYPE html>
+<!-- Tells the browser that this document uses HTML5. -->
+
+<html lang="en">
+<!-- Starts the HTML document and sets the language to English. -->
+
+
+<head>
+<!-- Starts the head section. -->
+
+
+    <meta charset="UTF-8">
+    <!-- Allows the webpage to display characters correctly. -->
+
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Makes the webpage responsive on different screen sizes. -->
+
+
+    <title>Prevent Content Outside Box</title>
+    <!-- Sets the title displayed in the browser tab. -->
+
+
+    <style>
+    /* ========================================================= */
+    /*                    CSS SECTION                            */
+    /* ========================================================= */
+
+
+        * {
+        /* Selects every element on the webpage. */
+
+            box-sizing: border-box;
+            /* Includes padding and border inside the element's total size. */
+
+        }
+
+
+        body {
+        /* Styles the complete webpage. */
+
+            margin: 0;
+            /* Removes the browser's default margin. */
+
+            padding: 40px 20px;
+            /* Adds space around the webpage content. */
+
+            font-family: Arial, sans-serif;
+            /* Sets Arial as the main font. */
+
+            background: linear-gradient(
+                135deg,
+                #667eea,
+                #764ba2
+            );
+            /* Creates a diagonal purple gradient background. */
+
+            min-height: 100vh;
+            /* Makes the body at least the full height of the screen. */
+
+        }
+
+
+        .container {
+        /* Creates the main webpage container. */
+
+            max-width: 1000px;
+            /* Prevents the container from becoming too wide. */
+
+            margin: auto;
+            /* Centers the container horizontally. */
+
+            padding: 30px;
+            /* Adds space inside the container. */
+
+            background: white;
+            /* Gives the container a white background. */
+
+            border-radius: 20px;
+            /* Rounds the corners of the container. */
+
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            /* Adds a shadow around the container. */
+
+        }
+
+
+        h1 {
+        /* Styles the main heading. */
+
+            text-align: center;
+            /* Centers the heading. */
+
+            color: #333;
+            /* Sets the heading color. */
+
+            margin-top: 0;
+            /* Removes the default top margin. */
+
+        }
+
+
+        .intro {
+        /* Styles the introduction paragraph. */
+
+            text-align: center;
+            /* Centers the paragraph. */
+
+            color: #666;
+            /* Sets the paragraph color. */
+
+            margin-bottom: 30px;
+            /* Adds space below the paragraph. */
+
+        }
+
+
+        .examples {
+        /* Creates the grid containing all examples. */
+
+            display: grid;
+            /* Enables CSS Grid. */
+
+            grid-template-columns: repeat(2, 1fr);
+            /* Creates two equal columns. */
+
+            gap: 25px;
+            /* Adds space between the boxes. */
+
+        }
+
+
+        .example {
+        /* Styles each example card. */
+
+            padding: 20px;
+            /* Adds space inside the card. */
+
+            background: #f8f9ff;
+            /* Gives the card a light background. */
+
+            border: 2px solid #667eea;
+            /* Creates a purple border around the card. */
+
+            border-radius: 15px;
+            /* Rounds the corners. */
+
+        }
+
+
+        .example h2 {
+        /* Styles the heading inside each example. */
+
+            margin-top: 0;
+            /* Removes the default top margin. */
+
+            color: #444;
+            /* Sets the heading color. */
+
+        }
+
+
+        .box {
+        /* Common styling for demonstration boxes. */
+
+            width: 100%;
+            /* Makes the box use the available width. */
+
+            height: 120px;
+            /* Gives the box a fixed height. */
+
+            padding: 15px;
+            /* Adds space inside the box. */
+
+            border: 4px solid #764ba2;
+            /* Creates a purple border. */
+
+            border-radius: 10px;
+            /* Rounds the box corners. */
+
+            background: white;
+            /* Gives the box a white background. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 1. OVERFLOW: HIDDEN                                      */
+        /* ========================================================= */
+
+
+        .hidden {
+        /* Selects the overflow-hidden example. */
+
+            overflow: hidden;
+            /* Hides any content that goes outside the box. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 2. OVERFLOW: AUTO                                        */
+        /* ========================================================= */
+
+
+        .auto {
+        /* Selects the overflow-auto example. */
+
+            overflow: auto;
+            /* Adds scrollbars only when content needs them. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 3. OVERFLOW: SCROLL                                      */
+        /* ========================================================= */
+
+
+        .scroll {
+        /* Selects the overflow-scroll example. */
+
+            overflow: scroll;
+            /* Always displays horizontal and vertical scrollbars. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 4. WORD WRAP                                             */
+        /* ========================================================= */
+
+
+        .wrap {
+        /* Selects the word-wrap example. */
+
+            overflow-wrap: break-word;
+            /* Breaks long words when they cannot fit inside the box. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 5. WORD BREAK                                             */
+        /* ========================================================= */
+
+
+        .break {
+        /* Selects the word-break example. */
+
+            word-break: break-all;
+            /* Breaks long text wherever necessary to prevent overflow. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 6. ELLIPSIS                                               */
+        /* ========================================================= */
+
+
+        .ellipsis {
+        /* Selects the ellipsis example. */
+
+            white-space: nowrap;
+            /* Prevents the text from moving to another line. */
+
+            overflow: hidden;
+            /* Hides the text that does not fit. */
+
+            text-overflow: ellipsis;
+            /* Displays three dots (...) when text is cut off. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 7. VERTICAL SCROLL                                       */
+        /* ========================================================= */
+
+
+        .vertical {
+        /* Selects the vertical-scroll example. */
+
+            overflow-y: auto;
+            /* Allows vertical scrolling when content is too tall. */
+
+            overflow-x: hidden;
+            /* Prevents horizontal overflow. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 8. HORIZONTAL SCROLL                                     */
+        /* ========================================================= */
+
+
+        .horizontal {
+        /* Selects the horizontal-scroll example. */
+
+            overflow-x: auto;
+            /* Allows horizontal scrolling when content is too wide. */
+
+            overflow-y: hidden;
+            /* Prevents vertical overflow. */
+
+            white-space: nowrap;
+            /* Keeps the content on one line. */
+
+        }
+
+
+        @media (max-width: 700px) {
+        /* Starts responsive styling for smaller screens. */
+
+
+            .examples {
+            /* Selects the examples grid. */
+
+                grid-template-columns: 1fr;
+                /* Changes the layout to one column. */
+
+            }
+
+        }
+
+
+        @media (max-width: 500px) {
+        /* Starts responsive styling for mobile screens. */
+
+
+            body {
+            /* Selects the webpage body. */
+
+                padding: 20px 10px;
+                /* Reduces the outer spacing on small screens. */
+
+            }
+
+
+            .container {
+            /* Selects the main container. */
+
+                padding: 20px;
+                /* Reduces the container's inner padding. */
+
+            }
+
+        }
+
+
+    </style>
+    <!-- Ends the CSS section. -->
+
+
+</head>
+<!-- Ends the head section. -->
+
+
+<body>
+<!-- Starts the visible webpage content. -->
+
+
+    <div class="container">
+    <!-- Creates the main webpage container. -->
+
+
+        <h1>
+            📦 Prevent Content Outside a Box
+        </h1>
+        <!-- Displays the main heading. -->
+
+
+        <p class="intro">
+            Learn different CSS techniques to keep content
+            inside a fixed-size box.
+        </p>
+        <!-- Displays an introduction to the examples. -->
+
+
+        <div class="examples">
+        <!-- Starts the examples grid. -->
+
+
+            <div class="example">
+            <!-- Creates the overflow hidden example card. -->
+
+                <h2>
+                    1. Overflow Hidden
+                </h2>
+                <!-- Displays the example title. -->
+
+
+                <div class="box hidden">
+                <!-- Creates a box using overflow: hidden. -->
+
+                    This is a very long piece of content.
+                    The content continues beyond the fixed height
+                    of this box, but overflow hidden prevents the
+                    extra content from appearing outside the box.
+                    This extra content will be hidden.
+                <!-- Demonstrates content being hidden outside the box. -->
+
+                </div>
+                <!-- Ends the hidden overflow box. -->
+
+
+            </div>
+            <!-- Ends the first example card. -->
+
+
+            <div class="example">
+            <!-- Creates the overflow auto example card. -->
+
+                <h2>
+                    2. Overflow Auto
+                </h2>
+                <!-- Displays the example title. -->
+
+
+                <div class="box auto">
+                <!-- Creates a box using overflow: auto. -->
+
+                    This box contains more content than its fixed
+                    height allows. CSS automatically adds a scrollbar
+                    so the user can access the hidden content without
+                    allowing it to escape outside the box.
+                <!-- Demonstrates automatic scrolling. -->
+
+                </div>
+                <!-- Ends the auto overflow box. -->
+
+
+            </div>
+            <!-- Ends the second example card. -->
+
+
+            <div class="example">
+            <!-- Creates the overflow scroll example card. -->
+
+                <h2>
+                    3. Overflow Scroll
+                </h2>
+                <!-- Displays the example title. -->
+
+
+                <div class="box scroll">
+                <!-- Creates a box using overflow: scroll. -->
+
+                    This box has scrollbars enabled.
+                    Even if the content does not require scrolling,
+                    the browser can display the scrollbars because
+                    overflow is explicitly set to scroll.
+                <!-- Demonstrates forced scrolling. -->
+
+                </div>
+                <!-- Ends the scroll box. -->
+
+
+            </div>
+            <!-- Ends the third example card. -->
+
+
+            <div class="example">
+            <!-- Creates the word-wrap example card. -->
+
+                <h2>
+                    4. Overflow Wrap
+                </h2>
+                <!-- Displays the example title. -->
+
+
+                <div class="box wrap">
+                <!-- Creates a box using overflow-wrap. -->
+
+                    ThisIsAnExtremelyLongWordThatWouldNormallyGoOutsideTheBoxButCSSWillBreakItIntoSmallerParts.
+                <!-- Demonstrates breaking a very long word. -->
+
+                </div>
+                <!-- Ends the word-wrap box. -->
+
+
+            </div>
+            <!-- Ends the fourth example card. -->
+
+
+            <div class="example">
+            <!-- Creates the word-break example card. -->
+
+                <h2>
+                    5. Word Break
+                </h2>
+                <!-- Displays the example title. -->
+
+
+                <div class="box break">
+                <!-- Creates a box using word-break. -->
+
+                    ThisIsAnotherExtremelyLongWordThatWillBeBrokenWhenNecessaryToPreventContentFromGoingOutsideTheBox.
+                <!-- Demonstrates word breaking. -->
+
+                </div>
+                <!-- Ends the word-break box. -->
+
+
+            </div>
+            <!-- Ends the fifth example card. -->
+
+
+            <div class="example">
+            <!-- Creates the ellipsis example card. -->
+
+                <h2>
+                    6. Text Ellipsis
+                </h2>
+                <!-- Displays the example title. -->
+
+
+                <div class="box ellipsis">
+                <!-- Creates a single-line box with ellipsis. -->
+
+                    This is a very long sentence that will be shortened with three dots when it reaches the edge of the box.
+                <!-- Demonstrates text-overflow ellipsis. -->
+
+                </div>
+                <!-- Ends the ellipsis box. -->
+
+
+            </div>
+            <!-- Ends the sixth example card. -->
+
+
+            <div class="example">
+            <!-- Creates the vertical-scroll example card. -->
+
+                <h2>
+                    7. Vertical Overflow
+                </h2>
+                <!-- Displays the example title. -->
+
+
+                <div class="box vertical">
+                <!-- Creates a box with vertical scrolling. -->
+
+                    Line 1: This content is inside the box.
+                    <br>
+                    <!-- Adds a line break. -->
+
+                    Line 2: More content is added here.
+                    <br>
+                    <!-- Adds another line break. -->
+
+                    Line 3: The box has limited height.
+                    <br>
+                    <!-- Adds another line break. -->
+
+                    Line 4: Extra content creates a scrollbar.
+                    <br>
+                    <!-- Adds another line break. -->
+
+                    Line 5: The user can scroll vertically.
+                    <br>
+                    <!-- Adds another line break. -->
+
+                    Line 6: Content remains inside the box.
+                    <br>
+                    <!-- Adds another line break. -->
+
+                    Line 7: No content escapes the container.
+                <!-- Demonstrates vertical overflow handling. -->
+
+                </div>
+                <!-- Ends the vertical-scroll box. -->
+
+
+            </div>
+            <!-- Ends the seventh example card. -->
+
+
+            <div class="example">
+            <!-- Creates the horizontal-scroll example card. -->
+
+                <h2>
+                    8. Horizontal Overflow
+                </h2>
+                <!-- Displays the example title. -->
+
+
+                <div class="box horizontal">
+                <!-- Creates a box with horizontal scrolling. -->
+
+                    This is a very long horizontal line of content that stays on one line and can be scrolled horizontally instead of going outside the box.
+                <!-- Demonstrates horizontal overflow handling. -->
+
+                </div>
+                <!-- Ends the horizontal-scroll box. -->
+
+
+            </div>
+            <!-- Ends the eighth example card. -->
+
+
+        </div>
+        <!-- Ends the examples grid. -->
+
+
+    </div>
+    <!-- Ends the main webpage container. -->
+
+
+</body>
+<!-- Ends the body section. -->
+
+
+</html>
+<!-- Ends the HTML document. -->
+

@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- Sets the character encoding -->
+    <meta charset="UTF-8">
+
+    <!-- Makes the webpage responsive -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Browser tab title -->
+    <title>CSS Only Show Hide Password</title>
+
+    <style>
+
+        /* Styles the complete webpage */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+
+            /* Centers the login box */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            /* Full screen height */
+            height: 100vh;
+
+            /* Removes default margin */
+            margin: 0;
+        }
+
+        /* Login box */
+        .login-box {
+            width: 300px;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+
+            /* Adds shadow */
+            box-shadow: 0 0 10px gray;
+        }
+
+        /* Heading */
+        h2 {
+            text-align: center;
+        }
+
+        /* Password input area */
+        .password-box {
+            position: relative;
+        }
+
+        /* Both password inputs */
+        .password-box input {
+            width: 100%;
+            padding: 12px;
+            box-sizing: border-box;
+
+            border: 1px solid #aaa;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        /*
+            The text input is hidden initially.
+            We will show it when the checkbox is selected.
+        */
+        .show-password {
+            display: none;
+        }
+
+        /*
+            When the checkbox is checked,
+            show the normal text input.
+        */
+        #show-password:checked ~ .show-password {
+            display: block;
+        }
+
+        /*
+            When the checkbox is checked,
+            hide the password input.
+        */
+        #show-password:checked ~ .hide-password {
+            display: none;
+        }
+
+        /* Hide the actual checkbox */
+        #show-password {
+            display: none;
+        }
+
+        /* Show/Hide button */
+        .show-button {
+            display: inline-block;
+            margin-top: 10px;
+
+            padding: 8px 12px;
+
+            background-color: #333;
+            color: white;
+
+            border-radius: 5px;
+
+            cursor: pointer;
+        }
+
+        /* Button hover effect */
+        .show-button:hover {
+            background-color: #555;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Login box -->
+    <div class="login-box">
+
+        <!-- Login heading -->
+        <h2>Login</h2>
+
+        <!-- Password section -->
+        <div class="password-box">
+
+            <!-- Hidden checkbox controls the show/hide feature -->
+            <input type="checkbox" id="show-password">
+
+            <!-- Password input shown initially -->
+            <input
+                type="password"
+                class="hide-password"
+                placeholder="Enter password"
+            >
+
+            <!-- Normal text input, hidden initially -->
+            <input
+                type="text"
+                class="show-password"
+                placeholder="Enter password"
+            >
+
+            <!-- Clicking this label checks/unchecks the checkbox -->
+            <label
+                for="show-password"
+                class="show-button"
+            >
+                Show / Hide Password
+            </label>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+

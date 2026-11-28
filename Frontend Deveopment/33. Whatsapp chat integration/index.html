@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<!-- Tells the browser that this document uses HTML5 -->
+
+<html lang="en">
+<!-- Root element of the webpage.
+     lang="en" means the page language is English -->
+
+<head>
+    <!-- Starts the head section -->
+
+    <meta charset="UTF-8">
+    <!-- Supports letters, numbers, symbols and emojis -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Makes the webpage responsive on mobile, tablet and desktop -->
+
+    <title>Contact Buttons</title>
+    <!-- Text shown in the browser tab -->
+
+
+    <style>
+
+        /* =====================================================
+           UNIVERSAL RESET
+           ===================================================== */
+
+        * {
+            /* Selects every HTML element */
+
+            margin: 0;
+            /* Removes the default browser margin */
+
+            padding: 0;
+            /* Removes the default browser padding */
+
+            box-sizing: border-box;
+            /* Makes width and height include padding and border */
+
+            font-family: Arial, sans-serif;
+            /* Sets Arial as the default font */
+        }
+
+
+        /* =====================================================
+           PAGE
+           ===================================================== */
+
+        body {
+            /* Styles the complete webpage */
+
+            min-height: 100vh;
+            /* Makes the body at least the full screen height */
+
+            display: flex;
+            /* Enables Flexbox */
+
+            justify-content: center;
+            /* Centers the contact card horizontally */
+
+            align-items: center;
+            /* Centers the contact card vertically */
+
+            padding: 20px;
+            /* Adds space around the card */
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #0f172a,
+                    #1e293b,
+                    #334155
+                );
+            /* Creates a dark professional gradient background */
+        }
+
+
+        /* =====================================================
+           CONTACT CARD
+           ===================================================== */
+
+        .contact-card {
+            /* Main contact card */
+
+            width: 380px;
+            /* Sets the card width */
+
+            max-width: 100%;
+            /* Prevents the card from overflowing on mobile */
+
+            padding: 35px 25px;
+            /* Adds space inside the card */
+
+            background: rgba(255, 255, 255, 0.10);
+            /* Creates a transparent white glass effect */
+
+            border: 1px solid rgba(255, 255, 255, 0.20);
+            /* Adds a subtle transparent border */
+
+            border-radius: 25px;
+            /* Rounds the corners */
+
+            backdrop-filter: blur(15px);
+            /* Creates the glass/frosted effect */
+
+            box-shadow:
+                0 20px 50px rgba(0, 0, 0, 0.35);
+            /* Adds a soft shadow */
+
+            text-align: center;
+            /* Centers all text */
+        }
+
+
+        /* =====================================================
+           HEADING
+           ===================================================== */
+
+        .contact-card h1 {
+            /* Styles the main heading */
+
+            color: white;
+            /* Makes the heading white */
+
+            font-size: 28px;
+            /* Sets the heading size */
+
+            margin-bottom: 8px;
+            /* Adds space below the heading */
+        }
+
+
+        /* =====================================================
+           DESCRIPTION
+           ===================================================== */
+
+        .contact-card p {
+            /* Styles the description */
+
+            color: #cbd5e1;
+            /* Gives the text a light gray color */
+
+            font-size: 14px;
+            /* Sets the text size */
+
+            margin-bottom: 25px;
+            /* Adds space below the description */
+
+            line-height: 1.6;
+            /* Adds comfortable spacing between lines */
+        }
+
+
+        /* =====================================================
+           CONTACT BUTTON CONTAINER
+           ===================================================== */
+
+        .contact-buttons {
+            /* Contains all three buttons */
+
+            display: flex;
+            /* Enables Flexbox */
+
+            flex-direction: column;
+            /* Places the buttons vertically */
+
+            gap: 12px;
+            /* Adds space between buttons */
+        }
+
+
+        /* =====================================================
+           COMMON BUTTON STYLE
+           ===================================================== */
+
+        .contact-button {
+            /* Common style for all contact buttons */
+
+            display: flex;
+            /* Enables Flexbox inside the button */
+
+            align-items: center;
+            /* Centers icon and text vertically */
+
+            justify-content: center;
+            /* Centers icon and text horizontally */
+
+            gap: 12px;
+            /* Adds space between icon and text */
+
+            width: 100%;
+            /* Makes the button fill the card width */
+
+            padding: 14px 20px;
+            /* Adds space inside the button */
+
+            border-radius: 14px;
+            /* Rounds the button corners */
+
+            color: white;
+            /* Makes button text white */
+
+            text-decoration: none;
+            /* Removes the underline from links */
+
+            font-size: 15px;
+            /* Sets button text size */
+
+            font-weight: bold;
+            /* Makes button text bold */
+
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+            /* Makes hover animation smooth */
+        }
+
+
+        /* =====================================================
+           BUTTON ICON
+           ===================================================== */
+
+        .icon {
+            /* Styles the icon inside each button */
+
+            font-size: 22px;
+            /* Makes the icon larger */
+        }
+
+
+        /* =====================================================
+           WHATSAPP BUTTON
+           ===================================================== */
+
+        .whatsapp {
+            /* Styles the WhatsApp button */
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #25D366,
+                    #128C7E
+                );
+            /* Creates a WhatsApp green gradient */
+        }
+
+
+        /* =====================================================
+           CALL BUTTON
+           ===================================================== */
+
+        .call {
+            /* Styles the call button */
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #1d4ed8
+                );
+            /* Creates a professional blue gradient */
+        }
+
+
+        /* =====================================================
+           SMS BUTTON
+           ===================================================== */
+
+        .sms {
+            /* Styles the SMS button */
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #8b5cf6,
+                    #6d28d9
+                );
+            /* Creates a purple gradient */
+        }
+
+
+        /* =====================================================
+           HOVER EFFECT
+           ===================================================== */
+
+        .contact-button:hover {
+            /* Runs when the mouse is placed over a button */
+
+            transform: translateY(-4px);
+            /* Moves the button slightly upward */
+
+            box-shadow:
+                0 10px 25px rgba(0, 0, 0, 0.30);
+            /* Adds a stronger shadow */
+        }
+
+
+        /* =====================================================
+           CLICK EFFECT
+           ===================================================== */
+
+        .contact-button:active {
+            /* Runs while the button is being clicked */
+
+            transform: scale(0.98);
+            /* Makes the button slightly smaller */
+        }
+
+
+        /* =====================================================
+           PHONE NUMBER
+           ===================================================== */
+
+        .phone-number {
+            /* Styles the displayed phone number */
+
+            margin-top: 20px;
+            /* Adds space above the phone number */
+
+            color: #94a3b8;
+            /* Makes the number light gray */
+
+            font-size: 13px;
+            /* Makes the number slightly smaller */
+        }
+
+
+        /* =====================================================
+           MOBILE RESPONSIVE DESIGN
+           ===================================================== */
+
+        @media (max-width: 480px) {
+            /* Applies these styles on small screens */
+
+            .contact-card {
+                /* Styles the card on mobile */
+
+                padding: 30px 18px;
+                /* Reduces the card's internal spacing */
+            }
+
+            .contact-card h1 {
+                /* Styles the heading on mobile */
+
+                font-size: 24px;
+                /* Reduces heading size */
+            }
+        }
+
+    </style>
+    <!-- Ends the CSS section -->
+
+</head>
+<!-- Ends the head section -->
+
+
+<body>
+<!-- Starts the visible webpage -->
+
+
+    <div class="contact-card">
+    <!-- Main contact card -->
+
+
+        <h1>Contact Me</h1>
+        <!-- Displays the main heading -->
+
+
+        <p>
+            Choose an option below to get in touch with me.
+        </p>
+        <!-- Displays a short instruction -->
+
+
+        <div class="contact-buttons">
+        <!-- Contains all contact buttons -->
+
+
+            <a
+                class="contact-button whatsapp"
+                href="https://wa.me/918125807927"
+                target="_blank"
+            >
+                <!-- WhatsApp button.
+                     wa.me opens a WhatsApp chat
+                     with the specified phone number -->
+
+                <span class="icon">💬</span>
+                <!-- Displays the message icon -->
+
+                <span>WhatsApp Message</span>
+                <!-- Displays the button text -->
+
+            </a>
+            <!-- Ends WhatsApp button -->
+
+
+            <a
+                class="contact-button call"
+                href="tel:+918125807927"
+            >
+                <!-- Call button.
+                     tel: opens the phone dialer
+                     on supported devices -->
+
+                <span class="icon">📞</span>
+                <!-- Displays the telephone icon -->
+
+                <span>Call Me</span>
+                <!-- Displays the button text -->
+
+            </a>
+            <!-- Ends Call button -->
+
+
+            <a
+                class="contact-button sms"
+                href="sms:+918125807927"
+            >
+                <!-- SMS button.
+                     sms: opens the device's
+                     default messaging application -->
+
+                <span class="icon">✉️</span>
+                <!-- Displays the message icon -->
+
+                <span>Send Text Message</span>
+                <!-- Displays the button text -->
+
+            </a>
+            <!-- Ends SMS button -->
+
+
+        </div>
+        <!-- Ends contact buttons container -->
+
+
+        <div class="phone-number">
+            📱 +91 8125807927
+        </div>
+        <!-- Displays the phone number below the buttons -->
+
+
+    </div>
+    <!-- Ends contact card -->
+
+
+</body>
+<!-- Ends the body -->
+
+
+</html>
+<!-- Ends the HTML document -->

@@ -1,0 +1,966 @@
+
+<!DOCTYPE html>
+<!-- Tells the browser that this document uses HTML5. -->
+
+<html lang="en">
+<!-- Starts the HTML document and sets the language to English. -->
+
+
+<head>
+<!-- Starts the head section. -->
+
+
+    <meta charset="UTF-8">
+    <!-- Allows the webpage to display characters correctly. -->
+
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Makes the webpage responsive on mobile, tablet and desktop devices. -->
+
+
+    <title>Button Hover Effects & Animations</title>
+    <!-- Sets the title displayed in the browser tab. -->
+
+
+    <style>
+    /* ========================================================= */
+    /*                     CSS SECTION                          */
+    /* ========================================================= */
+
+
+        * {
+        /* Selects every element on the webpage. */
+
+            box-sizing: border-box;
+            /* Includes padding and border inside the element's total size. */
+
+        }
+
+
+        body {
+        /* Styles the complete webpage. */
+
+            margin: 0;
+            /* Removes the browser's default margin. */
+
+            padding: 40px 20px;
+            /* Adds space around the webpage. */
+
+            font-family: Arial, sans-serif;
+            /* Sets Arial as the main font. */
+
+            background: linear-gradient(
+                135deg,
+                #667eea,
+                #764ba2
+            );
+            /* Creates a diagonal purple gradient background. */
+
+            min-height: 100vh;
+            /* Makes the webpage at least the full height of the screen. */
+
+        }
+
+
+        .container {
+        /* Creates the main webpage container. */
+
+            max-width: 1100px;
+            /* Prevents the container from becoming too wide. */
+
+            margin: auto;
+            /* Centers the container horizontally. */
+
+            padding: 35px;
+            /* Adds space inside the container. */
+
+            background: white;
+            /* Gives the container a white background. */
+
+            border-radius: 20px;
+            /* Rounds the container corners. */
+
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            /* Adds a soft shadow around the container. */
+
+        }
+
+
+        h1 {
+        /* Styles the main heading. */
+
+            text-align: center;
+            /* Centers the heading. */
+
+            color: #333;
+            /* Sets the heading color. */
+
+            margin-top: 0;
+            /* Removes the default top margin. */
+
+        }
+
+
+        .description {
+        /* Styles the description paragraph. */
+
+            text-align: center;
+            /* Centers the paragraph. */
+
+            color: #666;
+            /* Sets the paragraph color. */
+
+            margin-bottom: 35px;
+            /* Adds space below the paragraph. */
+
+        }
+
+
+        .button-grid {
+        /* Creates the button grid. */
+
+            display: grid;
+            /* Enables CSS Grid. */
+
+            grid-template-columns: repeat(3, 1fr);
+            /* Creates three equal columns. */
+
+            gap: 30px;
+            /* Adds space between the buttons. */
+
+        }
+
+
+        .button-box {
+        /* Creates a box around every button example. */
+
+            padding: 25px;
+            /* Adds space inside the box. */
+
+            text-align: center;
+            /* Centers the button and text. */
+
+            background: #f8f9ff;
+            /* Gives each box a light background. */
+
+            border: 2px solid #eeeeee;
+            /* Creates a light border. */
+
+            border-radius: 15px;
+            /* Rounds the box corners. */
+
+        }
+
+
+        .button-box h2 {
+        /* Styles the heading inside each button box. */
+
+            font-size: 18px;
+            /* Sets the heading size. */
+
+            color: #444;
+            /* Sets the heading color. */
+
+            margin-top: 0;
+            /* Removes the default top margin. */
+
+        }
+
+
+        button {
+        /* Common styles for all buttons. */
+
+            padding: 13px 25px;
+            /* Adds space inside the button. */
+
+            border: none;
+            /* Removes the default button border. */
+
+            border-radius: 8px;
+            /* Rounds the button corners. */
+
+            font-size: 16px;
+            /* Sets the button text size. */
+
+            font-weight: bold;
+            /* Makes the button text bold. */
+
+            cursor: pointer;
+            /* Changes the mouse cursor to a pointer. */
+
+            transition: all 0.4s ease;
+            /* Makes hover changes smooth. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 1. COLOR CHANGE                                           */
+        /* ========================================================= */
+
+
+        .color-button {
+        /* Selects the color-change button. */
+
+            background: #667eea;
+            /* Gives the button a purple background. */
+
+            color: white;
+            /* Makes the text white. */
+
+        }
+
+
+        .color-button:hover {
+        /* Applies when the mouse moves over the button. */
+
+            background: #e74c3c;
+            /* Changes the background from purple to red. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 2. SCALE EFFECT                                            */
+        /* ========================================================= */
+
+
+        .scale-button {
+        /* Selects the scale button. */
+
+            background: #3498db;
+            /* Gives the button a blue background. */
+
+            color: white;
+            /* Makes the text white. */
+
+        }
+
+
+        .scale-button:hover {
+        /* Applies when the mouse moves over the button. */
+
+            transform: scale(1.15);
+            /* Enlarges the button by 15%. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 3. LIFT EFFECT                                             */
+        /* ========================================================= */
+
+
+        .lift-button {
+        /* Selects the lift button. */
+
+            background: #27ae60;
+            /* Gives the button a green background. */
+
+            color: white;
+            /* Makes the text white. */
+
+        }
+
+
+        .lift-button:hover {
+        /* Applies when the mouse moves over the button. */
+
+            transform: translateY(-8px);
+            /* Moves the button upward by 8px. */
+
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            /* Adds a shadow below the button. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 4. GLOW EFFECT                                             */
+        /* ========================================================= */
+
+
+        .glow-button {
+        /* Selects the glow button. */
+
+            background: #8e44ad;
+            /* Gives the button a purple background. */
+
+            color: white;
+            /* Makes the text white. */
+
+        }
+
+
+        .glow-button:hover {
+        /* Applies when the mouse moves over the button. */
+
+            box-shadow:
+                0 0 10px #8e44ad,
+                0 0 25px #8e44ad,
+                0 0 45px #8e44ad;
+            /* Creates a glowing purple effect around the button. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 5. BORDER EFFECT                                           */
+        /* ========================================================= */
+
+
+        .border-button {
+        /* Selects the border animation button. */
+
+            background: transparent;
+            /* Makes the button background transparent. */
+
+            color: #e67e22;
+            /* Makes the text orange. */
+
+            border: 3px solid #e67e22;
+            /* Creates an orange border. */
+
+        }
+
+
+        .border-button:hover {
+        /* Applies when the mouse moves over the button. */
+
+            background: #e67e22;
+            /* Fills the button with orange. */
+
+            color: white;
+            /* Changes the text to white. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 6. ROTATE EFFECT                                           */
+        /* ========================================================= */
+
+
+        .rotate-button {
+        /* Selects the rotate button. */
+
+            background: #e74c3c;
+            /* Gives the button a red background. */
+
+            color: white;
+            /* Makes the text white. */
+
+        }
+
+
+        .rotate-button:hover {
+        /* Applies when the mouse moves over the button. */
+
+            transform: rotate(-5deg);
+            /* Rotates the button slightly counter-clockwise. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 7. SLIDE EFFECT                                            */
+        /* ========================================================= */
+
+
+        .slide-button {
+        /* Selects the slide button. */
+
+            background: #34495e;
+            /* Gives the button a dark background. */
+
+            color: white;
+            /* Makes the text white. */
+
+        }
+
+
+        .slide-button:hover {
+        /* Applies when the mouse moves over the button. */
+
+            transform: translateX(12px);
+            /* Moves the button 12px to the right. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 8. UNDERLINE EFFECT                                       */
+        /* ========================================================= */
+
+
+        .underline-button {
+        /* Selects the underline button. */
+
+            background: white;
+            /* Gives the button a white background. */
+
+            color: #2980b9;
+            /* Makes the text blue. */
+
+            border: 2px solid #2980b9;
+            /* Creates a blue border. */
+
+        }
+
+
+        .underline-button:hover {
+        /* Applies when the mouse moves over the button. */
+
+            text-decoration: underline;
+            /* Adds an underline to the button text. */
+
+            text-underline-offset: 5px;
+            /* Moves the underline slightly away from the text. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 9. 3D PRESS EFFECT                                         */
+        /* ========================================================= */
+
+
+        .three-d-button {
+        /* Selects the 3D button. */
+
+            background: #16a085;
+            /* Gives the button a green background. */
+
+            color: white;
+            /* Makes the text white. */
+
+            box-shadow: 0 6px 0 #0e6655;
+            /* Creates a 3D bottom edge. */
+
+        }
+
+
+        .three-d-button:hover {
+        /* Applies when the mouse moves over the button. */
+
+            transform: translateY(4px);
+            /* Moves the button downward. */
+
+            box-shadow: 0 2px 0 #0e6655;
+            /* Reduces the 3D shadow. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 10. GRADIENT ANIMATION                                    */
+        /* ========================================================= */
+
+
+        .gradient-button {
+        /* Selects the gradient button. */
+
+            background: linear-gradient(
+                90deg,
+                #ff416c,
+                #ff4b2b,
+                #8e44ad
+            );
+            /* Creates a multi-color gradient. */
+
+            background-size: 200% 100%;
+            /* Makes the gradient larger than the button. */
+
+            color: white;
+            /* Makes the text white. */
+
+        }
+
+
+        .gradient-button:hover {
+        /* Applies when the mouse moves over the button. */
+
+            background-position: right;
+            /* Moves the gradient position when hovering. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 11. ICON MOVEMENT                                         */
+        /* ========================================================= */
+
+
+        .icon-button {
+        /* Selects the icon button. */
+
+            background: #f39c12;
+            /* Gives the button an orange background. */
+
+            color: white;
+            /* Makes the text white. */
+
+        }
+
+
+        .icon-button span {
+        /* Selects the icon inside the button. */
+
+            display: inline-block;
+            /* Allows the icon to be transformed. */
+
+            transition: 0.4s;
+            /* Makes icon movement smooth. */
+
+        }
+
+
+        .icon-button:hover span {
+        /* Applies when the button is hovered. */
+
+            transform: translateX(8px);
+            /* Moves the icon 8px to the right. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 12. PULSE ANIMATION                                       */
+        /* ========================================================= */
+
+
+        .pulse-button {
+        /* Selects the pulse button. */
+
+            background: #e91e63;
+            /* Gives the button a pink background. */
+
+            color: white;
+            /* Makes the text white. */
+
+        }
+
+
+        .pulse-button:hover {
+        /* Starts the pulse animation when hovering. */
+
+            animation: pulse 0.8s infinite;
+            /* Runs the pulse animation repeatedly. */
+
+        }
+
+
+        @keyframes pulse {
+        /* Defines the pulse animation. */
+
+            0% {
+            /* Defines the starting point of the animation. */
+
+                transform: scale(1);
+                /* Starts at normal size. */
+
+            }
+
+
+            50% {
+            /* Defines the middle point of the animation. */
+
+                transform: scale(1.08);
+                /* Enlarges the button slightly. */
+
+            }
+
+
+            100% {
+            /* Defines the ending point of the animation. */
+
+                transform: scale(1);
+                /* Returns the button to its original size. */
+
+            }
+
+        }
+
+
+        /* ========================================================= */
+        /* 13. SHAKE ANIMATION                                       */
+        /* ========================================================= */
+
+
+        .shake-button {
+        /* Selects the shake button. */
+
+            background: #c0392b;
+            /* Gives the button a dark-red background. */
+
+            color: white;
+            /* Makes the text white. */
+
+        }
+
+
+        .shake-button:hover {
+        /* Starts the shake animation on hover. */
+
+            animation: shake 0.4s;
+            /* Runs the shake animation once. */
+
+        }
+
+
+        @keyframes shake {
+        /* Defines the shake animation. */
+
+            0% {
+                transform: translateX(0);
+            }
+            /* Starts at the normal position. */
+
+
+            25% {
+                transform: translateX(-6px);
+            }
+            /* Moves the button left. */
+
+
+            50% {
+                transform: translateX(6px);
+            }
+            /* Moves the button right. */
+
+
+            75% {
+                transform: translateX(-6px);
+            }
+            /* Moves the button left again. */
+
+
+            100% {
+                transform: translateX(0);
+            }
+            /* Returns the button to its original position. */
+
+        }
+
+
+        /* ========================================================= */
+        /* RESPONSIVE DESIGN                                         */
+        /* ========================================================= */
+
+
+        @media (max-width: 850px) {
+        /* Applies styles when the screen is 850px or smaller. */
+
+
+            .button-grid {
+            /* Selects the button grid. */
+
+                grid-template-columns: repeat(2, 1fr);
+                /* Changes the grid to two columns. */
+
+            }
+
+        }
+
+
+        @media (max-width: 550px) {
+        /* Applies styles when the screen is 550px or smaller. */
+
+
+            body {
+            /* Selects the webpage body. */
+
+                padding: 20px 10px;
+                /* Reduces outer spacing on mobile. */
+
+            }
+
+
+            .container {
+            /* Selects the main container. */
+
+                padding: 20px;
+                /* Reduces inner spacing on mobile. */
+
+            }
+
+
+            .button-grid {
+            /* Selects the button grid. */
+
+                grid-template-columns: 1fr;
+                /* Changes the layout to one column. */
+
+            }
+
+        }
+
+
+    </style>
+    <!-- Ends the CSS section. -->
+
+
+</head>
+<!-- Ends the head section. -->
+
+
+<body>
+<!-- Starts the visible webpage content. -->
+
+
+    <div class="container">
+    <!-- Creates the main webpage container. -->
+
+
+        <h1>
+            ✨ Button Hover Effects & Animations
+        </h1>
+        <!-- Displays the main heading. -->
+
+
+        <p class="description">
+            Move your mouse over each button to see a different CSS effect.
+        </p>
+        <!-- Displays instructions for the user. -->
+
+
+        <div class="button-grid">
+        <!-- Starts the button examples grid. -->
+
+
+            <div class="button-box">
+            <!-- Creates the first button example box. -->
+
+                <h2>
+                    1. Color Change
+                </h2>
+                <!-- Displays the effect name. -->
+
+                <button class="color-button">
+                    Hover Me
+                </button>
+                <!-- Creates the color-change button. -->
+
+            </div>
+            <!-- Ends the first example. -->
+
+
+            <div class="button-box">
+            <!-- Creates the second button example box. -->
+
+                <h2>
+                    2. Scale
+                </h2>
+                <!-- Displays the effect name. -->
+
+                <button class="scale-button">
+                    Hover Me
+                </button>
+                <!-- Creates the scale-effect button. -->
+
+            </div>
+            <!-- Ends the second example. -->
+
+
+            <div class="button-box">
+            <!-- Creates the third button example box. -->
+
+                <h2>
+                    3. Lift + Shadow
+                </h2>
+                <!-- Displays the effect name. -->
+
+                <button class="lift-button">
+                    Hover Me
+                </button>
+                <!-- Creates the lift-effect button. -->
+
+            </div>
+            <!-- Ends the third example. -->
+
+
+            <div class="button-box">
+            <!-- Creates the fourth button example box. -->
+
+                <h2>
+                    4. Glow
+                </h2>
+                <!-- Displays the effect name. -->
+
+                <button class="glow-button">
+                    Hover Me
+                </button>
+                <!-- Creates the glow-effect button. -->
+
+            </div>
+            <!-- Ends the fourth example. -->
+
+
+            <div class="button-box">
+            <!-- Creates the fifth button example box. -->
+
+                <h2>
+                    5. Border Fill
+                </h2>
+                <!-- Displays the effect name. -->
+
+                <button class="border-button">
+                    Hover Me
+                </button>
+                <!-- Creates the border-fill button. -->
+
+            </div>
+            <!-- Ends the fifth example. -->
+
+
+            <div class="button-box">
+            <!-- Creates the sixth button example box. -->
+
+                <h2>
+                    6. Rotate
+                </h2>
+                <!-- Displays the effect name. -->
+
+                <button class="rotate-button">
+                    Hover Me
+                </button>
+                <!-- Creates the rotate button. -->
+
+            </div>
+            <!-- Ends the sixth example. -->
+
+
+            <div class="button-box">
+            <!-- Creates the seventh button example box. -->
+
+                <h2>
+                    7. Slide
+                </h2>
+                <!-- Displays the effect name. -->
+
+                <button class="slide-button">
+                    Hover Me
+                </button>
+                <!-- Creates the slide button. -->
+
+            </div>
+            <!-- Ends the seventh example. -->
+
+
+            <div class="button-box">
+            <!-- Creates the eighth button example box. -->
+
+                <h2>
+                    8. Underline
+                </h2>
+                <!-- Displays the effect name. -->
+
+                <button class="underline-button">
+                    Hover Me
+                </button>
+                <!-- Creates the underline button. -->
+
+            </div>
+            <!-- Ends the eighth example. -->
+
+
+            <div class="button-box">
+            <!-- Creates the ninth button example box. -->
+
+                <h2>
+                    9. 3D Effect
+                </h2>
+                <!-- Displays the effect name. -->
+
+                <button class="three-d-button">
+                    Press Me
+                </button>
+                <!-- Creates the 3D button. -->
+
+            </div>
+            <!-- Ends the ninth example. -->
+
+
+            <div class="button-box">
+            <!-- Creates the tenth button example box. -->
+
+                <h2>
+                    10. Gradient
+                </h2>
+                <!-- Displays the effect name. -->
+
+                <button class="gradient-button">
+                    Hover Me
+                </button>
+                <!-- Creates the gradient animation button. -->
+
+            </div>
+            <!-- Ends the tenth example. -->
+
+
+            <div class="button-box">
+            <!-- Creates the eleventh button example box. -->
+
+                <h2>
+                    11. Icon Movement
+                </h2>
+                <!-- Displays the effect name. -->
+
+                <button class="icon-button">
+                    Next
+                    <span>→</span>
+                </button>
+                <!-- Creates a button containing a moving arrow icon. -->
+
+            </div>
+            <!-- Ends the eleventh example. -->
+
+
+            <div class="button-box">
+            <!-- Creates the twelfth button example box. -->
+
+                <h2>
+                    12. Pulse
+                </h2>
+                <!-- Displays the effect name. -->
+
+                <button class="pulse-button">
+                    Hover Me
+                </button>
+                <!-- Creates the pulse animation button. -->
+
+            </div>
+            <!-- Ends the twelfth example. -->
+
+
+            <div class="button-box">
+            <!-- Creates the thirteenth button example box. -->
+
+                <h2>
+                    13. Shake
+                </h2>
+                <!-- Displays the effect name. -->
+
+                <button class="shake-button">
+                    Hover Me
+                </button>
+                <!-- Creates the shake animation button. -->
+
+            </div>
+            <!-- Ends the thirteenth example. -->
+
+
+        </div>
+        <!-- Ends the button examples grid. -->
+
+
+    </div>
+    <!-- Ends the main webpage container. -->
+
+
+</body>
+<!-- Ends the body section. -->
+
+
+</html>
+<!-- Ends the HTML document. -->

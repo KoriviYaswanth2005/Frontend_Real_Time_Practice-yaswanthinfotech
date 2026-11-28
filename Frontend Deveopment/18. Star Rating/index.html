@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<!-- Defines this as an HTML5 webpage -->
+
+<html lang="en">
+<!-- Starts the HTML document -->
+
+<head>
+    <!-- Head section starts -->
+
+    <meta charset="UTF-8">
+    <!-- Supports characters like ₹ and ★ -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Makes the page responsive on mobile -->
+
+    <title>Anusha Biryani Paradise</title>
+    <!-- Browser tab title -->
+
+
+    <style>
+        /* Removes default spacing */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        /* Page design */
+        body {
+            min-height: 100vh;
+            /* Full screen height */
+
+            display: flex;
+            /* Enables Flexbox */
+
+            justify-content: center;
+            /* Centers card horizontally */
+
+            align-items: center;
+            /* Centers card vertically */
+
+            font-family: Arial, sans-serif;
+            /* Sets font */
+
+            background: #f5f5f5;
+            /* Light background */
+
+            padding: 20px;
+            /* Adds space around card */
+        }
+
+
+        /* Rating card */
+        .rating-card {
+            width: 400px;
+            /* Card width */
+
+            max-width: 100%;
+            /* Prevents overflow */
+
+            background: white;
+            /* White card */
+
+            padding: 30px;
+            /* Space inside card */
+
+            text-align: center;
+            /* Centers text */
+
+            border-radius: 15px;
+            /* Rounded corners */
+
+            box-shadow: 0 5px 20px #ccc;
+            /* Card shadow */
+        }
+
+
+        /* Restaurant name */
+        h1 {
+            color: #b30000;
+            /* Red color */
+
+            font-size: 26px;
+            /* Heading size */
+
+            margin-bottom: 10px;
+            /* Space below heading */
+        }
+
+
+        /* Question */
+        p {
+            color: #666;
+            /* Gray text */
+
+            margin-bottom: 15px;
+            /* Space below paragraph */
+        }
+
+
+        /* Star container */
+        .rating {
+            display: flex;
+            /* Places stars in a row */
+
+            justify-content: center;
+            /* Centers stars */
+
+            flex-direction: row-reverse;
+            /* Helps the rating selection work */
+
+            gap: 3px;
+            /* Small space between stars */
+        }
+
+
+        /* Hide radio buttons */
+        .rating input {
+            display: none;
+            /* Hides radio buttons */
+        }
+
+
+        /* Stars */
+        .rating label {
+            font-size: 40px;
+            /* Makes stars large */
+
+            color: #ccc;
+            /* Gray unselected stars */
+
+            cursor: pointer;
+            /* Shows clickable cursor */
+        }
+
+
+        /* Hover effect */
+        .rating label:hover,
+        .rating label:hover ~ label {
+            color: #ffc107;
+            /* Changes stars to gold */
+        }
+
+
+        /* Selected stars */
+        .rating input:checked ~ label {
+            color: #ffc107;
+            /* Keeps selected stars gold */
+        }
+
+
+        /* Rating information */
+        .rating-value {
+            margin-top: 10px;
+            /* Space above rating */
+
+            color: #444;
+            /* Dark gray text */
+
+            font-weight: bold;
+            /* Bold text */
+        }
+
+
+        /* Review count */
+        .reviews {
+            color: #888;
+            /* Gray review text */
+
+            font-weight: normal;
+            /* Normal font weight */
+        }
+
+
+        /* Submit button */
+        button {
+            width: 100%;
+            /* Full card width */
+
+            margin-top: 20px;
+            /* Space above button */
+
+            padding: 12px;
+            /* Space inside button */
+
+            border: none;
+            /* Removes border */
+
+            border-radius: 6px;
+            /* Rounded corners */
+
+            background: #b30000;
+            /* Red button */
+
+            color: white;
+            /* White text */
+
+            font-size: 16px;
+            /* Button text size */
+
+            cursor: pointer;
+            /* Pointer cursor */
+        }
+
+
+        /* Button hover */
+        button:hover {
+            background: #800000;
+            /* Dark red when hovered */
+        }
+
+
+        /* Mobile responsive design */
+        @media (max-width: 500px) {
+
+            .rating-card {
+                padding: 20px;
+                /* Reduces card padding */
+            }
+
+
+            h1 {
+                font-size: 22px;
+                /* Makes heading smaller */
+            }
+
+
+            .rating label {
+                font-size: 32px;
+                /* Makes stars smaller */
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+<!-- Visible webpage starts -->
+
+
+    <div class="rating-card">
+    <!-- Main rating card -->
+
+
+        <h1>Anusha Biryani Paradise</h1>
+        <!-- Restaurant name -->
+
+
+        <p>How was your dining experience?</p>
+        <!-- Rating question -->
+
+
+        <div class="rating">
+        <!-- Star rating container -->
+
+
+            <input type="radio" name="rating" id="star5">
+            <!-- Hidden radio button for 5 stars -->
+
+            <label for="star5">★</label>
+            <!-- Clickable 5th star -->
+
+
+            <input type="radio" name="rating" id="star4">
+            <!-- Hidden radio button for 4 stars -->
+
+            <label for="star4">★</label>
+            <!-- Clickable 4th star -->
+
+
+            <input type="radio" name="rating" id="star3">
+            <!-- Hidden radio button for 3 stars -->
+
+            <label for="star3">★</label>
+            <!-- Clickable 3rd star -->
+
+
+            <input type="radio" name="rating" id="star2">
+            <!-- Hidden radio button for 2 stars -->
+
+            <label for="star2">★</label>
+            <!-- Clickable 2nd star -->
+
+
+            <input type="radio" name="rating" id="star1">
+            <!-- Hidden radio button for 1 star -->
+
+            <label for="star1">★</label>
+            <!-- Clickable 1st star -->
+
+        </div>
+        <!-- Ends star rating -->
+
+
+        <div class="rating-value">
+            ⭐ 4.8
+            <span class="reviews">(125 Reviews)</span>
+        </div>
+        <!-- Displays rating and reviews -->
+
+
+        <button>
+            Submit Rating
+        </button>
+        <!-- Submit button -->
+
+
+    </div>
+    <!-- Ends rating card -->
+
+
+</body>
+<!-- Ends webpage body -->
+
+</html>
+<!-- Ends HTML document -->

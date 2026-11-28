@@ -1,0 +1,452 @@
+```html
+<!DOCTYPE html>
+<!-- Tells the browser that this is an HTML5 page -->
+
+
+<html>
+<!-- Starts the HTML document -->
+
+
+<head>
+<!-- Contains page settings and CSS -->
+
+
+    <title>Anusha Biryani Paradise</title>
+    <!-- Text shown on the browser tab -->
+
+
+    <style>
+    /* Starts the CSS section */
+
+
+        body {
+            /* Styles the complete webpage */
+
+            font-family: Arial;
+            /* Sets the font */
+
+            background: #fff3e0;
+            /* Gives the page a light food-style background */
+
+            text-align: center;
+            /* Centers the content */
+
+            padding: 30px;
+            /* Adds space around the page */
+        }
+
+
+        h1 {
+            /* Styles the restaurant name */
+
+            color: darkred;
+            /* Gives the heading a restaurant-style red color */
+        }
+
+
+        h2 {
+            /* Styles the search style headings */
+
+            color: #8b0000;
+            /* Sets dark red color */
+
+            margin-top: 40px;
+            /* Adds space above each heading */
+        }
+
+
+        /* ============================= */
+        /* SEARCH BOX COMMON STYLE */
+        /* ============================= */
+
+        .search {
+            /* Selects all search input boxes */
+
+            padding: 12px;
+            /* Adds space inside the input */
+
+            width: 250px;
+            /* Sets the input width */
+
+            font-size: 16px;
+            /* Sets the text size */
+        }
+
+
+        /* ============================= */
+        /* STYLE 1 - SIMPLE SEARCH */
+        /* ============================= */
+
+        .style1 {
+            /* Styles the first search input */
+
+            border: 2px solid darkred;
+            /* Adds a dark-red border */
+
+            border-radius: 8px;
+            /* Rounds the corners */
+        }
+
+
+        .button1 {
+            /* Styles the first search button */
+
+            padding: 12px 20px;
+            /* Adds space inside the button */
+
+            background: darkred;
+            /* Sets dark-red background */
+
+            color: white;
+            /* Makes text white */
+
+            border: none;
+            /* Removes the default border */
+
+            border-radius: 8px;
+            /* Rounds the button corners */
+
+            cursor: pointer;
+            /* Shows a hand cursor */
+        }
+
+
+        /* ============================= */
+        /* STYLE 2 - ROUND SEARCH */
+        /* ============================= */
+
+        .style2 {
+            /* Styles the second search input */
+
+            border: 2px solid orange;
+            /* Adds an orange border */
+
+            border-radius: 25px;
+            /* Creates a rounded input */
+
+            padding-left: 18px;
+            /* Adds space before the text */
+        }
+
+
+        .button2 {
+            /* Styles the second button */
+
+            padding: 12px 22px;
+            /* Adds button spacing */
+
+            background: orange;
+            /* Orange background */
+
+            color: white;
+            /* White button text */
+
+            border: none;
+            /* Removes border */
+
+            border-radius: 25px;
+            /* Makes the button rounded */
+
+            cursor: pointer;
+            /* Shows hand cursor */
+        }
+
+
+        /* ============================= */
+        /* STYLE 3 - OUTLINE SEARCH */
+        /* ============================= */
+
+        .style3 {
+            /* Styles the third input */
+
+            border: 2px solid #8b0000;
+            /* Dark-red border */
+
+            border-radius: 5px;
+            /* Slightly rounded corners */
+
+            outline: none;
+            /* Removes default browser outline */
+        }
+
+
+        .button3 {
+            /* Styles the third button */
+
+            padding: 11px 20px;
+            /* Adds button spacing */
+
+            background: white;
+            /* White background */
+
+            color: #8b0000;
+            /* Dark-red text */
+
+            border: 2px solid #8b0000;
+            /* Dark-red border */
+
+            border-radius: 5px;
+            /* Slightly rounded corners */
+
+            cursor: pointer;
+            /* Shows hand cursor */
+        }
+
+
+        .button3:hover {
+            /* Runs when the mouse moves over button 3 */
+
+            background: #8b0000;
+            /* Changes background to dark red */
+
+            color: white;
+            /* Changes text to white */
+        }
+
+
+        /* ============================= */
+        /* STYLE 4 - PILL SEARCH */
+        /* ============================= */
+
+        .style4 {
+            /* Styles the fourth input */
+
+            border: none;
+            /* Removes border */
+
+            border-radius: 30px;
+            /* Creates pill shape */
+
+            padding-left: 20px;
+            /* Adds space before text */
+
+            box-shadow: 0 2px 8px #aaa;
+            /* Adds a small shadow */
+        }
+
+
+        .button4 {
+            /* Styles the fourth button */
+
+            padding: 12px 25px;
+            /* Adds button spacing */
+
+            background: #6b0000;
+            /* Dark restaurant color */
+
+            color: white;
+            /* White text */
+
+            border: none;
+            /* Removes border */
+
+            border-radius: 30px;
+            /* Creates pill-shaped button */
+
+            cursor: pointer;
+            /* Shows hand cursor */
+
+            box-shadow: 0 2px 8px #aaa;
+            /* Adds a small shadow */
+        }
+
+
+        /* ============================= */
+        /* STYLE 5 - GOLD SEARCH */
+        /* ============================= */
+
+        .style5 {
+            /* Styles the fifth input */
+
+            border: 2px solid #d4a017;
+            /* Golden border */
+
+            border-radius: 10px;
+            /* Rounded corners */
+        }
+
+
+        .button5 {
+            /* Styles the fifth button */
+
+            padding: 12px 22px;
+            /* Adds button spacing */
+
+            background: #d4a017;
+            /* Golden background */
+
+            color: #3b0000;
+            /* Dark-red text */
+
+            border: none;
+            /* Removes default border */
+
+            border-radius: 10px;
+            /* Rounded corners */
+
+            font-weight: bold;
+            /* Makes button text bold */
+
+            cursor: pointer;
+            /* Shows hand cursor */
+        }
+
+
+        /* ============================= */
+        /* HOVER EFFECT FOR BUTTONS */
+        /* ============================= */
+
+        button:hover {
+            /* Applies to every search button */
+
+            opacity: 0.85;
+            /* Slightly fades the button */
+        }
+
+
+    </style>
+    <!-- Ends the CSS section -->
+
+</head>
+<!-- Ends the head section -->
+
+
+<body>
+<!-- Starts the visible webpage -->
+
+
+    <h1>🍗 Anusha Biryani Paradise</h1>
+    <!-- Restaurant name -->
+
+
+    <!-- ============================= -->
+    <!-- STYLE 1 -->
+    <!-- ============================= -->
+
+    <h2>Style 1 - Simple</h2>
+    <!-- Heading for the first search style -->
+
+
+    <input
+        type="search"
+        class="search style1"
+        placeholder="Search food..."
+    >
+    <!--
+        Creates the search input.
+
+        type="search" = search field.
+
+        class="search" = common search styling.
+
+        class="style1" = first design.
+
+        placeholder = text displayed before typing.
+    -->
+
+
+    <button class="button1">
+        🔍 Search
+    </button>
+    <!-- Creates the first search button -->
+
+
+
+    <!-- ============================= -->
+    <!-- STYLE 2 -->
+    <!-- ============================= -->
+
+    <h2>Style 2 - Round</h2>
+    <!-- Heading for the second style -->
+
+
+    <input
+        type="search"
+        class="search style2"
+        placeholder="Search biryani..."
+    >
+    <!-- Creates the second rounded search box -->
+
+
+    <button class="button2">
+        🔍 Search
+    </button>
+    <!-- Creates the orange rounded button -->
+
+
+
+    <!-- ============================= -->
+    <!-- STYLE 3 -->
+    <!-- ============================= -->
+
+    <h2>Style 3 - Outline</h2>
+    <!-- Heading for the third style -->
+
+
+    <input
+        type="search"
+        class="search style3"
+        placeholder="Search starters..."
+    >
+    <!-- Creates the outline-style search box -->
+
+
+    <button class="button3">
+        🔍 Search
+    </button>
+    <!-- Creates the outline search button -->
+
+
+
+    <!-- ============================= -->
+    <!-- STYLE 4 -->
+    <!-- ============================= -->
+
+    <h2>Style 4 - Pill</h2>
+    <!-- Heading for the fourth style -->
+
+
+    <input
+        type="search"
+        class="search style4"
+        placeholder="Search desserts..."
+    >
+    <!-- Creates the pill-shaped search box -->
+
+
+    <button class="button4">
+        🔍 Search
+    </button>
+    <!-- Creates the pill-shaped search button -->
+
+
+
+    <!-- ============================= -->
+    <!-- STYLE 5 -->
+    <!-- ============================= -->
+
+    <h2>Style 5 - Gold</h2>
+    <!-- Heading for the fifth style -->
+
+
+    <input
+        type="search"
+        class="search style5"
+        placeholder="Search special dishes..."
+    >
+    <!-- Creates the golden search box -->
+
+
+    <button class="button5">
+        🔍 Search
+    </button>
+    <!-- Creates the golden search button -->
+
+
+</body>
+<!-- Ends the visible webpage -->
+
+
+</html>
+<!-- Ends the HTML document -->
+```

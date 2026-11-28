@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Animations & Transitions</title>
+
+<style>
+
+/* ===========================
+   DEFINITIONS (IMPORTANT)
+=========================== */
+
+/*
+TRANSITION:
+- Used to animate a property change smoothly.
+- Triggered by an event (like :hover).
+- Example: change opacity, transform, color smoothly.
+
+ANIMATION:
+- Uses @keyframes to create continuous or complex motion.
+- Runs automatically or can be controlled with classes.
+
+COMMON PROPERTIES:
+transition: property duration timing-function delay;
+animation: name duration timing-function delay iteration direction;
+*/
+
+/* Page styling */
+body {
+    font-family: Arial;
+    background: #f4f4f4;
+    padding: 30px;
+    text-align: center;
+}
+
+/* Grid layout for images */
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* Common image style */
+.card {
+    overflow: hidden; /* Hide overflow for zoom/slide */
+    border-radius: 10px;
+}
+
+/* Image */
+.card img {
+    width: 100%;
+    display: block;
+
+    /* Transition applied to ALL properties */
+    transition: all 0.5s ease;
+    /*
+    transition explanation:
+    all → apply to all properties
+    0.5s → duration
+    ease → speed curve (slow-fast-slow)
+    */
+}
+
+/* ===========================
+   TRANSITION EXAMPLES
+=========================== */
+
+/* 1. ZOOM EFFECT */
+.zoom:hover img {
+    transform: scale(1.2);
+    /*
+    transform: scale(1.2)
+    → increases image size to 120%
+    */
+}
+
+/* 2. ROTATE EFFECT */
+.rotate:hover img {
+    transform: rotate(10deg);
+    /*
+    rotate image by 10 degrees
+    */
+}
+
+/* 3. GRAYSCALE FILTER */
+.grayscale:hover img {
+    filter: grayscale(100%);
+    /*
+    filter makes image black & white
+    */
+}
+
+/* 4. BLUR EFFECT */
+.blur:hover img {
+    filter: blur(3px);
+}
+
+/* 5. OPACITY FADE */
+.fade:hover img {
+    opacity: 0.5;
+}
+
+/* 6. SLIDE EFFECT */
+.slide:hover img {
+    transform: translateX(20px);
+    /*
+    moves image horizontally
+    */
+}
+
+/* ===========================
+   ANIMATION EXAMPLES
+=========================== */
+
+/* 7. CONTINUOUS ZOOM ANIMATION */
+.animate-zoom img {
+    animation: zoomAnim 3s infinite alternate;
+    /*
+    zoomAnim → keyframe name
+    3s → duration
+    infinite → repeats forever
+    alternate → forward + reverse
+    */
+}
+
+/* Keyframes for zoom */
+@keyframes zoomAnim {
+    from { transform: scale(1); }
+    to { transform: scale(1.2); }
+}
+
+/* 8. ROTATION ANIMATION */
+.animate-rotate img {
+    animation: rotateAnim 4s linear infinite;
+}
+
+/* Keyframes for rotation */
+@keyframes rotateAnim {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* 9. BOUNCE EFFECT */
+.animate-bounce img {
+    animation: bounce 1s infinite;
+}
+
+/* Keyframes for bounce */
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* ===========================
+   TIMING FUNCTIONS
+=========================== */
+
+/*
+ease → slow-fast-slow
+linear → same speed
+ease-in → slow start
+ease-out → slow end
+ease-in-out → slow start & end
+*/
+
+.timing img {
+    transition: transform 1s ease-in-out;
+}
+
+.timing:hover img {
+    transform: scale(1.3);
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>Image Transitions & Animations</h2>
+
+<div class="container">
+
+    <!-- Transition Effects -->
+    <div class="card zoom">
+        <img src="Animation.jpeg" alt="">
+        <p>Zoom</p>
+    </div>
+
+    <div class="card rotate">
+        <img src="Transistion.jpeg" alt="">
+        <p>Rotate</p>
+    </div>
+
+    <div class="card grayscale">
+        <img src="Burger.jpeg" alt="">
+        <p>Grayscale</p>
+    </div>
+
+    <div class="card blur">
+        <img src="Inset.jpeg" alt="">
+        <p>Blur</p>
+    </div>
+
+    <div class="card fade">
+        <img src="Animation.jpeg" alt="">
+        <p>Fade</p>
+    </div>
+
+    <div class="card slide">
+        <img src="Transistion.jpeg" alt="">
+        <p>Slide</p>
+    </div>
+
+    <!-- Animation Effects -->
+    <div class="card animate-zoom">
+        <img src="Pizza.jpeg" alt="">
+        <p>Auto Zoom Animation</p>
+    </div>
+
+    <div class="card animate-rotate">
+        <img src="Inset.jpeg" alt="">
+        <p>Rotate Animation</p>
+    </div>
+
+    <div class="card animate-bounce">
+        <img src="Animation.jpeg" alt="">
+        <p>Bounce Animation</p>
+    </div>
+
+    <!-- Timing Function -->
+    <div class="card timing">
+        <img src="Animation.jpeg" alt="">
+        <p>Timing Function</p>
+        <br><br><br>
+    </div>
+
+</div>
+
+</body>
+</html>

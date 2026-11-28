@@ -1,0 +1,171 @@
+/* Removes default margin and padding */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* Styles the complete webpage */
+body {
+    font-family: Arial, sans-serif;
+    /* Sets the font */
+
+    background-color: #f5f5f5;
+    /* Light background color */
+
+    padding: 30px;
+    /* Adds space around the FAQ section */
+}
+
+
+/* Main FAQ section */
+.faq {
+    max-width: 800px;
+    /* Sets maximum width */
+
+    margin: auto;
+    /* Centers the FAQ section */
+
+    background-color: white;
+    /* White background */
+
+    padding: 30px;
+    /* Adds inside spacing */
+
+    border-radius: 10px;
+    /* Rounds the corners */
+
+    box-shadow: 0 3px 10px #ccc;
+    /* Adds a simple shadow */
+}
+
+
+/* FAQ heading */
+.faq h1 {
+    text-align: center;
+    /* Centers the heading */
+
+    color: #b30000;
+    /* Restaurant red color */
+
+    margin-bottom: 10px;
+    /* Adds space below heading */
+}
+
+
+/* FAQ description */
+.subtitle {
+    text-align: center;
+    /* Centers the description */
+
+    color: #666;
+    /* Gray text */
+
+    margin-bottom: 25px;
+    /* Adds space below description */
+}
+
+
+/* FAQ box */
+.faq-box {
+    width: 100%;
+    /* Uses full available width */
+}
+
+
+/* Individual FAQ item */
+details {
+    border: 1px solid #ddd;
+    /* Adds a border */
+
+    margin-bottom: 10px;
+    /* Adds space between questions */
+
+    border-radius: 6px;
+    /* Rounds the corners */
+
+    overflow: hidden;
+    /* Keeps content inside rounded corners */
+}
+
+
+/* FAQ question */
+summary {
+    padding: 16px;
+    /* Adds space around question */
+
+    background-color: #b30000;
+    /* Red background */
+
+    color: white;
+    /* White question text */
+
+    font-weight: bold;
+    /* Makes question bold */
+
+    cursor: pointer;
+    /* Shows pointer when mouse is over question */
+
+    list-style: none;
+    /* Removes default arrow */
+}
+
+
+/* Adds a plus sign before the question */
+summary::before {
+    content: "+";
+    /* Displays plus symbol */
+
+    margin-right: 10px;
+    /* Adds space between plus and question */
+}
+
+
+/* Changes plus to minus when FAQ is open */
+details[open] summary::before {
+    content: "-";
+    /* Displays minus symbol */
+}
+
+
+/* FAQ answer */
+details p {
+    padding: 15px;
+    /* Adds space inside answer */
+
+    background-color: #fff8f8;
+    /* Very light red background */
+
+    color: #444;
+    /* Dark gray text */
+
+    line-height: 1.6;
+    /* Improves readability */
+}
+
+
+/* Mobile responsive design */
+@media (max-width: 600px) {
+
+    body {
+        padding: 10px;
+        /* Reduces page spacing on mobile */
+    }
+
+    .faq {
+        padding: 20px;
+        /* Reduces FAQ padding */
+    }
+
+    .faq h1 {
+        font-size: 24px;
+        /* Makes heading smaller */
+    }
+
+    summary {
+        padding: 13px;
+        /* Reduces question padding */
+    }
+
+}

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<!-- Tells the browser that this is an HTML5 document -->
+
+<html lang="en">
+<!-- Starts the HTML document.
+     lang="en" means the webpage language is English -->
+
+<head>
+<!-- Starts the head section.
+     The head contains information about the webpage -->
+
+    <!-- Character encoding -->
+    <meta charset="UTF-8">
+    <!-- UTF-8 allows the webpage to display characters,
+         symbols, and special characters correctly -->
+
+
+    <!-- Responsive design -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Makes the webpage responsive.
+         width=device-width makes the page width equal to the device width.
+         initial-scale=1.0 sets the initial zoom level to normal -->
+
+
+    <!-- Page title -->
+    <title>Image Filters</title>
+    <!-- Sets the title shown in the browser tab -->
+
+
+    <style>
+    /* Starts the CSS section.
+       CSS controls the appearance and layout of the webpage */
+
+
+        /* =================================================
+           RESET DEFAULT SPACING
+           ================================================= */
+
+        * {
+        /* The * selector selects ALL HTML elements */
+
+            margin: 0;
+            /* Removes the default margin from all elements */
+
+            padding: 0;
+            /* Removes the default padding from all elements */
+
+            box-sizing: border-box;
+            /* Makes width and height include padding and border.
+               This makes sizing easier to control */
+
+            font-family: Arial, sans-serif;
+            /* Sets Arial as the main font.
+               If Arial is unavailable, a sans-serif font is used */
+        }
+
+
+        /* =================================================
+           PAGE STYLING
+           ================================================= */
+
+        body {
+        /* Selects the entire webpage body */
+
+            background: #f4f4f4;
+            /* Sets a light gray background color */
+
+            text-align: center;
+            /* Centers text inside the body */
+
+            padding: 20px;
+            /* Adds 20px of space inside the body */
+        }
+
+
+        /* =================================================
+           HEADING STYLE
+           ================================================= */
+
+        h1 {
+        /* Selects the <h1> heading */
+
+            margin-bottom: 20px;
+            /* Adds 20px of space below the heading */
+        }
+
+
+        /* =================================================
+           CONTAINER FOR IMAGES
+           ================================================= */
+
+        .container {
+        /* Selects the element with class="container" */
+
+            display: flex;
+            /* Changes the container into a Flexbox container.
+               Its child elements can be arranged using Flexbox */
+
+            flex-wrap: wrap;
+            /* Allows the image boxes to move to the next line
+               when there is not enough horizontal space */
+
+            justify-content: center;
+            /* Centers the image boxes horizontally */
+
+            gap: 20px;
+            /* Adds 20px of space between the image boxes */
+        }
+
+
+        /* =================================================
+           EACH IMAGE BOX
+           ================================================= */
+
+        .image-box {
+        /* Selects every element with class="image-box" */
+
+            width: 250px;
+            /* Sets each image box to 250px wide */
+        }
+
+
+        /* =================================================
+           IMAGE STYLING
+           ================================================= */
+
+        .image-box img {
+        /* Selects <img> elements inside .image-box */
+
+            width: 100%;
+            /* Makes the image use 100% of its parent's width.
+               Since the box is 250px wide,
+               the image becomes 250px wide */
+
+            border-radius: 10px;
+            /* Rounds the four corners of the image */
+
+            transition: 0.4s;
+            /* Makes changes to the image happen smoothly
+               over 0.4 seconds */
+        }
+
+
+        /* =================================================
+           CAPTION TEXT
+           ================================================= */
+
+        .image-box p {
+        /* Selects <p> elements inside .image-box */
+
+            margin-top: 10px;
+            /* Adds 10px of space above the caption */
+        }
+
+
+        /* =================================================
+           FILTERS
+           ================================================= */
+
+
+        /* GRAYSCALE FILTER */
+
+        .grayscale img {
+        /* Selects an image inside an element
+           having the class "grayscale" */
+
+            filter: grayscale(100%);
+            /* Converts the image completely to grayscale.
+               100% means there is no color,
+               so the image appears black and white */
+        }
+
+
+        /* BLUR FILTER */
+
+        .blur img {
+        /* Selects an image inside the .blur element */
+
+            filter: blur(4px);
+            /* Applies a 4px blur effect to the image */
+        }
+
+
+        /* BRIGHTNESS FILTER */
+
+        .brightness img {
+        /* Selects an image inside the .brightness element */
+
+            filter: brightness(150%);
+            /* Increases the image brightness to 150%.
+               100% = normal brightness
+               150% = brighter than normal */
+        }
+
+
+        /* CONTRAST FILTER */
+
+        .contrast img {
+        /* Selects an image inside the .contrast element */
+
+            filter: contrast(200%);
+            /* Increases the contrast to 200%.
+               This makes light areas lighter
+               and dark areas darker */
+        }
+
+
+        /* SEPIA FILTER */
+
+        .sepia img {
+        /* Selects an image inside the .sepia element */
+
+            filter: sepia(100%);
+            /* Applies a full sepia effect.
+               This gives the image a brown/vintage appearance */
+        }
+
+
+        /* =================================================
+           HOVER EFFECT
+           ================================================= */
+
+        .image-box:hover img {
+        /* :hover means this CSS applies when
+           the mouse pointer is placed over an image box */
+
+            filter: none;
+            /* Removes the image filter when the mouse
+               is placed over the image */
+        }
+
+
+    </style>
+    <!-- Ends the CSS section -->
+
+</head>
+<!-- Ends the head section -->
+
+
+<body>
+<!-- Starts the visible webpage content -->
+
+
+    <!-- Page heading -->
+    <h1>Image Filters Example</h1>
+    <!-- Displays the main heading on the webpage -->
+
+
+    <!-- Image container -->
+    <div class="container">
+    <!-- Creates the main container for all five images.
+         The CSS .container makes these images use Flexbox -->
+
+
+        <!-- =============================================
+             GRAYSCALE IMAGE
+             ============================================= -->
+
+        <div class="image-box grayscale">
+        <!-- Creates an image box.
+             image-box gives it the basic box styling.
+             grayscale applies the grayscale filter -->
+
+            <img src="Animation.jpeg" alt="Sample">
+            <!-- Displays the nature.jpeg image.
+                 src tells the browser which image to load.
+                 alt provides alternative text if the image
+                 cannot be displayed -->
+
+            <p>Grayscale</p>
+            <!-- Displays the text "Grayscale" below the image -->
+
+        </div>
+        <!-- Ends the grayscale image box -->
+
+
+        <!-- =============================================
+             BLUR IMAGE
+             ============================================= -->
+
+        <div class="image-box blur">
+        <!-- Creates another image box.
+             blur applies the blur filter -->
+
+            <img src="Transistion.jpeg" alt="Sample">
+            <!-- Displays the same nature.jpeg image -->
+
+            <p>Blur</p>
+            <!-- Displays "Blur" below the image -->
+
+        </div>
+        <!-- Ends the blur image box -->
+
+
+        <!-- =============================================
+             BRIGHTNESS IMAGE
+             ============================================= -->
+
+        <div class="image-box brightness">
+        <!-- Creates an image box.
+             brightness applies the brightness filter -->
+
+            <img src="nature.jpeg" alt="Sample">
+            <!-- Displays the same image -->
+
+            <p>Brightness</p>
+            <!-- Displays "Brightness" below the image -->
+
+        </div>
+        <!-- Ends the brightness image box -->
+
+
+        <!-- =============================================
+             CONTRAST IMAGE
+             ============================================= -->
+
+        <div class="image-box contrast">
+        <!-- Creates an image box.
+             contrast applies the contrast filter -->
+
+            <img src="Transistion.jpeg" alt="Sample">
+            <!-- Displays the same image -->
+
+            <p>Contrast</p>
+            <!-- Displays "Contrast" below the image -->
+
+        </div>
+        <!-- Ends the contrast image box -->
+
+
+        <!-- =============================================
+             SEPIA IMAGE
+             ============================================= -->
+
+        <div class="image-box sepia">
+        <!-- Creates an image box.
+             sepia applies the sepia filter -->
+
+            <img src="Inset.jpeg" alt="Sample">
+            <!-- Displays the same image -->
+
+            <p>Sepia</p>
+            <!-- Displays "Sepia" below the image -->
+
+        </div>
+        <!-- Ends the sepia image box -->
+
+
+    </div>
+    <!-- Ends the main image container -->
+
+
+</body>
+<!-- Ends the visible webpage content -->
+
+
+</html>
+<!-- Ends the HTML document -->

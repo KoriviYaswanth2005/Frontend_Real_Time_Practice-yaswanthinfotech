@@ -1,0 +1,344 @@
+<!DOCTYPE html> 
+<!-- Declares HTML5 document -->
+
+<html lang="en"> 
+<!-- Root HTML element, language = English -->
+
+<head>
+
+<meta charset="UTF-8"> 
+<!-- Supports all characters (including symbols/emojis) -->
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<!-- Makes page responsive on mobile & desktop -->
+
+<title>All Dot Spinners</title> 
+<!-- Browser tab title -->
+
+<style>
+
+/* ===== RESET ===== */
+*{
+    margin:0; 
+    /* Removes default margin */
+
+    padding:0; 
+    /* Removes default padding */
+
+    box-sizing:border-box; 
+    /* Includes padding + border in size */
+
+    font-family:Arial, sans-serif; 
+    /* Sets default font */
+}
+
+/* ===== PAGE LAYOUT ===== */
+body{
+    background:#111; 
+    /* Dark background */
+
+    color:#fff; 
+    /* White text */
+
+    display:grid; 
+    /* Grid layout system */
+
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); 
+    /* Responsive columns */
+
+    gap:30px; 
+    /* Space between boxes */
+
+    padding:40px; 
+    /* Page padding */
+
+    text-align:center; 
+    /* Center text */
+}
+
+/* ===== BOX STYLE ===== */
+.box{
+    background:#222; 
+    /* Dark card background */
+
+    padding:20px; 
+    /* Inner spacing */
+
+    border-radius:10px; 
+    /* Rounded corners */
+}
+
+/* Title */
+h2{
+    margin-bottom:15px; 
+    /* Space below title */
+
+    font-size:16px; 
+    /* Small heading */
+}
+
+/* ============================= */
+/* 1. BOUNCING DOTS */
+/* ============================= */
+.bounce{
+    display:flex; 
+    /* Arrange dots in row */
+
+    justify-content:center; 
+    /* Center horizontally */
+
+    gap:10px; 
+    /* Space between dots */
+}
+
+.bounce span{
+    width:12px; 
+    /* Dot width */
+
+    height:12px; 
+    /* Dot height */
+
+    background:cyan; 
+    /* Color */
+
+    border-radius:50%; 
+    /* Circle shape */
+
+    animation:bounce 0.6s infinite alternate; 
+    /* Animation effect */
+}
+
+/* Delay each dot */
+.bounce span:nth-child(2){
+    animation-delay:0.2s;
+}
+
+.bounce span:nth-child(3){
+    animation-delay:0.4s;
+}
+
+/* ============================= */
+/* 2. PULSE DOTS */
+/* ============================= */
+.pulse{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+}
+
+.pulse span{
+    width:12px;
+    height:12px;
+    background:lime;
+    border-radius:50%;
+    animation:pulse 1s infinite;
+}
+
+.pulse span:nth-child(2){
+    animation-delay:0.2s;
+}
+
+.pulse span:nth-child(3){
+    animation-delay:0.4s;
+}
+
+/* ============================= */
+/* 3. SCALING DOTS */
+/* ============================= */
+.scale{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+}
+
+.scale span{
+    width:12px;
+    height:12px;
+    background:orange;
+    border-radius:50%;
+    animation:scale 1s infinite;
+}
+
+.scale span:nth-child(2){
+    animation-delay:0.2s;
+}
+
+.scale span:nth-child(3){
+    animation-delay:0.4s;
+}
+
+/* ============================= */
+/* 4. FADING DOTS */
+/* ============================= */
+.fade{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+}
+
+.fade span{
+    width:12px;
+    height:12px;
+    background:magenta;
+    border-radius:50%;
+    animation:fade 1s infinite;
+}
+
+.fade span:nth-child(2){
+    animation-delay:0.2s;
+}
+
+.fade span:nth-child(3){
+    animation-delay:0.4s;
+}
+
+/* ============================= */
+/* 5. ROTATING DOTS */
+/* ============================= */
+.rotate{
+    position:relative; 
+    /* Needed for absolute positioning */
+
+    width:40px;
+    height:40px;
+    margin:auto;
+}
+
+.rotate span{
+    position:absolute; 
+    /* Place dots inside circle */
+
+    width:10px;
+    height:10px;
+    background:red;
+    border-radius:50%;
+}
+
+/* Position dots in circle shape */
+.rotate span:nth-child(1){
+    top:0;
+    left:50%;
+}
+
+.rotate span:nth-child(2){
+    right:0;
+    top:50%;
+}
+
+.rotate span:nth-child(3){
+    bottom:0;
+    left:50%;
+}
+
+.rotate span:nth-child(4){
+    left:0;
+    top:50%;
+}
+
+/* Rotate whole container */
+.rotate{
+    animation:spin 1s linear infinite;
+}
+
+/* ============================= */
+/* KEYFRAMES (ANIMATIONS) */
+/* ============================= */
+
+/* Bounce effect */
+@keyframes bounce{
+    from{transform:translateY(0);} 
+    /* Start position */
+
+    to{transform:translateY(-10px);} 
+    /* Move up */
+}
+
+/* Pulse effect */
+@keyframes pulse{
+    0%,100%{transform:scale(1);} 
+    /* Normal size */
+
+    50%{transform:scale(1.5);} 
+    /* Bigger */
+}
+
+/* Scale effect */
+@keyframes scale{
+    0%,100%{transform:scale(1);} 
+    /* Normal */
+
+    50%{transform:scale(0.5);} 
+    /* Shrink */
+}
+
+/* Fade effect */
+@keyframes fade{
+    0%,100%{opacity:1;} 
+    /* Visible */
+
+    50%{opacity:0.3;} 
+    /* Faded */
+}
+
+/* Rotation */
+@keyframes spin{
+    100%{transform:rotate(360deg);} 
+    /* Full rotation */
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== BOUNCING DOTS ===== -->
+<div class="box">
+    <h2>Bouncing Dots</h2>
+    <div class="bounce">
+        <span></span><span></span><span></span>
+    </div>
+</div>
+
+<!-- ===== PULSE DOTS ===== -->
+<div class="box">
+    <h2>Pulse Dots</h2>
+    <div class="pulse">
+        <span></span><span></span><span></span>
+    </div>
+</div>
+
+<!-- ===== SCALE DOTS ===== -->
+<div class="box">
+    <h2>Scaling Dots</h2>
+    <div class="scale">
+        <span></span><span></span><span></span>
+    </div>
+</div>
+
+<!-- ===== FADE DOTS ===== -->
+<div class="box">
+    <h2>Fading Dots</h2>
+    <div class="fade">
+        <span></span><span></span><span></span>
+    </div>
+</div>
+
+<!-- ===== ROTATING DOTS ===== -->
+<div class="box">
+    <h2>Rotating Dots</h2>
+    <div class="rotate">
+        <span></span><span></span><span></span><span></span>
+    </div>
+</div>
+<!--JavaScript behavior-->
+<script>
+    alert("Custom Loading Spinner..."); // Show loading spinner alert
+
+    //Adding animations for the loading spinner
+    setTimeout(() => {
+        document.querySelector('.box').style.display = 'none'; // Hide spinner after 3 seconds
+    }, 3000); // Hide after 3 seconds
+
+</script>
+</body>
+</html>

@@ -1,0 +1,1524 @@
+
+<!DOCTYPE html>
+<!-- Tells the browser that this document uses HTML5. -->
+
+<html lang="en">
+<!-- Starts the HTML document and sets the language to English. -->
+
+
+<head>
+<!-- Starts the head section of the webpage. -->
+
+
+    <meta charset="UTF-8">
+    <!-- Allows the webpage to display characters, symbols and emojis correctly. -->
+
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Makes the webpage responsive on mobile, tablet and desktop devices. -->
+
+
+    <title>Anusha Biryaani Paradise - Customer Form</title>
+    <!-- Sets the title displayed in the browser tab. -->
+
+
+    <style>
+    /* Starts the CSS section. */
+
+
+        * {
+        /* Selects every element on the webpage. */
+
+
+            box-sizing: border-box;
+            /* Includes padding and border inside the element's total width. */
+
+
+        }
+
+
+        body {
+        /* Styles the complete webpage body. */
+
+
+            margin: 0;
+            /* Removes the browser's default margin. */
+
+
+            padding: 40px 20px;
+            /* Adds space around the main webpage content. */
+
+
+            font-family: Arial, sans-serif;
+            /* Sets Arial as the main font. */
+
+
+            background: linear-gradient(
+                135deg,
+                #7b1e1e,
+                #e09f3e
+            );
+            /* Creates a restaurant-style red and golden gradient background. */
+
+
+            min-height: 100vh;
+            /* Makes the body at least as tall as the complete screen. */
+
+
+        }
+
+
+        .form-container {
+        /* Creates the main form card. */
+
+
+            max-width: 850px;
+            /* Prevents the form from becoming too wide. */
+
+
+            margin: auto;
+            /* Centers the form horizontally. */
+
+
+            background: white;
+            /* Gives the main form a white background. */
+
+
+            padding: 35px;
+            /* Adds space inside the form container. */
+
+
+            border-radius: 20px;
+            /* Rounds the corners of the main form card. */
+
+
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+            /* Adds a soft shadow around the form card. */
+
+
+        }
+
+
+        .restaurant-name {
+        /* Styles the restaurant name. */
+
+
+            text-align: center;
+            /* Centers the restaurant name. */
+
+
+            color: #8b1e1e;
+            /* Gives the restaurant name a dark red color. */
+
+
+            font-size: 32px;
+            /* Makes the restaurant name large. */
+
+
+            margin-bottom: 5px;
+            /* Adds a small space below the restaurant name. */
+
+
+        }
+
+
+        .tagline {
+        /* Styles the restaurant tagline. */
+
+
+            text-align: center;
+            /* Centers the tagline. */
+
+
+            color: #d18b25;
+            /* Gives the tagline a golden color. */
+
+
+            font-size: 18px;
+            /* Sets the tagline text size. */
+
+
+            font-weight: bold;
+            /* Makes the tagline bold. */
+
+
+            margin-bottom: 25px;
+            /* Adds space below the tagline. */
+
+
+        }
+
+
+        h2 {
+        /* Styles the main form heading. */
+
+
+            text-align: center;
+            /* Centers the heading. */
+
+
+            color: #333;
+            /* Sets the heading color to dark gray. */
+
+
+            margin-bottom: 10px;
+            /* Adds space below the heading. */
+
+
+        }
+
+
+        .description {
+        /* Styles the description below the heading. */
+
+
+            text-align: center;
+            /* Centers the description. */
+
+
+            color: #777;
+            /* Gives the description a gray color. */
+
+
+            margin-bottom: 30px;
+            /* Adds space below the description. */
+
+
+        }
+
+
+        fieldset {
+        /* Styles every fieldset element. */
+
+
+            border: 2px solid #b02a2a;
+            /* Creates a dark-red border around each section. */
+
+
+            border-radius: 15px;
+            /* Rounds the corners of each fieldset. */
+
+
+            padding: 30px 25px 20px;
+            /* Adds space inside the fieldset. */
+
+
+            margin-bottom: 25px;
+            /* Adds space between different fieldsets. */
+
+
+            background: #fffaf5;
+            /* Gives each fieldset a warm restaurant-style background. */
+
+
+            position: relative;
+            /* Allows elements inside the fieldset to be positioned relative to it. */
+
+
+        }
+
+
+        legend {
+        /* Styles the legend element. */
+
+
+            padding: 8px 20px;
+            /* Adds space around the legend text. */
+
+
+            background: linear-gradient(
+                135deg,
+                #8b1e1e,
+                #d18b25
+            );
+            /* Gives the legend a red-to-gold gradient. */
+
+
+            color: white;
+            /* Makes the legend text white. */
+
+
+            font-size: 18px;
+            /* Sets the legend text size. */
+
+
+            font-weight: bold;
+            /* Makes the legend text bold. */
+
+
+            border-radius: 25px;
+            /* Creates a pill-shaped legend. */
+
+
+            box-shadow: 0 5px 15px rgba(139, 30, 30, 0.3);
+            /* Adds a soft shadow below the legend. */
+
+
+        }
+
+
+        .form-group {
+        /* Creates spacing around each form field. */
+
+
+            margin-bottom: 20px;
+            /* Adds 20px space below every form group. */
+
+
+        }
+
+
+        label {
+        /* Styles all normal labels. */
+
+
+            display: block;
+            /* Places the label on its own line. */
+
+
+            margin-bottom: 8px;
+            /* Adds space between the label and its input. */
+
+
+            font-weight: bold;
+            /* Makes the label text bold. */
+
+
+            color: #333;
+            /* Sets the label text color. */
+
+
+        }
+
+
+        input,
+        select,
+        textarea {
+        /* Selects input, select and textarea elements. */
+
+
+            width: 100%;
+            /* Makes the fields occupy the available width. */
+
+
+            padding: 13px 15px;
+            /* Adds space inside the fields. */
+
+
+            border: 2px solid #ddd;
+            /* Creates a light-gray border. */
+
+
+            border-radius: 10px;
+            /* Rounds the corners of the fields. */
+
+
+            font-size: 16px;
+            /* Sets the text size inside the fields. */
+
+
+            outline: none;
+            /* Removes the browser's default outline. */
+
+
+            transition: 0.3s;
+            /* Makes focus effects smooth. */
+
+
+        }
+
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+        /* Applies these styles when a form field is selected. */
+
+
+            border-color: #b02a2a;
+            /* Changes the border to dark red. */
+
+
+            box-shadow: 0 0 0 4px rgba(176, 42, 42, 0.12);
+            /* Adds a soft red glow around the selected field. */
+
+
+        }
+
+
+        textarea {
+        /* Styles textarea elements. */
+
+
+            height: 120px;
+            /* Sets the initial height of the textarea. */
+
+
+            resize: vertical;
+            /* Allows the customer to resize the textarea vertically. */
+
+
+        }
+
+
+        .two-column {
+        /* Creates a two-column layout. */
+
+
+            display: grid;
+            /* Enables CSS Grid. */
+
+
+            grid-template-columns: 1fr 1fr;
+            /* Creates two equal-width columns. */
+
+
+            gap: 20px;
+            /* Adds space between the two columns. */
+
+
+        }
+
+
+        .radio-group,
+        .checkbox-group {
+        /* Styles radio button and checkbox groups. */
+
+
+            display: flex;
+            /* Places the options in a row. */
+
+
+            gap: 25px;
+            /* Adds space between the options. */
+
+
+            flex-wrap: wrap;
+            /* Moves options to another line when necessary. */
+
+
+        }
+
+
+        .radio-option,
+        .checkbox-option {
+        /* Styles individual radio and checkbox options. */
+
+
+            display: flex;
+            /* Places the control and text beside each other. */
+
+
+            align-items: center;
+            /* Vertically centers the control and text. */
+
+
+            gap: 8px;
+            /* Adds space between the control and its label. */
+
+
+        }
+
+
+        .radio-option input,
+        .checkbox-option input {
+        /* Selects radio buttons and checkboxes. */
+
+
+            width: auto;
+            /* Prevents radio buttons and checkboxes from becoming full-width. */
+
+
+        }
+
+
+        .button-group {
+        /* Styles the button container. */
+
+
+            display: flex;
+            /* Places the buttons beside each other. */
+
+
+            gap: 15px;
+            /* Adds space between the buttons. */
+
+
+            margin-top: 10px;
+            /* Adds space above the buttons. */
+
+
+        }
+
+
+        button {
+        /* Styles all buttons. */
+
+
+            flex: 1;
+            /* Makes both buttons share the available width equally. */
+
+
+            padding: 14px;
+            /* Adds space inside the buttons. */
+
+
+            border: none;
+            /* Removes the default button border. */
+
+
+            border-radius: 10px;
+            /* Rounds the button corners. */
+
+
+            font-size: 16px;
+            /* Sets the button text size. */
+
+
+            font-weight: bold;
+            /* Makes the button text bold. */
+
+
+            cursor: pointer;
+            /* Changes the cursor to a pointer when hovering. */
+
+
+            transition: 0.3s;
+            /* Makes the hover animation smooth. */
+
+
+        }
+
+
+        .submit-btn {
+        /* Styles the submit button. */
+
+
+            background: linear-gradient(
+                135deg,
+                #8b1e1e,
+                #d18b25
+            );
+            /* Gives the submit button a red-to-gold gradient. */
+
+
+            color: white;
+            /* Makes the submit button text white. */
+
+
+        }
+
+
+        .reset-btn {
+        /* Styles the reset button. */
+
+
+            background: #eeeeee;
+            /* Gives the reset button a light-gray background. */
+
+
+            color: #333;
+            /* Makes the reset button text dark. */
+
+
+        }
+
+
+        button:hover {
+        /* Applies styles when the mouse pointer moves over a button. */
+
+
+            transform: translateY(-2px);
+            /* Moves the button slightly upward. */
+
+
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            /* Adds a shadow while hovering. */
+
+
+        }
+
+
+        .footer-text {
+        /* Styles the restaurant footer message. */
+
+
+            text-align: center;
+            /* Centers the footer text. */
+
+
+            margin-top: 25px;
+            /* Adds space above the footer. */
+
+
+            color: #777;
+            /* Gives the footer text a gray color. */
+
+
+            font-size: 14px;
+            /* Makes the footer text smaller. */
+
+
+        }
+
+
+        @media (max-width: 650px) {
+        /* Starts responsive styling for smaller screens. */
+
+
+            .form-container {
+            /* Selects the main form container. */
+
+
+                padding: 20px;
+                /* Reduces the padding on small screens. */
+
+
+            }
+
+
+            .restaurant-name {
+            /* Selects the restaurant name. */
+
+
+                font-size: 25px;
+                /* Makes the restaurant name smaller on mobile devices. */
+
+
+            }
+
+
+            .two-column {
+            /* Selects the two-column layout. */
+
+
+                grid-template-columns: 1fr;
+                /* Changes two columns into one column. */
+
+
+            }
+
+
+            .radio-group,
+            .checkbox-group {
+            /* Selects radio and checkbox groups. */
+
+
+                flex-direction: column;
+                /* Places each option on its own line. */
+
+
+                gap: 12px;
+                /* Adds vertical spacing between options. */
+
+
+            }
+
+
+            .button-group {
+            /* Selects the button container. */
+
+
+                flex-direction: column;
+                /* Places the buttons vertically. */
+
+
+            }
+
+
+        }
+        /* Ends the responsive CSS. */
+
+
+    </style>
+    <!-- Ends the CSS section. -->
+
+
+</head>
+<!-- Ends the head section. -->
+
+
+<body>
+<!-- Starts the visible webpage content. -->
+
+
+    <div class="form-container">
+    <!-- Creates the main restaurant form card. -->
+
+
+        <div class="restaurant-name">
+            🍗 Anusha Biryaani Paradise
+        </div>
+        <!-- Displays the restaurant name. -->
+
+
+        <div class="tagline">
+            "Taste the Tradition, Enjoy the Paradise!"
+        </div>
+        <!-- Displays the restaurant tagline. -->
+
+
+        <h2>
+            🍽️ Customer Order Form
+        </h2>
+        <!-- Displays the main form heading. -->
+
+
+        <p class="description">
+            Please fill in your details and select your favourite dishes.
+        </p>
+        <!-- Displays instructions for customers. -->
+
+
+        <form action="#" method="post">
+        <!--
+            Starts the customer order form.
+
+            action="#":
+            Specifies where the form data will be sent.
+
+            method="post":
+            Sends the customer information using the POST method.
+        -->
+
+
+            <fieldset>
+            <!-- Groups the customer's personal information. -->
+
+
+                <legend>
+                    👤 Customer Information
+                </legend>
+                <!-- Creates the Customer Information section title. -->
+
+
+                <div class="two-column">
+                <!-- Creates two columns for customer name fields. -->
+
+
+                    <div class="form-group">
+                    <!-- Creates the first-name field container. -->
+
+
+                        <label for="firstName">
+                            First Name
+                        </label>
+                        <!-- Creates a label for the first name. -->
+
+
+                        <input
+                            type="text"
+                            id="firstName"
+                            name="firstName"
+                            placeholder="Enter your first name"
+                            required
+                        >
+                        <!--
+                            type="text":
+                            Creates a normal text input.
+
+                            id:
+                            Gives the input a unique identifier.
+
+                            name:
+                            Identifies the data when the form is submitted.
+
+                            placeholder:
+                            Displays helpful temporary text.
+
+                            required:
+                            Makes the field compulsory.
+                        -->
+
+
+                    </div>
+                    <!-- Ends the first-name field. -->
+
+
+                    <div class="form-group">
+                    <!-- Creates the last-name field container. -->
+
+
+                        <label for="lastName">
+                            Last Name
+                        </label>
+                        <!-- Creates a label for the last name. -->
+
+
+                        <input
+                            type="text"
+                            id="lastName"
+                            name="lastName"
+                            placeholder="Enter your last name"
+                            required
+                        >
+                        <!-- Creates the last-name input field. -->
+
+
+                    </div>
+                    <!-- Ends the last-name field. -->
+
+
+                </div>
+                <!-- Ends the two-column layout. -->
+
+
+                <div class="form-group">
+                <!-- Creates the phone-number field container. -->
+
+
+                    <label for="phone">
+                        📱 Mobile Number
+                    </label>
+                    <!-- Creates the mobile number label. -->
+
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="+91 9876543210"
+                        inputmode="numeric"
+                        pattern="[0-9]{10}"
+                        maxlength="10"
+                        required
+                    >
+                    <!--
+                        type="tel":
+                        Creates a telephone input.
+
+                        inputmode="numeric":
+                        Suggests a numeric keyboard on mobile devices.
+
+                        pattern="[0-9]{10}":
+                        Requires exactly 10 digits.
+
+                        maxlength="10":
+                        Prevents more than 10 characters.
+
+                        required:
+                        Makes the mobile number compulsory.
+                    -->
+
+
+                </div>
+                <!-- Ends mobile-number field. -->
+
+
+                <div class="form-group">
+                <!-- Creates the email field container. -->
+
+
+                    <label for="email">
+                        📧 Email Address
+                    </label>
+                    <!-- Creates the email label. -->
+
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="example@gmail.com"
+                    >
+                    <!--
+                        type="email":
+                        Creates an email input field.
+
+                        The browser performs basic email validation.
+                    -->
+
+
+                </div>
+                <!-- Ends email field. -->
+
+
+            </fieldset>
+            <!-- Ends Customer Information fieldset. -->
+
+
+
+            <fieldset>
+            <!-- Groups dining preference information. -->
+
+
+                <legend>
+                    🍽️ Dining Preference
+                </legend>
+                <!-- Creates the Dining Preference section title. -->
+
+
+                <div class="radio-group">
+                <!-- Creates the dining preference radio-button group. -->
+
+
+                    <div class="radio-option">
+                    <!-- Creates the Dine-In option. -->
+
+
+                        <input
+                            type="radio"
+                            id="dinein"
+                            name="dining"
+                            value="Dine-In"
+                            required
+                        >
+                        <!-- Creates the Dine-In radio button. -->
+
+
+                        <label for="dinein">
+                            🪑 Dine-In
+                        </label>
+                        <!-- Creates the Dine-In label. -->
+
+
+                    </div>
+                    <!-- Ends Dine-In option. -->
+
+
+                    <div class="radio-option">
+                    <!-- Creates the Takeaway option. -->
+
+
+                        <input
+                            type="radio"
+                            id="takeaway"
+                            name="dining"
+                            value="Takeaway"
+                        >
+                        <!-- Creates the Takeaway radio button. -->
+
+
+                        <label for="takeaway">
+                            🥡 Takeaway
+                        </label>
+                        <!-- Creates the Takeaway label. -->
+
+
+                    </div>
+                    <!-- Ends Takeaway option. -->
+
+
+                    <div class="radio-option">
+                    <!-- Creates the Delivery option. -->
+
+
+                        <input
+                            type="radio"
+                            id="delivery"
+                            name="dining"
+                            value="Delivery"
+                        >
+                        <!-- Creates the Delivery radio button. -->
+
+
+                        <label for="delivery">
+                            🛵 Home Delivery
+                        </label>
+                        <!-- Creates the Home Delivery label. -->
+
+
+                    </div>
+                    <!-- Ends Home Delivery option. -->
+
+
+                </div>
+                <!-- Ends dining preference group. -->
+
+
+            </fieldset>
+            <!-- Ends Dining Preference fieldset. -->
+
+
+
+            <fieldset>
+            <!-- Groups the customer's food order details. -->
+
+
+                <legend>
+                    🍛 Select Your Biryani
+                </legend>
+                <!-- Creates the Biryani selection section title. -->
+
+
+                <div class="form-group">
+                <!-- Creates the biryani selection container. -->
+
+
+                    <label for="biryani">
+                        Choose Biryani
+                    </label>
+                    <!-- Creates the biryani selection label. -->
+
+
+                    <select
+                        id="biryani"
+                        name="biryani"
+                        required
+                    >
+                    <!-- Creates the biryani dropdown menu. -->
+
+
+                        <option value="">
+                            Select your favourite biryani
+                        </option>
+                        <!-- Creates the default dropdown option. -->
+
+
+                        <option value="Chicken Biryani">
+                            🍗 Chicken Biryani
+                        </option>
+                        <!-- Creates the Chicken Biryani option. -->
+
+
+                        <option value="Mutton Biryani">
+                            🐐 Mutton Biryani
+                        </option>
+                        <!-- Creates the Mutton Biryani option. -->
+
+
+                        <option value="Egg Biryani">
+                            🥚 Egg Biryani
+                        </option>
+                        <!-- Creates the Egg Biryani option. -->
+
+
+                        <option value="Veg Biryani">
+                            🥕 Veg Biryani
+                        </option>
+                        <!-- Creates the Veg Biryani option. -->
+
+
+                        <option value="Special Biryani">
+                            👑 Special Biryani
+                        </option>
+                        <!-- Creates the Special Biryani option. -->
+
+
+                    </select>
+                    <!-- Ends the biryani dropdown. -->
+
+
+                </div>
+                <!-- Ends biryani selection container. -->
+
+
+                <div class="two-column">
+                <!-- Creates two columns for quantity and spice level. -->
+
+
+                    <div class="form-group">
+                    <!-- Creates quantity field container. -->
+
+
+                        <label for="quantity">
+                            Quantity
+                        </label>
+                        <!-- Creates quantity label. -->
+
+
+                        <input
+                            type="number"
+                            id="quantity"
+                            name="quantity"
+                            min="1"
+                            max="20"
+                            value="1"
+                            required
+                        >
+                        <!--
+                            type="number":
+                            Creates a number input.
+
+                            min="1":
+                            Allows a minimum quantity of 1.
+
+                            max="20":
+                            Allows a maximum quantity of 20.
+
+                            value="1":
+                            Sets the default quantity to 1.
+                        -->
+
+
+                    </div>
+                    <!-- Ends quantity field. -->
+
+
+                    <div class="form-group">
+                    <!-- Creates spice-level field container. -->
+
+
+                        <label for="spice">
+                            🌶️ Spice Level
+                        </label>
+                        <!-- Creates spice-level label. -->
+
+
+                        <select
+                            id="spice"
+                            name="spice"
+                        >
+                        <!-- Creates spice-level dropdown. -->
+
+
+                            <option value="Mild">
+                                Mild
+                            </option>
+                            <!-- Creates Mild option. -->
+
+
+                            <option value="Medium">
+                                Medium
+                            </option>
+                            <!-- Creates Medium option. -->
+
+
+                            <option value="Spicy">
+                                Spicy
+                            </option>
+                            <!-- Creates Spicy option. -->
+
+
+                            <option value="Extra Spicy">
+                                🔥 Extra Spicy
+                            </option>
+                            <!-- Creates Extra Spicy option. -->
+
+
+                        </select>
+                        <!-- Ends spice-level dropdown. -->
+
+
+                    </div>
+                    <!-- Ends spice-level field. -->
+
+
+                </div>
+                <!-- Ends the two-column layout. -->
+
+
+            </fieldset>
+            <!-- Ends Biryani selection fieldset. -->
+
+
+
+            <fieldset>
+            <!-- Groups additional food items. -->
+
+
+                <legend>
+                    🍟 Add Extra Items
+                </legend>
+                <!-- Creates the Add Extra Items section title. -->
+
+
+                <div class="checkbox-group">
+                <!-- Creates the checkbox group for additional items. -->
+
+
+                    <div class="checkbox-option">
+                    <!-- Creates Raita option. -->
+
+
+                        <input
+                            type="checkbox"
+                            id="raita"
+                            name="extras"
+                            value="Raita"
+                        >
+                        <!-- Creates the Raita checkbox. -->
+
+
+                        <label for="raita">
+                            🥣 Raita
+                        </label>
+                        <!-- Creates the Raita label. -->
+
+
+                    </div>
+                    <!-- Ends Raita option. -->
+
+
+                    <div class="checkbox-option">
+                    <!-- Creates Salan option. -->
+
+
+                        <input
+                            type="checkbox"
+                            id="salan"
+                            name="extras"
+                            value="Salan"
+                        >
+                        <!-- Creates the Salan checkbox. -->
+
+
+                        <label for="salan">
+                            🍲 Salan
+                        </label>
+                        <!-- Creates the Salan label. -->
+
+
+                    </div>
+                    <!-- Ends Salan option. -->
+
+
+                    <div class="checkbox-option">
+                    <!-- Creates Chicken 65 option. -->
+
+
+                        <input
+                            type="checkbox"
+                            id="chicken65"
+                            name="extras"
+                            value="Chicken 65"
+                        >
+                        <!-- Creates the Chicken 65 checkbox. -->
+
+
+                        <label for="chicken65">
+                            🍗 Chicken 65
+                        </label>
+                        <!-- Creates Chicken 65 label. -->
+
+
+                    </div>
+                    <!-- Ends Chicken 65 option. -->
+
+
+                    <div class="checkbox-option">
+                    <!-- Creates Soft Drink option. -->
+
+
+                        <input
+                            type="checkbox"
+                            id="drink"
+                            name="extras"
+                            value="Soft Drink"
+                        >
+                        <!-- Creates Soft Drink checkbox. -->
+
+
+                        <label for="drink">
+                            🥤 Soft Drink
+                        </label>
+                        <!-- Creates Soft Drink label. -->
+
+
+                    </div>
+                    <!-- Ends Soft Drink option. -->
+
+
+                </div>
+                <!-- Ends additional-items checkbox group. -->
+
+
+            </fieldset>
+            <!-- Ends Add Extra Items fieldset. -->
+
+
+
+            <fieldset>
+            <!-- Groups delivery information. -->
+
+
+                <legend>
+                    📍 Delivery Details
+                </legend>
+                <!-- Creates the Delivery Details section title. -->
+
+
+                <div class="form-group">
+                <!-- Creates the address field container. -->
+
+
+                    <label for="address">
+                        🏠 Delivery Address
+                    </label>
+                    <!-- Creates the delivery-address label. -->
+
+
+                    <textarea
+                        id="address"
+                        name="address"
+                        placeholder="Enter your complete delivery address"
+                        required
+                    ></textarea>
+                    <!--
+                        Creates a multi-line address field.
+
+                        required:
+                        Makes the address compulsory.
+                    -->
+
+
+                </div>
+                <!-- Ends address field. -->
+
+
+                <div class="two-column">
+                <!-- Creates two columns for city and PIN code. -->
+
+
+                    <div class="form-group">
+                    <!-- Creates city field container. -->
+
+
+                        <label for="city">
+                            City
+                        </label>
+                        <!-- Creates city label. -->
+
+
+                        <input
+                            type="text"
+                            id="city"
+                            name="city"
+                            placeholder="Enter your city"
+                        >
+                        <!-- Creates city input field. -->
+
+
+                    </div>
+                    <!-- Ends city field. -->
+
+
+                    <div class="form-group">
+                    <!-- Creates PIN code field container. -->
+
+
+                        <label for="pincode">
+                            PIN Code
+                        </label>
+                        <!-- Creates PIN code label. -->
+
+
+                        <input
+                            type="text"
+                            id="pincode"
+                            name="pincode"
+                            inputmode="numeric"
+                            pattern="[0-9]{6}"
+                            maxlength="6"
+                            placeholder="Enter 6-digit PIN"
+                            required
+                        >
+                        <!--
+                            type="text":
+                            Creates a text field.
+
+                            inputmode="numeric":
+                            Shows a numeric keyboard on mobile devices.
+
+                            pattern="[0-9]{6}":
+                            Requires exactly six digits.
+
+                            maxlength="6":
+                            Limits the PIN code to six characters.
+
+                            required:
+                            Makes the PIN code compulsory.
+                        -->
+
+
+                    </div>
+                    <!-- Ends PIN code field. -->
+
+
+                </div>
+                <!-- Ends delivery two-column layout. -->
+
+
+            </fieldset>
+            <!-- Ends Delivery Details fieldset. -->
+
+
+
+            <fieldset>
+            <!-- Groups payment information. -->
+
+
+                <legend>
+                    💳 Payment Method
+                </legend>
+                <!-- Creates the Payment Method section title. -->
+
+
+                <div class="radio-group">
+                <!-- Creates the payment-method radio group. -->
+
+
+                    <div class="radio-option">
+                    <!-- Creates Cash option. -->
+
+
+                        <input
+                            type="radio"
+                            id="cash"
+                            name="payment"
+                            value="Cash"
+                            required
+                        >
+                        <!-- Creates Cash radio button. -->
+
+
+                        <label for="cash">
+                            💵 Cash
+                        </label>
+                        <!-- Creates Cash label. -->
+
+
+                    </div>
+                    <!-- Ends Cash option. -->
+
+
+                    <div class="radio-option">
+                    <!-- Creates UPI option. -->
+
+
+                        <input
+                            type="radio"
+                            id="upi"
+                            name="payment"
+                            value="UPI"
+                        >
+                        <!-- Creates UPI radio button. -->
+
+
+                        <label for="upi">
+                            📱 UPI
+                        </label>
+                        <!-- Creates UPI label. -->
+
+
+                    </div>
+                    <!-- Ends UPI option. -->
+
+
+                    <div class="radio-option">
+                    <!-- Creates card option. -->
+
+
+                        <input
+                            type="radio"
+                            id="card"
+                            name="payment"
+                            value="Card"
+                        >
+                        <!-- Creates card payment radio button. -->
+
+
+                        <label for="card">
+                            💳 Card
+                        </label>
+                        <!-- Creates card payment label. -->
+
+
+                    </div>
+                    <!-- Ends card option. -->
+
+
+                </div>
+                <!-- Ends payment-method group. -->
+
+
+            </fieldset>
+            <!-- Ends Payment Method fieldset. -->
+
+
+
+            <fieldset>
+            <!-- Groups special customer instructions. -->
+
+
+                <legend>
+                    📝 Special Instructions
+                </legend>
+                <!-- Creates the Special Instructions section title. -->
+
+
+                <div class="form-group">
+                <!-- Creates the instructions field container. -->
+
+
+                    <label for="message">
+                        Additional Request
+                    </label>
+                    <!-- Creates the additional-request label. -->
+
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        placeholder="Example: Less spicy, extra raita, no onions..."
+                    ></textarea>
+                    <!--
+                        Creates a multi-line field for special customer requests.
+                    -->
+
+
+                </div>
+                <!-- Ends additional-request field. -->
+
+
+            </fieldset>
+            <!-- Ends Special Instructions fieldset. -->
+
+
+
+            <div class="button-group">
+            <!-- Creates the submit and reset button container. -->
+
+
+                <button
+                    type="submit"
+                    class="submit-btn"
+                >
+                    🍛 Place Order
+                </button>
+                <!--
+                    Creates the Place Order button.
+
+                    type="submit":
+                    Submits the customer form.
+                -->
+
+
+                <button
+                    type="reset"
+                    class="reset-btn"
+                >
+                    🔄 Reset Form
+                </button>
+                <!--
+                    Creates the Reset Form button.
+
+                    type="reset":
+                    Clears the entered form information
+                    and returns fields to their default values.
+                -->
+
+
+            </div>
+            <!-- Ends the button group. -->
+
+
+        </form>
+        <!-- Ends the complete customer order form. -->
+
+
+        <p class="footer-text">
+            ❤️ Thank you for choosing Anusha Biryaani Paradise!
+        </p>
+        <!-- Displays a thank-you message to the customer. -->
+
+
+    </div>
+    <!-- Ends the main form container. -->
+
+
+</body>
+<!-- Ends the body section. -->
+
+
+</html>
+<!-- Ends the HTML document. -->

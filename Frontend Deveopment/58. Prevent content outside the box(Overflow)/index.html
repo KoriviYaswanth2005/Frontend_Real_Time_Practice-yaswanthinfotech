@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<style>
+
+/* MAIN BOX */
+.box {
+  width: 300px;        /* fixed width */
+  height: 200px;       /* fixed height */
+
+  background: #4d79ff; /* color */
+
+  color: white;        /* text color */
+  padding: 10px;
+
+  border-radius: 10px;
+
+  overflow: hidden;    /* ✅ prevents content going outside */
+  /* change to auto if you want scroll */
+
+  word-wrap: break-word; /* prevents long text overflow */
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+  This is a very long text that will never go outside the box because overflow is controlled using CSS. Even long words like Supercalifragilisticexpialidocious will break properly.
+
+</div>
+
+</body>
+</html>

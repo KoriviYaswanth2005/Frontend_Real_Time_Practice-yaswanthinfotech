@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products Data</title>
+
+<style>
+
+/* Apply border to table, rows, and cells */
+table, th, td {
+    border: 2px solid black; /* Border around table */
+    border-collapse: collapse; /* Merge borders */
+}
+
+/* Add spacing inside cells */
+th, td {
+    padding: 10px; /* Space inside cells */
+    text-align: center; /* Center text */
+}
+
+/* Header styling */
+th {
+    background: #007BFF; /* Blue background */
+    color: white; /* White text */
+}
+
+/* Apply zebra striping ONLY to table body rows */
+tbody tr:nth-child(even) {
+    background-color: #ddd; /* Light gray for better readability */
+}
+
+/* Optional hover effect */
+tbody tr:hover {
+    background-color: #bbb; /* Highlight row on hover */
+}
+
+table {
+    margin-left: 30%;
+}
+</style>
+</head>
+
+<body>
+
+<br><br>
+
+<!-- Table starts -->
+<table>
+
+    <!-- Table header -->
+    <thead>
+        <tr>
+            <th>Product ID</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price</th>
+        </tr>
+    </thead>
+
+    <!-- Table body -->
+    <tbody>
+
+        <tr>
+            <td>001</td>
+            <td>Smartphone</td>
+            <td>Electronics</td>
+            <td>$599.99</td>
+        </tr>
+
+        <tr>
+            <td>002</td>
+            <td>Laptop</td>
+            <td>Electronics</td>
+            <td>$999.99</td>
+        </tr>
+
+        <tr>
+            <td>003</td>
+            <td>T-Shirt</td>
+            <td>Apparel</td>
+            <td>$19.99</td>
+        </tr>
+
+        <tr>
+            <td>004</td>
+            <td>Smartwatch</td>
+            <td>Electronics</td>
+            <td>$9.99</td>
+        </tr>
+
+    </tbody>
+
+</table>
+
+</body>
+</html>

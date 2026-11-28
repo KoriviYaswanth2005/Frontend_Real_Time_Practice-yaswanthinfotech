@@ -1,0 +1,1202 @@
+
+<!DOCTYPE html>
+<!-- Tells the browser that this document uses HTML5. -->
+
+<html lang="en">
+<!-- Starts the HTML document and sets the page language to English. -->
+
+<head>
+<!-- Starts the head section. -->
+
+    <meta charset="UTF-8">
+    <!-- Allows the webpage to display characters correctly. -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Makes the webpage responsive on mobile devices. -->
+
+    <title>Application Registration Form</title>
+    <!-- Sets the title displayed in the browser tab. -->
+
+
+    <style>
+    /* Starts the CSS section. */
+
+
+        * {
+        /* Selects every element on the webpage. */
+
+            box-sizing: border-box;
+            /* Includes padding and border inside the element's total width. */
+
+        }
+
+
+        body {
+        /* Styles the complete webpage. */
+
+            margin: 0;
+            /* Removes the browser's default body margin. */
+
+            padding: 40px 20px;
+            /* Adds space around the webpage content. */
+
+            font-family: Arial, sans-serif;
+            /* Sets the main font. */
+
+            background: linear-gradient(
+                135deg,
+                #667eea,
+                #764ba2
+            );
+            /* Creates a diagonal purple gradient background. */
+
+            min-height: 100vh;
+            /* Makes the body at least the full height of the screen. */
+
+        }
+
+
+        .form-container {
+        /* Creates the main form container. */
+
+            max-width: 800px;
+            /* Prevents the form from becoming too wide. */
+
+            margin: auto;
+            /* Centers the form horizontally. */
+
+            background: white;
+            /* Gives the form a white background. */
+
+            padding: 35px;
+            /* Adds space inside the form container. */
+
+            border-radius: 20px;
+            /* Rounds the corners of the container. */
+
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            /* Adds a soft shadow around the form. */
+
+        }
+
+
+        h1 {
+        /* Styles the main heading. */
+
+            text-align: center;
+            /* Centers the heading. */
+
+            color: #333;
+            /* Sets the heading color. */
+
+            margin-bottom: 10px;
+            /* Adds space below the heading. */
+
+        }
+
+
+        .description {
+        /* Styles the description below the heading. */
+
+            text-align: center;
+            /* Centers the description. */
+
+            color: #777;
+            /* Gives the description a gray color. */
+
+            margin-bottom: 30px;
+            /* Adds space below the description. */
+
+        }
+
+
+        fieldset {
+        /* Styles every fieldset element. */
+
+            border: 2px solid #667eea;
+            /* Creates a purple border around the group. */
+
+            border-radius: 15px;
+            /* Rounds the fieldset corners. */
+
+            padding: 30px 25px 20px;
+            /* Adds space inside the fieldset. */
+
+            margin-bottom: 25px;
+            /* Adds space between fieldsets. */
+
+            background: #fafbff;
+            /* Gives the fieldset a very light background. */
+
+            position: relative;
+            /* Allows child elements to be positioned relative to it. */
+
+        }
+
+
+        legend {
+        /* Styles the legend element. */
+
+            padding: 8px 20px;
+            /* Adds space around the legend text. */
+
+            background: linear-gradient(
+                135deg,
+                #667eea,
+                #764ba2
+            );
+            /* Gives the legend a gradient background. */
+
+            color: white;
+            /* Makes the legend text white. */
+
+            font-size: 18px;
+            /* Sets the legend text size. */
+
+            font-weight: bold;
+            /* Makes the legend text bold. */
+
+            border-radius: 25px;
+            /* Creates a pill-shaped legend. */
+
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+            /* Adds a soft shadow below the legend. */
+
+        }
+
+
+        .form-group {
+        /* Creates spacing around each form field. */
+
+            margin-bottom: 20px;
+            /* Adds 20px space below each field. */
+
+        }
+
+
+        label {
+        /* Styles all normal labels. */
+
+            display: block;
+            /* Places the label on its own line. */
+
+            margin-bottom: 8px;
+            /* Adds space between label and input. */
+
+            font-weight: bold;
+            /* Makes label text bold. */
+
+            color: #333;
+            /* Sets label text color. */
+
+        }
+
+
+        input,
+        select,
+        textarea {
+        /* Selects input, select and textarea elements. */
+
+            width: 100%;
+            /* Makes the fields use the available width. */
+
+            padding: 13px 15px;
+            /* Adds space inside the fields. */
+
+            border: 2px solid #ddd;
+            /* Creates a light-gray border. */
+
+            border-radius: 10px;
+            /* Rounds the input corners. */
+
+            font-size: 16px;
+            /* Sets the text size. */
+
+            outline: none;
+            /* Removes the default browser outline. */
+
+            transition: 0.3s;
+            /* Makes focus changes smooth. */
+
+        }
+
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+        /* Applies styles when a field is selected. */
+
+            border-color: #667eea;
+            /* Changes the border to purple. */
+
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.12);
+            /* Adds a soft glow around the selected field. */
+
+        }
+
+
+        textarea {
+        /* Styles the textarea. */
+
+            height: 120px;
+            /* Sets the initial textarea height. */
+
+            resize: vertical;
+            /* Allows vertical resizing. */
+
+        }
+
+
+        .two-column {
+        /* Creates a two-column layout. */
+
+            display: grid;
+            /* Enables CSS Grid. */
+
+            grid-template-columns: 1fr 1fr;
+            /* Creates two equal columns. */
+
+            gap: 20px;
+            /* Adds space between the columns. */
+
+        }
+
+
+        .radio-group,
+        .checkbox-group {
+        /* Styles radio and checkbox groups. */
+
+            display: flex;
+            /* Places options in a row. */
+
+            gap: 25px;
+            /* Adds space between options. */
+
+            flex-wrap: wrap;
+            /* Moves options to the next line on small screens. */
+
+        }
+
+
+        .radio-option,
+        .checkbox-option {
+        /* Styles each radio/checkbox option. */
+
+            display: flex;
+            /* Places the input and text beside each other. */
+
+            align-items: center;
+            /* Vertically centers the input and label. */
+
+            gap: 8px;
+            /* Adds space between the control and text. */
+
+        }
+
+
+        .radio-option input,
+        .checkbox-option input {
+        /* Selects radio buttons and checkboxes. */
+
+            width: auto;
+            /* Prevents them from becoming full-width. */
+
+        }
+
+
+        .button-group {
+        /* Styles the button container. */
+
+            display: flex;
+            /* Places buttons beside each other. */
+
+            gap: 15px;
+            /* Adds space between buttons. */
+
+            margin-top: 10px;
+            /* Adds space above the buttons. */
+
+        }
+
+
+        button {
+        /* Styles all buttons. */
+
+            flex: 1;
+            /* Makes buttons share the available width equally. */
+
+            padding: 14px;
+            /* Adds space inside the buttons. */
+
+            border: none;
+            /* Removes the default border. */
+
+            border-radius: 10px;
+            /* Rounds the button corners. */
+
+            font-size: 16px;
+            /* Sets the button text size. */
+
+            font-weight: bold;
+            /* Makes button text bold. */
+
+            cursor: pointer;
+            /* Changes the mouse cursor to a pointer. */
+
+            transition: 0.3s;
+            /* Makes hover animation smooth. */
+
+        }
+
+
+        .submit-btn {
+        /* Styles the submit button. */
+
+            background: linear-gradient(
+                135deg,
+                #667eea,
+                #764ba2
+            );
+            /* Gives the submit button a gradient. */
+
+            color: white;
+            /* Makes the button text white. */
+
+        }
+
+
+        .reset-btn {
+        /* Styles the reset button. */
+
+            background: #eeeeee;
+            /* Gives the reset button a light-gray background. */
+
+            color: #333;
+            /* Makes reset text dark. */
+
+        }
+
+
+        button:hover {
+        /* Applies when the mouse moves over a button. */
+
+            transform: translateY(-2px);
+            /* Moves the button slightly upward. */
+
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            /* Adds a shadow during hover. */
+
+        }
+
+
+        @media (max-width: 650px) {
+        /* Starts responsive styling for smaller screens. */
+
+            .form-container {
+            /* Selects the main form container. */
+
+                padding: 20px;
+                /* Reduces padding on small screens. */
+
+            }
+
+
+            .two-column {
+            /* Selects the two-column layout. */
+
+                grid-template-columns: 1fr;
+                /* Changes it into one column. */
+
+            }
+
+
+            .radio-group,
+            .checkbox-group {
+            /* Selects radio and checkbox groups. */
+
+                flex-direction: column;
+                /* Places each option on its own line. */
+
+                gap: 12px;
+                /* Adds vertical spacing between options. */
+
+            }
+
+
+            .button-group {
+            /* Selects the button container. */
+
+                flex-direction: column;
+                /* Places buttons vertically. */
+
+            }
+
+        }
+        /* Ends the responsive CSS. */
+
+
+    </style>
+    <!-- Ends the CSS section. -->
+
+
+</head>
+<!-- Ends the head section. -->
+
+
+<body>
+<!-- Starts the visible webpage content. -->
+
+
+    <div class="form-container">
+    <!-- Creates the main form card. -->
+
+
+        <h1>
+            Student Registration Form
+        </h1>
+        <!-- Displays the main form heading. -->
+
+
+        <p class="description">
+            Please fill in all the required information.
+        </p>
+        <!-- Displays a short instruction below the heading. -->
+
+
+        <form action="#" method="post">
+        <!--
+            Starts the HTML form.
+
+            action="#":
+            Specifies where the submitted data will be sent.
+
+            method="post":
+            Sends the form data using the POST method.
+        -->
+
+
+            <fieldset>
+            <!--
+                Groups all personal-information fields together.
+                This improves the semantic structure of the form.
+            -->
+
+
+                <legend>
+                    👤 Personal Information
+                </legend>
+                <!--
+                    Creates the title of this fieldset.
+                    The legend appears attached to the border.
+                -->
+
+
+                <div class="two-column">
+                <!-- Creates two columns for the fields. -->
+
+
+                    <div class="form-group">
+                    <!-- Creates the first-name field container. -->
+
+
+                        <label for="firstName">
+                            First Name
+                        </label>
+                        <!-- Creates a label connected to firstName. -->
+
+
+                        <input
+                            type="text"
+                            id="firstName"
+                            name="firstName"
+                            placeholder="Enter first name"
+                            required
+                        >
+                        <!--
+                            type="text":
+                            Creates a normal text field.
+
+                            id:
+                            Gives the field a unique identifier.
+
+                            name:
+                            Identifies the data during form submission.
+
+                            placeholder:
+                            Displays temporary hint text.
+
+                            required:
+                            Makes the field compulsory.
+                        -->
+
+
+                    </div>
+                    <!-- Ends the first-name field. -->
+
+
+                    <div class="form-group">
+                    <!-- Creates the last-name field container. -->
+
+
+                        <label for="lastName">
+                            Last Name
+                        </label>
+                        <!-- Creates the last-name label. -->
+
+
+                        <input
+                            type="text"
+                            id="lastName"
+                            name="lastName"
+                            placeholder="Enter last name"
+                            required
+                        >
+                        <!-- Creates the last-name input field. -->
+
+
+                    </div>
+                    <!-- Ends the last-name field. -->
+
+
+                </div>
+                <!-- Ends the two-column layout. -->
+
+
+                <div class="form-group">
+                <!-- Creates the email field container. -->
+
+
+                    <label for="email">
+                        Email Address
+                    </label>
+                    <!-- Creates the email label. -->
+
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="example@gmail.com"
+                        required
+                    >
+                    <!--
+                        type="email":
+                        Creates an email input.
+
+                        The browser performs basic email validation.
+                    -->
+
+
+                </div>
+                <!-- Ends the email field. -->
+
+
+                <div class="form-group">
+                <!-- Creates the phone field container. -->
+
+
+                    <label for="phone">
+                        Phone Number
+                    </label>
+                    <!-- Creates the phone label. -->
+
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="+91 9876543210"
+                    >
+                    <!--
+                        type="tel":
+                        Creates a telephone input.
+                    -->
+
+
+                </div>
+                <!-- Ends the phone field. -->
+
+
+            </fieldset>
+            <!-- Ends the Personal Information fieldset. -->
+
+
+
+            <fieldset>
+            <!-- Starts the Education Information group. -->
+
+
+                <legend>
+                    🎓 Education Details
+                </legend>
+                <!-- Creates the Education Details title. -->
+
+
+                <div class="two-column">
+                <!-- Creates two columns. -->
+
+
+                    <div class="form-group">
+                    <!-- Creates qualification field container. -->
+
+
+                        <label for="qualification">
+                            Qualification
+                        </label>
+                        <!-- Creates qualification label. -->
+
+
+                        <select
+                            id="qualification"
+                            name="qualification"
+                        >
+                        <!-- Creates a dropdown list. -->
+
+
+                            <option value="">
+                                Select Qualification
+                            </option>
+                            <!-- Creates the default option. -->
+
+
+                            <option value="btech">
+                                B.Tech
+                            </option>
+                            <!-- Creates the B.Tech option. -->
+
+
+                            <option value="degree">
+                                Degree
+                            </option>
+                            <!-- Creates the Degree option. -->
+
+
+                            <option value="mtech">
+                                M.Tech
+                            </option>
+                            <!-- Creates the M.Tech option. -->
+
+
+                            <option value="mba">
+                                MBA
+                            </option>
+                            <!-- Creates the MBA option. -->
+
+
+                        </select>
+                        <!-- Ends the dropdown. -->
+
+
+                    </div>
+                    <!-- Ends qualification field. -->
+
+
+                    <div class="form-group">
+                    <!-- Creates branch field container. -->
+
+
+                        <label for="branch">
+                            Branch
+                        </label>
+                        <!-- Creates branch label. -->
+
+
+                        <input
+                            type="text"
+                            id="branch"
+                            name="branch"
+                            placeholder="Example: CSE / ECE"
+                        >
+                        <!-- Creates branch input. -->
+
+
+                    </div>
+                    <!-- Ends branch field. -->
+
+
+                </div>
+                <!-- Ends the two-column layout. -->
+
+
+            </fieldset>
+            <!-- Ends Education Details fieldset. -->
+
+
+
+            <fieldset>
+            <!-- Starts the Skills fieldset. -->
+
+
+                <legend>
+                    💻 Skills
+                </legend>
+                <!-- Creates the Skills legend. -->
+
+
+                <div class="checkbox-group">
+                <!-- Creates the checkbox group. -->
+
+
+                    <div class="checkbox-option">
+                    <!-- Creates the HTML option. -->
+
+
+                        <input
+                            type="checkbox"
+                            id="html"
+                            name="skills"
+                            value="HTML"
+                        >
+                        <!-- Creates the HTML checkbox. -->
+
+
+                        <label for="html">
+                            HTML
+                        </label>
+                        <!-- Creates the HTML label. -->
+
+
+                    </div>
+                    <!-- Ends HTML option. -->
+
+
+                    <div class="checkbox-option">
+                    <!-- Creates the CSS option. -->
+
+
+                        <input
+                            type="checkbox"
+                            id="css"
+                            name="skills"
+                            value="CSS"
+                        >
+                        <!-- Creates the CSS checkbox. -->
+
+
+                        <label for="css">
+                            CSS
+                        </label>
+                        <!-- Creates the CSS label. -->
+
+
+                    </div>
+                    <!-- Ends CSS option. -->
+
+
+                    <div class="checkbox-option">
+                    <!-- Creates the JavaScript option. -->
+
+
+                        <input
+                            type="checkbox"
+                            id="javascript"
+                            name="skills"
+                            value="JavaScript"
+                        >
+                        <!-- Creates the JavaScript checkbox. -->
+
+
+                        <label for="javascript">
+                            JavaScript
+                        </label>
+                        <!-- Creates the JavaScript label. -->
+
+
+                    </div>
+                    <!-- Ends JavaScript option. -->
+
+
+                    <div class="checkbox-option">
+                    <!-- Creates the Python option. -->
+
+
+                        <input
+                            type="checkbox"
+                            id="python"
+                            name="skills"
+                            value="Python"
+                        >
+                        <!-- Creates the Python checkbox. -->
+
+
+                        <label for="python">
+                            Python
+                        </label>
+                        <!-- Creates the Python label. -->
+
+
+                    </div>
+                    <!-- Ends Python option. -->
+
+
+                </div>
+                <!-- Ends checkbox group. -->
+
+
+            </fieldset>
+            <!-- Ends Skills fieldset. -->
+
+
+
+            <fieldset>
+            <!-- Starts the Gender fieldset. -->
+
+
+                <legend>
+                    ⚧ Gender
+                </legend>
+                <!-- Creates the Gender legend. -->
+
+
+                <div class="radio-group">
+                <!-- Creates the radio button group. -->
+
+
+                    <div class="radio-option">
+                    <!-- Creates the Male option. -->
+
+
+                        <input
+                            type="radio"
+                            id="male"
+                            name="gender"
+                            value="male"
+                        >
+                        <!--
+                            Creates a radio button.
+
+                            All gender radio buttons use the same
+                            name="gender", so only one can be selected.
+                        -->
+
+
+                        <label for="male">
+                            Male
+                        </label>
+                        <!-- Creates the Male label. -->
+
+
+                    </div>
+                    <!-- Ends Male option. -->
+
+
+                    <div class="radio-option">
+                    <!-- Creates Female option. -->
+
+
+                        <input
+                            type="radio"
+                            id="female"
+                            name="gender"
+                            value="female"
+                        >
+                        <!-- Creates Female radio button. -->
+
+
+                        <label for="female">
+                            Female
+                        </label>
+                        <!-- Creates Female label. -->
+
+
+                    </div>
+                    <!-- Ends Female option. -->
+
+
+                    <div class="radio-option">
+                    <!-- Creates Other option. -->
+
+
+                        <input
+                            type="radio"
+                            id="other"
+                            name="gender"
+                            value="other"
+                        >
+                        <!-- Creates Other radio button. -->
+
+
+                        <label for="other">
+                            Other
+                        </label>
+                        <!-- Creates Other label. -->
+
+
+                    </div>
+                    <!-- Ends Other option. -->
+
+
+                </div>
+                <!-- Ends radio group. -->
+
+
+            </fieldset>
+            <!-- Ends Gender fieldset. -->
+
+
+
+            <fieldset>
+            <!-- Starts Contact Information fieldset. -->
+
+
+                <legend>
+                    📞 Contact Information
+                </legend>
+                <!-- Creates Contact Information legend. -->
+
+
+                <div class="form-group">
+                <!-- Creates address field container. -->
+
+
+                    <label for="address">
+                        Address
+                    </label>
+                    <!-- Creates address label. -->
+
+
+                    <textarea
+                        id="address"
+                        name="address"
+                        placeholder="Enter your complete address"
+                    ></textarea>
+                    <!--
+                        Creates a multi-line address field.
+                    -->
+
+
+                </div>
+                <!-- Ends address container. -->
+
+
+                <div class="two-column">
+                <!-- Creates two columns. -->
+
+
+                    <div class="form-group">
+                    <!-- Creates city field container. -->
+
+
+                        <label for="city">
+                            City
+                        </label>
+                        <!-- Creates city label. -->
+
+
+                        <input
+                            type="text"
+                            id="city"
+                            name="city"
+                            placeholder="Enter city"
+                        >
+                        <!-- Creates city input. -->
+
+
+                    </div>
+                    <!-- Ends city container. -->
+
+
+                    <div class="form-group">
+                    <!-- Creates PIN code container. -->
+
+
+                        <label for="pincode">
+                            PIN Code
+                        </label>
+                        <!-- Creates PIN code label. -->
+
+
+                        <input type="text" 
+                               id="pincode" 
+                               name="pincode" 
+                               inputmode="numeric" 
+                               pattern="[0-9]{6}" 
+                               maxlength="6" 
+                               required>
+                                             
+                        <!-- Creates PIN code input. -->
+
+
+                    </div>
+                    <!-- Ends PIN code container. -->
+
+
+                </div>
+                <!-- Ends two-column layout. -->
+
+
+            </fieldset>
+            <!-- Ends Contact Information fieldset. -->
+
+
+
+            <fieldset>
+            <!-- Starts Additional Information fieldset. -->
+
+
+                <legend>
+                    📎 Additional Information
+                </legend>
+                <!-- Creates Additional Information legend. -->
+
+
+                <div class="form-group">
+                <!-- Creates date field container. -->
+
+
+                    <label for="dob">
+                        Date of Birth
+                    </label>
+                    <!-- Creates date-of-birth label. -->
+
+
+                    <input
+                        type="date"
+                        id="dob"
+                        name="dob"
+                    >
+                    <!-- Creates date picker. -->
+
+
+                </div>
+                <!-- Ends date field. -->
+
+
+                <div class="form-group">
+                <!-- Creates resume upload container. -->
+
+
+                    <label for="resume">
+                        Upload Resume
+                    </label>
+                    <!-- Creates resume label. -->
+
+
+                    <input
+                        type="file"
+                        id="resume"
+                        name="resume"
+                    >
+                    <!-- Creates file upload control. -->
+
+
+                </div>
+                <!-- Ends resume container. -->
+
+
+                <div class="form-group">
+                <!-- Creates color field container. -->
+
+
+                    <label for="color">
+                        Favorite Color
+                    </label>
+                    <!-- Creates color label. -->
+
+
+                    <input
+                        type="color"
+                        id="color"
+                        name="color"
+                        value="#667eea"
+                    >
+                    <!-- Creates a color picker. -->
+
+
+                </div>
+                <!-- Ends color field. -->
+
+
+            </fieldset>
+            <!-- Ends Additional Information fieldset. -->
+
+
+
+            <fieldset>
+            <!-- Starts the message fieldset. -->
+
+
+                <legend>
+                    💬 Message
+                </legend>
+                <!-- Creates Message legend. -->
+
+
+                <div class="form-group">
+                <!-- Creates message container. -->
+
+
+                    <label for="message">
+                        Your Message
+                    </label>
+                    <!-- Creates message label. -->
+
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        placeholder="Write your message here..."
+                    ></textarea>
+                    <!-- Creates a multi-line message field. -->
+
+
+                </div>
+                <!-- Ends message container. -->
+
+
+            </fieldset>
+            <!-- Ends Message fieldset. -->
+
+
+
+            <div class="button-group">
+            <!-- Creates the button container. -->
+
+
+                <button
+                    type="submit"
+                    class="submit-btn"
+                >
+                    🚀 Submit Form
+                </button>
+                <!--
+                    Creates the submit button.
+
+                    type="submit":
+                    Submits the form.
+                -->
+
+
+                <button
+                    type="reset"
+                    class="reset-btn"
+                >
+                    🔄 Reset Form
+                </button>
+                <!--
+                    Creates the reset button.
+
+                    type="reset":
+                    Returns form controls to their
+                    original values.
+                -->
+
+
+            </div>
+            <!-- Ends the button container. -->
+
+
+        </form>
+        <!-- Ends the complete form. -->
+
+
+    </div>
+    <!-- Ends the main form container. -->
+
+
+</body>
+<!-- Ends the body. -->
+
+
+</html>
+<!-- Ends the HTML document. -->

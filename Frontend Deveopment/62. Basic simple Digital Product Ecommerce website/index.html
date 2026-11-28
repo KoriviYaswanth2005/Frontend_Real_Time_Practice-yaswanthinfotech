@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Yaswanthinfotech</title>
+<link rel="icon" href="Office .jpeg">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+/* GLOBAL */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#020617,#0f172a);
+  color: white;
+}
+
+/* COUNTDOWN */
+.countdown {
+  background: red;
+  text-align: center;
+  padding: 10px;
+  font-weight: bold;
+}
+
+/* NAV */
+nav {
+  background: rgba(0,0,0,0.7);
+  padding: 15px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+}
+nav a {
+  margin: 0 15px;
+  color: #00ffcc;
+  text-decoration: none;
+}
+
+/* SECTIONS */
+section {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+/* PROFILE */
+.home img {
+  width:150px;
+  height:150px;
+  border-radius:50%;
+  object-fit:cover;
+  border:3px solid #00ffcc;
+}
+
+/* GRID */
+.products-grid, .testimonials-grid, .results-grid {
+  display:grid;
+  gap:20px;
+}
+@media(min-width:600px){
+  .products-grid, .testimonials-grid, .results-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+@media(min-width:900px){
+  .products-grid, .testimonials-grid, .results-grid {
+    grid-template-columns:repeat(3,1fr);
+  }
+}
+
+/* CARD */
+.product, .testimonial, .result-card {
+  background:#1c1c1c;
+  padding:20px;
+  border-radius:12px;
+}
+
+/* REVIEW */
+.reviewer {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.reviewer img {
+  width:45px;
+  height:45px;
+  border-radius:50%;
+}
+.stars { color: gold; }
+
+/* BUTTON */
+.btn {
+  display:inline-block;
+  padding:10px 15px;
+  background:#00ffcc;
+  color:black;
+  border-radius:8px;
+  text-decoration:none;
+  margin-top:10px;
+}
+
+/* CONTACT */
+.contact-form {
+  max-width:400px;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.contact-form input,
+.contact-form textarea {
+  padding:10px;
+  border-radius:6px;
+  border:none;
+}
+
+/* STATS */
+.stats {
+  display:grid;
+  gap:20px;
+}
+@media(min-width:600px){
+  .stats { grid-template-columns:repeat(3,1fr); }
+}
+.stat {
+  background:#1c1c1c;
+  padding:20px;
+  border-radius:10px;
+}
+.stat h2 { color:#00ffcc; }
+
+/* FLOAT BUTTON */
+.whatsapp-float {
+  position:fixed;
+  bottom:80px;
+  right:20px;
+  background:#25D366;
+  padding:14px;
+  border-radius:50%;
+  color:white;
+  font-size:22px;
+}
+
+/* FOOTER */
+footer {
+  background:#020617;
+  padding:30px;
+  text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- COUNTDOWN -->
+<div class="countdown">🔥 Offer ends in: <span id="timer">10:00</span></div>
+
+<!-- NAV -->
+<nav>
+<a href="#home">Home</a>
+<a href="product.html">Products</a>
+<a href="#testimonials">Reviews</a>
+<a href="#results">Results</a>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="home">
+<img src="Office .jpeg">
+<h1>🚀 Yaswanthinfotech</h1>
+<p>Learn • Build • Earn • Grow</p>
+</section>
+
+<!-- PRODUCTS -->
+<section>
+<h2>🔥 Products</h2>
+<div class="products-grid">
+
+<div class="product">
+<h3>AI Prompt Mastery</h3>
+<img src="Digital Product.png" width="200">
+<p>₹199</p>
+<a class="btn" href="product.html">View</a>
+</div>
+
+<div class="product">
+<h3>Digital Growth Blueprint</h3>
+<img src="DIGITAL PRODUCTS GUIDE.png" width="200">
+<p>₹149</p>
+<a class="btn" href="product.html">View</a>
+</div>
+
+</div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+<h2>⭐ Customer Reviews</h2>
+
+<div class="testimonials-grid">
+
+<div class="testimonial">
+<div class="reviewer">
+<img src="https://randomuser.me/api/portraits/men/32.jpg">
+<strong>Rahul</strong>
+</div>
+<div class="stars">★★★★★</div>
+<p>Very useful course. I improved my skills and started earning online.</p>
+</div>
+
+<div class="testimonial">
+<div class="reviewer">
+<img src="https://randomuser.me/api/portraits/women/44.jpg">
+<strong>Sneha</strong>
+</div>
+<div class="stars">★★★★★</div>
+<p>Best investment I made. Highly recommended for beginners.</p>
+</div>
+
+<div class="testimonial">
+<div class="reviewer">
+<img src="https://randomuser.me/api/portraits/men/55.jpg">
+<strong>Harish</strong>
+</div>
+<div class="stars">★★★★★</div>
+<p>Easy to understand and very practical strategies.</p>
+</div>
+
+</div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+<h2>📈 Results</h2>
+
+<div class="results-grid">
+
+<div class="result-card">
+<p>Earned ₹5000 in first month</p>
+<img src="result1.jpeg" width="100%">
+</div>
+
+<div class="result-card">
+<p>Grew Instagram to 2K followers</p>
+<img src="result2.jpeg" width="100%">
+</div>
+
+</div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+
+<div class="stat">
+<h2>100+</h2>
+<p>Students</p>
+</div>
+
+<div class="stat">
+<h2>50+</h2>
+<p>Sales</p>
+</div>
+
+<div class="stat">
+<h2>₹25K+</h2>
+<p>Earnings</p>
+</div>
+
+</section>
+
+<!-- CONTACT -->
+<section>
+<h2>📩 Contact</h2>
+
+<form action="https://formspree.io/f/mpqkvdol" method="POST" class="contact-form">
+<input type="text" name="name" placeholder="Your Name" required>
+<input type="email" name="email" placeholder="Your Email" required>
+<textarea name="message" placeholder="Your Message" required></textarea>
+<button class="btn">Send</button>
+</form>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+<p>© 2026 Yaswanthinfotech</p>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/918125807927" class="whatsapp-float">
+<i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+let t=600;
+setInterval(()=>{
+let m=Math.floor(t/60);
+let s=t%60;
+timer.innerText=m+":"+(s<10?"0"+s:s);
+if(t>0)t--;
+},1000);
+</script>
+
+</body>
+</html>

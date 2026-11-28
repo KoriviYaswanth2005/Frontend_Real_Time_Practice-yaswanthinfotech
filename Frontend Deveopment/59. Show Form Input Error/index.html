@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<!-- HTML5 document declaration -->
+
+<html lang="en">
+<!-- Root HTML element -->
+
+<head>
+
+<meta charset="UTF-8">
+<!-- supports all characters -->
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- makes page responsive on mobile -->
+
+<title>Form Input Error (No JS)</title>
+
+<style>
+
+/* =========================
+   🌐 PAGE CENTER STYLE
+========================= */
+body {
+  margin: 0;
+  height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: #111;
+  font-family: Arial;
+}
+
+/* =========================
+   📦 FORM BOX STYLE
+========================= */
+form {
+  background: #1c1c1c;
+  padding: 20px;
+
+  border-radius: 10px;
+  width: 300px;
+}
+
+/* =========================
+   🧾 INPUT FIELD STYLE
+========================= */
+input {
+  width: 100%;
+  padding: 10px;
+
+  border: 2px solid #444;
+  border-radius: 5px;
+
+  outline: none;
+  color: white;
+  background: #222;
+}
+
+/* =========================
+   ❌ INVALID INPUT STYLE
+========================= */
+input:invalid {
+  border: 2px solid red;
+  /* red border when input is wrong */
+}
+
+/* =========================
+   ✅ VALID INPUT STYLE
+========================= */
+input:valid {
+  border: 2px solid #00ffcc;
+  /* green border when input is correct */
+}
+
+/* =========================
+   ⚠ ERROR MESSAGE STYLE
+========================= */
+.error {
+  font-size: 12px;
+  color: red;
+
+  margin-top: 5px;
+
+  display: none;
+  /* hidden by default */
+}
+
+/* =========================
+   SHOW ERROR WHEN INVALID
+========================= */
+input:invalid + .error {
+  display: block;
+  /* show message only when input is invalid */
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- =========================
+     FORM START
+========================= -->
+<form>
+
+  <!-- USERNAME INPUT -->
+  <input type="text" required placeholder="Enter Username">
+
+  <!-- ERROR MESSAGE -->
+  <div class="error">
+    ❌ Username is required
+  </div>
+
+</form>
+
+</body>
+</html>

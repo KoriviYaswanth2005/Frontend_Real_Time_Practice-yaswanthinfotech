@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<!-- Tells the browser that this is an HTML5 document -->
+
+<html lang="en">
+<!-- Starts the HTML page and sets language to English -->
+
+<head>
+    <!-- Head section starts -->
+
+    <meta charset="UTF-8">
+    <!-- Supports characters like ₹ and emojis -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Makes the webpage responsive on mobile devices -->
+
+    <title>Anusha Biryani Paradise - Popup</title>
+    <!-- Text displayed on the browser tab -->
+
+    <link rel="stylesheet" href="style.css">
+    <!-- Connects the HTML page with the CSS file -->
+
+</head>
+
+<body>
+<!-- Starts the visible webpage -->
+
+
+    <div class="container">
+    <!-- Main webpage container -->
+
+
+        <h1>Anusha Biryani Paradise</h1>
+        <!-- Restaurant name -->
+
+
+        <p>
+            Welcome to Anusha Biryani Paradise!
+        </p>
+        <!-- Welcome message -->
+
+
+        <button onclick="openModal()">
+            Order Now
+        </button>
+        <!-- Button that opens the popup -->
+
+    </div>
+
+
+    <!-- =========================
+         POPUP MODAL
+    ========================== -->
+
+    <div id="myModal" class="modal">
+    <!-- Main popup container -->
+
+        <div class="modal-content">
+        <!-- White popup box -->
+
+
+            <span class="close" onclick="closeModal()">
+                &times;
+            </span>
+            <!-- X button used to close the popup -->
+
+
+            <h2>🍗 Anusha Biryani Paradise</h2>
+            <!-- Popup heading -->
+
+
+            <p>
+                Welcome! What would you like to order?
+            </p>
+            <!-- Popup message -->
+
+
+            <label for="food">
+                Select Food:
+            </label>
+            <!-- Label for food selection -->
+
+
+            <select id="food">
+            <!-- Dropdown menu for selecting food -->
+
+                <option>Chicken Biryani - ₹220</option>
+                <!-- First food option -->
+
+                <option>Mutton Biryani - ₹280</option>
+                <!-- Second food option -->
+
+                <option>Chicken 65 - ₹180</option>
+                <!-- Third food option -->
+
+                <option>Veg Biryani - ₹180</option>
+                <!-- Fourth food option -->
+
+            </select>
+
+
+            <button class="order-btn" onclick="placeOrder()">
+                Place Order
+            </button>
+            <!-- Button for placing the order -->
+
+
+        </div>
+        <!-- Ends popup content -->
+
+    </div>
+    <!-- Ends popup modal -->
+
+
+    <script>
+        // Opens the popup modal
+        function openModal() {
+
+            // Finds the modal using its ID
+            document.getElementById("myModal").style.display = "block";
+
+        }
+
+
+        // Closes the popup modal
+        function closeModal() {
+
+            // Hides the modal
+            document.getElementById("myModal").style.display = "none";
+
+        }
+
+
+        // Runs when the Place Order button is clicked
+        function placeOrder() {
+
+            // Displays a simple confirmation message
+            alert("Your order has been placed successfully!");
+
+            // Closes the popup after placing the order
+            closeModal();
+
+        }
+    </script>
+    <!-- Ends JavaScript -->
+
+</body>
+<!-- Ends webpage body -->
+
+</html>
+<!-- Ends HTML document -->

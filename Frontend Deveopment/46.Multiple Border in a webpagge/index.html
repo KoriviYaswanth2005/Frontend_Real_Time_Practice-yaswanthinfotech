@@ -1,0 +1,806 @@
+
+<!DOCTYPE html>
+<!-- Tells the browser that this document uses HTML5. -->
+
+<html lang="en">
+<!-- Starts the HTML document and sets the language to English. -->
+
+
+<head>
+<!-- Starts the head section. -->
+
+
+    <meta charset="UTF-8">
+    <!-- Allows the webpage to display characters and symbols correctly. -->
+
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Makes the webpage responsive on mobile, tablet and desktop devices. -->
+
+
+    <title>Multiple CSS Border Examples</title>
+    <!-- Sets the title displayed in the browser tab. -->
+
+
+    <style>
+    /* ========================================================= */
+    /*                     CSS SECTION                          */
+    /* ========================================================= */
+
+
+        * {
+        /* Selects every element on the webpage. */
+
+            box-sizing: border-box;
+            /* Includes padding and border inside the element's total width. */
+
+        }
+
+
+        body {
+        /* Styles the complete webpage. */
+
+            margin: 0;
+            /* Removes the browser's default margin. */
+
+            padding: 40px 20px;
+            /* Adds space around the webpage content. */
+
+            font-family: Arial, sans-serif;
+            /* Sets Arial as the main font. */
+
+            background: linear-gradient(
+                135deg,
+                #667eea,
+                #764ba2
+            );
+            /* Creates a diagonal purple gradient background. */
+
+            min-height: 100vh;
+            /* Makes the body at least the full height of the screen. */
+
+        }
+
+
+        .container {
+        /* Creates the main webpage container. */
+
+            max-width: 1100px;
+            /* Prevents the container from becoming too wide. */
+
+            margin: auto;
+            /* Centers the container horizontally. */
+
+            background: white;
+            /* Gives the container a white background. */
+
+            padding: 35px;
+            /* Adds space inside the container. */
+
+            border-radius: 20px;
+            /* Rounds the corners of the container. */
+
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            /* Adds a soft shadow around the container. */
+
+        }
+
+
+        h1 {
+        /* Styles the main heading. */
+
+            text-align: center;
+            /* Centers the heading. */
+
+            color: #333;
+            /* Sets the heading color. */
+
+            margin-top: 0;
+            /* Removes the default top margin. */
+
+            margin-bottom: 10px;
+            /* Adds space below the heading. */
+
+        }
+
+
+        .intro {
+        /* Styles the introductory paragraph. */
+
+            text-align: center;
+            /* Centers the paragraph. */
+
+            color: #666;
+            /* Sets the paragraph color to gray. */
+
+            margin-bottom: 35px;
+            /* Adds space below the paragraph. */
+
+        }
+
+
+        .border-grid {
+        /* Creates the grid containing all border examples. */
+
+            display: grid;
+            /* Enables CSS Grid layout. */
+
+            grid-template-columns: repeat(3, 1fr);
+            /* Creates three equal-width columns. */
+
+            gap: 25px;
+            /* Adds 25px space between the boxes. */
+
+        }
+
+
+        .box {
+        /* Common styling for every border example. */
+
+            min-height: 170px;
+            /* Gives each box a minimum height. */
+
+            padding: 25px;
+            /* Adds space inside every box. */
+
+            display: flex;
+            /* Enables Flexbox. */
+
+            flex-direction: column;
+            /* Places the content vertically. */
+
+            justify-content: center;
+            /* Centers the content vertically. */
+
+            align-items: center;
+            /* Centers the content horizontally. */
+
+            text-align: center;
+            /* Centers all text. */
+
+            background: #fafafa;
+            /* Gives every box a light background. */
+
+            transition: 0.3s;
+            /* Makes hover animation smooth. */
+
+        }
+
+
+        .box h2 {
+        /* Styles the heading inside each box. */
+
+            margin: 0 0 10px;
+            /* Removes top margin and adds space below the heading. */
+
+            font-size: 20px;
+            /* Sets the heading font size. */
+
+            color: #333;
+            /* Sets the heading color. */
+
+        }
+
+
+        .box p {
+        /* Styles paragraphs inside each box. */
+
+            margin: 5px 0;
+            /* Adds small vertical spacing. */
+
+            color: #666;
+            /* Sets paragraph text color. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 1. SOLID BORDER                                           */
+        /* ========================================================= */
+
+
+        .solid {
+        /* Selects the solid border example. */
+
+            border: 4px solid #667eea;
+            /* Creates a 4px solid purple border. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 2. DASHED BORDER                                          */
+        /* ========================================================= */
+
+
+        .dashed {
+        /* Selects the dashed border example. */
+
+            border: 4px dashed #e67e22;
+            /* Creates a 4px dashed orange border. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 3. DOTTED BORDER                                          */
+        /* ========================================================= */
+
+
+        .dotted {
+        /* Selects the dotted border example. */
+
+            border: 5px dotted #27ae60;
+            /* Creates a 5px dotted green border. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 4. DOUBLE BORDER                                          */
+        /* ========================================================= */
+
+
+        .double {
+        /* Selects the double border example. */
+
+            border: 6px double #e74c3c;
+            /* Creates a 6px double red border. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 5. GROOVE BORDER                                          */
+        /* ========================================================= */
+
+
+        .groove {
+        /* Selects the groove border example. */
+
+            border: 8px groove #8e44ad;
+            /* Creates a 3D groove-style purple border. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 6. RIDGE BORDER                                           */
+        /* ========================================================= */
+
+
+        .ridge {
+        /* Selects the ridge border example. */
+
+            border: 8px ridge #3498db;
+            /* Creates a 3D ridge-style blue border. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 7. INSET BORDER                                           */
+        /* ========================================================= */
+
+
+        .inset {
+        /* Selects the inset border example. */
+
+            border: 8px inset #16a085;
+            /* Creates a 3D inset-style green border. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 8. OUTSET BORDER                                          */
+        /* ========================================================= */
+
+
+        .outset {
+        /* Selects the outset border example. */
+
+            border: 8px outset #d35400;
+            /* Creates a 3D outset-style orange border. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 9. ROUNDED BORDER                                          */
+        /* ========================================================= */
+
+
+        .rounded {
+        /* Selects the rounded border example. */
+
+            border: 4px solid #34495e;
+            /* Creates a 4px solid dark-blue border. */
+
+            border-radius: 25px;
+            /* Rounds all four corners. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 10. THICK BORDER                                           */
+        /* ========================================================= */
+
+
+        .thick {
+        /* Selects the thick border example. */
+
+            border: 12px solid #c0392b;
+            /* Creates a very thick red border. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 11. MIXED BORDER                                           */
+        /* ========================================================= */
+
+
+        .mixed {
+        /* Selects the mixed border example. */
+
+            border-top: 5px solid #e74c3c;
+            /* Creates a solid red border at the top. */
+
+            border-right: 5px dashed #3498db;
+            /* Creates a dashed blue border on the right. */
+
+            border-bottom: 5px dotted #27ae60;
+            /* Creates a dotted green border at the bottom. */
+
+            border-left: 5px double #8e44ad;
+            /* Creates a double purple border on the left. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 12. COLORFUL ROUNDED BORDER                               */
+        /* ========================================================= */
+
+
+        .colorful {
+        /* Selects the colorful border example. */
+
+            border: 6px solid #f39c12;
+            /* Creates a 6px golden border. */
+
+            border-radius: 50px;
+            /* Creates strongly rounded corners. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 13. FOUR SIDES - COMPLETELY DIFFERENT BORDERS             */
+        /* ========================================================= */
+
+
+        .four-borders {
+        /* Selects the four-different-borders example. */
+
+            border-top: 4px solid red;
+            /* Top side: 4px solid red border. */
+
+            border-right: 7px dashed blue;
+            /* Right side: 7px dashed blue border. */
+
+            border-bottom: 10px dotted green;
+            /* Bottom side: 10px dotted green border. */
+
+            border-left: 6px double purple;
+            /* Left side: 6px double purple border. */
+
+            border-radius: 15px;
+            /* Rounds all four corners. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 14. DIFFERENT CORNER RADIUS                                */
+        /* ========================================================= */
+
+
+        .different-corners {
+        /* Selects the different-corner example. */
+
+            border: 5px solid #ff5722;
+            /* Creates a 5px solid orange border. */
+
+            border-radius: 30px 0 30px 0;
+            /* Rounds top-left and bottom-right corners only. */
+
+        }
+
+
+        /* ========================================================= */
+        /* HOVER EFFECT                                               */
+        /* ========================================================= */
+
+
+        .box:hover {
+        /* Applies when the mouse moves over a box. */
+
+            transform: translateY(-6px);
+            /* Moves the box slightly upward. */
+
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            /* Adds a soft shadow during hover. */
+
+        }
+
+
+        /* ========================================================= */
+        /* RESPONSIVE DESIGN - TABLET                                */
+        /* ========================================================= */
+
+
+        @media (max-width: 850px) {
+        /* Applies these styles when screen width is 850px or smaller. */
+
+
+            .border-grid {
+            /* Selects the border grid. */
+
+                grid-template-columns: repeat(2, 1fr);
+                /* Changes the layout to two columns. */
+
+            }
+
+        }
+
+
+        /* ========================================================= */
+        /* RESPONSIVE DESIGN - MOBILE                                */
+        /* ========================================================= */
+
+
+        @media (max-width: 550px) {
+        /* Applies these styles when screen width is 550px or smaller. */
+
+
+            body {
+            /* Selects the webpage body. */
+
+                padding: 20px 10px;
+                /* Reduces the outer spacing on mobile. */
+
+            }
+
+
+            .container {
+            /* Selects the main container. */
+
+                padding: 20px;
+                /* Reduces the inner spacing on mobile. */
+
+            }
+
+
+            .border-grid {
+            /* Selects the border grid. */
+
+                grid-template-columns: 1fr;
+                /* Changes the layout to one column. */
+
+            }
+
+
+            .box {
+            /* Selects all border boxes. */
+
+                min-height: 150px;
+                /* Reduces the minimum height on mobile. */
+
+            }
+
+        }
+
+
+    </style>
+    <!-- Ends the CSS section. -->
+
+
+</head>
+<!-- Ends the head section. -->
+
+
+<body>
+<!-- Starts the visible webpage content. -->
+
+
+    <div class="container">
+    <!-- Creates the main webpage container. -->
+
+
+        <h1>
+            🎨 Multiple CSS Border Examples
+        </h1>
+        <!-- Displays the main heading. -->
+
+
+        <p class="intro">
+            Learn different CSS border styles and
+            four-side border combinations.
+        </p>
+        <!-- Displays a short description of the webpage. -->
+
+
+        <div class="border-grid">
+        <!-- Starts the grid containing all border examples. -->
+
+
+            <div class="box solid">
+            <!-- Creates the Solid Border box. -->
+
+                <h2>
+                    Solid Border
+                </h2>
+                <!-- Displays the border name. -->
+
+                <p>
+                    4px solid purple
+                </p>
+                <!-- Describes the border. -->
+
+            </div>
+            <!-- Ends the Solid Border box. -->
+
+
+            <div class="box dashed">
+            <!-- Creates the Dashed Border box. -->
+
+                <h2>
+                    Dashed Border
+                </h2>
+                <!-- Displays the border name. -->
+
+                <p>
+                    4px dashed orange
+                </p>
+                <!-- Describes the border. -->
+
+            </div>
+            <!-- Ends the Dashed Border box. -->
+
+
+            <div class="box dotted">
+            <!-- Creates the Dotted Border box. -->
+
+                <h2>
+                    Dotted Border
+                </h2>
+                <!-- Displays the border name. -->
+
+                <p>
+                    5px dotted green
+                </p>
+                <!-- Describes the border. -->
+
+            </div>
+            <!-- Ends the Dotted Border box. -->
+
+
+            <div class="box double">
+            <!-- Creates the Double Border box. -->
+
+                <h2>
+                    Double Border
+                </h2>
+                <!-- Displays the border name. -->
+
+                <p>
+                    6px double red
+                </p>
+                <!-- Describes the border. -->
+
+            </div>
+            <!-- Ends the Double Border box. -->
+
+
+            <div class="box groove">
+            <!-- Creates the Groove Border box. -->
+
+                <h2>
+                    Groove Border
+                </h2>
+                <!-- Displays the border name. -->
+
+                <p>
+                    3D groove effect
+                </p>
+                <!-- Describes the border effect. -->
+
+            </div>
+            <!-- Ends the Groove Border box. -->
+
+
+            <div class="box ridge">
+            <!-- Creates the Ridge Border box. -->
+
+                <h2>
+                    Ridge Border
+                </h2>
+                <!-- Displays the border name. -->
+
+                <p>
+                    3D ridge effect
+                </p>
+                <!-- Describes the border effect. -->
+
+            </div>
+            <!-- Ends the Ridge Border box. -->
+
+
+            <div class="box inset">
+            <!-- Creates the Inset Border box. -->
+
+                <h2>
+                    Inset Border
+                </h2>
+                <!-- Displays the border name. -->
+
+                <p>
+                    3D inset effect
+                </p>
+                <!-- Describes the border effect. -->
+
+            </div>
+            <!-- Ends the Inset Border box. -->
+
+
+            <div class="box outset">
+            <!-- Creates the Outset Border box. -->
+
+                <h2>
+                    Outset Border
+                </h2>
+                <!-- Displays the border name. -->
+
+                <p>
+                    3D outset effect
+                </p>
+                <!-- Describes the border effect. -->
+
+            </div>
+            <!-- Ends the Outset Border box. -->
+
+
+            <div class="box rounded">
+            <!-- Creates the Rounded Border box. -->
+
+                <h2>
+                    Rounded Border
+                </h2>
+                <!-- Displays the border name. -->
+
+                <p>
+                    Rounded corners
+                </p>
+                <!-- Describes the border effect. -->
+
+            </div>
+            <!-- Ends the Rounded Border box. -->
+
+
+            <div class="box thick">
+            <!-- Creates the Thick Border box. -->
+
+                <h2>
+                    Thick Border
+                </h2>
+                <!-- Displays the border name. -->
+
+                <p>
+                    12px thick red border
+                </p>
+                <!-- Describes the border. -->
+
+            </div>
+            <!-- Ends the Thick Border box. -->
+
+
+            <div class="box mixed">
+            <!-- Creates the Mixed Border box. -->
+
+                <h2>
+                    Mixed Border
+                </h2>
+                <!-- Displays the border name. -->
+
+                <p>
+                    Different styles on each side
+                </p>
+                <!-- Describes the border effect. -->
+
+            </div>
+            <!-- Ends the Mixed Border box. -->
+
+
+            <div class="box colorful">
+            <!-- Creates the Colorful Border box. -->
+
+                <h2>
+                    Colorful Border
+                </h2>
+                <!-- Displays the border name. -->
+
+                <p>
+                    Golden rounded border
+                </p>
+                <!-- Describes the border effect. -->
+
+            </div>
+            <!-- Ends the Colorful Border box. -->
+
+
+            <div class="box four-borders">
+            <!-- Creates the four-sides-different-borders box. -->
+
+                <h2>
+                    Four Different Borders
+                </h2>
+                <!-- Displays the border name. -->
+
+                <p>
+                    Top: Solid Red
+                </p>
+                <!-- Explains the top border. -->
+
+                <p>
+                    Right: Dashed Blue
+                </p>
+                <!-- Explains the right border. -->
+
+                <p>
+                    Bottom: Dotted Green
+                </p>
+                <!-- Explains the bottom border. -->
+
+                <p>
+                    Left: Double Purple
+                </p>
+                <!-- Explains the left border. -->
+
+            </div>
+            <!-- Ends the four-different-borders box. -->
+
+
+            <div class="box different-corners">
+            <!-- Creates the different-corners border box. -->
+
+                <h2>
+                    Different Corners
+                </h2>
+                <!-- Displays the border name. -->
+
+                <p>
+                    Top-left and bottom-right rounded
+                </p>
+                <!-- Explains the corner-radius effect. -->
+
+            </div>
+            <!-- Ends the different-corners box. -->
+
+
+        </div>
+        <!-- Ends the border examples grid. -->
+
+
+    </div>
+    <!-- Ends the main webpage container. -->
+
+
+</body>
+<!-- Ends the body section. -->
+
+
+</html>
+<!-- Ends the HTML document. -->

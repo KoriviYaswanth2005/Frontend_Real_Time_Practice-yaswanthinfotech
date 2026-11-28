@@ -1,0 +1,271 @@
+/* Removes default margin and padding */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* Styles the complete webpage */
+body {
+    font-family: Arial, sans-serif;
+    /* Sets the font */
+
+    background-color: #f5f5f5;
+    /* Light gray background */
+
+    min-height: 100vh;
+    /* Makes body at least full screen height */
+
+    display: flex;
+    /* Enables flexbox */
+
+    justify-content: center;
+    /* Centers content horizontally */
+
+    align-items: center;
+    /* Centers content vertically */
+}
+
+
+/* Main webpage container */
+.container {
+    text-align: center;
+    /* Centers the text */
+
+    background-color: white;
+    /* White background */
+
+    padding: 40px;
+    /* Adds space inside the box */
+
+    border-radius: 10px;
+    /* Rounds the corners */
+
+    box-shadow: 0 5px 15px #ccc;
+    /* Adds shadow */
+}
+
+
+/* Restaurant heading */
+.container h1 {
+    color: #b30000;
+    /* Dark red restaurant color */
+
+    margin-bottom: 10px;
+    /* Adds space below heading */
+}
+
+
+/* Welcome paragraph */
+.container p {
+    color: #555;
+    /* Gray text */
+
+    margin-bottom: 20px;
+    /* Adds space below paragraph */
+}
+
+
+/* Main Order Now button */
+button {
+    background-color: #b30000;
+    /* Red button */
+
+    color: white;
+    /* White text */
+
+    border: none;
+    /* Removes default border */
+
+    padding: 12px 25px;
+    /* Adds space inside button */
+
+    border-radius: 5px;
+    /* Rounds button corners */
+
+    cursor: pointer;
+    /* Changes cursor to pointer */
+
+    font-size: 16px;
+    /* Sets button text size */
+}
+
+
+/* Button hover effect */
+button:hover {
+    background-color: #800000;
+    /* Changes button color when mouse moves over it */
+}
+
+
+/* =========================
+   POPUP MODAL
+========================= */
+
+
+/* Main popup background */
+.modal {
+    display: none;
+    /* Popup is hidden initially */
+
+    position: fixed;
+    /* Keeps popup fixed on the screen */
+
+    z-index: 1;
+    /* Places popup above other content */
+
+    left: 0;
+    /* Starts from the left side */
+
+    top: 0;
+    /* Starts from the top */
+
+    width: 100%;
+    /* Covers complete screen width */
+
+    height: 100%;
+    /* Covers complete screen height */
+
+    background-color: rgba(0, 0, 0, 0.6);
+    /* Creates dark transparent background */
+
+}
+
+
+/* Popup white box */
+.modal-content {
+    background-color: white;
+    /* White popup background */
+
+    width: 400px;
+    /* Sets popup width */
+
+    max-width: 90%;
+    /* Prevents popup from overflowing on mobile */
+
+    margin: 10% auto;
+    /* Centers popup horizontally */
+
+    padding: 30px;
+    /* Adds space inside popup */
+
+    border-radius: 10px;
+    /* Rounds popup corners */
+
+    text-align: center;
+    /* Centers popup content */
+
+    position: relative;
+    /* Allows close button positioning */
+}
+
+
+/* Popup heading */
+.modal-content h2 {
+    color: #b30000;
+    /* Dark red heading */
+
+    margin-bottom: 15px;
+    /* Adds space below heading */
+}
+
+
+/* Popup paragraph */
+.modal-content p {
+    margin-bottom: 20px;
+    /* Adds space below paragraph */
+
+    color: #555;
+    /* Gray text */
+}
+
+
+/* Close X button */
+.close {
+    position: absolute;
+    /* Positions the X inside popup */
+
+    right: 15px;
+    /* Moves it from right side */
+
+    top: 10px;
+    /* Moves it from top */
+
+    font-size: 30px;
+    /* Makes X larger */
+
+    font-weight: bold;
+    /* Makes X bold */
+
+    color: #555;
+    /* Gray color */
+
+    cursor: pointer;
+    /* Shows pointer cursor */
+}
+
+
+/* Close button hover */
+.close:hover {
+    color: #b30000;
+    /* Changes X to red */
+}
+
+
+/* Food dropdown */
+select {
+    width: 100%;
+    /* Uses full popup width */
+
+    padding: 12px;
+    /* Adds space inside dropdown */
+
+    margin-bottom: 20px;
+    /* Adds space below dropdown */
+
+    border: 1px solid #ccc;
+    /* Adds border */
+
+    border-radius: 5px;
+    /* Rounds dropdown corners */
+
+    font-size: 15px;
+    /* Sets text size */
+}
+
+
+/* Place Order button */
+.order-btn {
+    width: 100%;
+    /* Makes button full width */
+
+    background-color: #198754;
+    /* Green button */
+}
+
+
+/* Place Order hover */
+.order-btn:hover {
+    background-color: #146c43;
+    /* Darker green on hover */
+}
+
+
+/* Mobile responsive design */
+@media (max-width: 500px) {
+
+    .container {
+        width: 90%;
+        /* Makes main box responsive */
+    }
+
+    .modal-content {
+        margin: 25% auto;
+        /* Moves popup slightly down on mobile */
+
+        padding: 20px;
+        /* Reduces popup padding */
+    }
+
+}

@@ -1,0 +1,885 @@
+
+<!DOCTYPE html>
+<!-- Tells the browser that this document uses HTML5 -->
+
+
+<html lang="en">
+<!--
+    Starts the HTML document.
+
+    lang="en" means the webpage language is English.
+-->
+
+
+<head>
+<!--
+    The <head> contains information and settings
+    that are not directly displayed as webpage content.
+-->
+
+
+    <meta charset="UTF-8">
+    <!--
+        Sets the character encoding to UTF-8.
+
+        UTF-8 allows us to use:
+        - English letters
+        - Special characters
+        - Emojis such as 🍗 ❤️ 📷
+    -->
+
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--
+        Makes the webpage responsive.
+
+        width=device-width
+        means the webpage width matches the device width.
+
+        initial-scale=1.0
+        means the page starts at normal zoom.
+    -->
+
+
+    <title>Anusha Biryani Paradise - Camera</title>
+    <!--
+        Sets the title displayed on the browser tab.
+    -->
+
+
+    <style>
+    /*
+        <style> contains CSS code.
+
+        CSS is used to design and beautify
+        the HTML webpage.
+    */
+
+
+        * {
+        /*
+            The * selector selects every HTML element.
+        */
+
+            margin: 0;
+            /*
+                Removes the default outside spacing
+                from all HTML elements.
+            */
+
+
+            padding: 0;
+            /*
+                Removes the default inside spacing
+                from all HTML elements.
+            */
+
+
+            box-sizing: border-box;
+            /*
+                Makes width and height calculations
+                easier and more predictable.
+            */
+
+        }
+
+
+        body {
+        /*
+            Styles the complete visible webpage.
+        */
+
+
+            background: #fff8ed;
+            /*
+                Sets a light cream background.
+
+                This gives the page a warm
+                restaurant-style appearance.
+            */
+
+
+            font-family: Arial, sans-serif;
+            /*
+                Sets Arial as the main font.
+
+                sans-serif is used as a backup font.
+            */
+
+
+            text-align: center;
+            /*
+                Centers text inside the body.
+            */
+
+
+            padding: 40px 20px;
+            /*
+                Adds:
+                40px space at the top and bottom.
+                20px space on the left and right.
+            */
+
+
+            color: #333;
+            /*
+                Sets the default text color
+                to dark gray.
+            */
+
+        }
+
+
+        h1 {
+        /*
+            Selects the main restaurant heading.
+        */
+
+
+            color: #8b0000;
+            /*
+                Sets the heading color to dark red.
+
+                Dark red gives a food/restaurant feel.
+            */
+
+
+            font-size: 38px;
+            /*
+                Makes the restaurant name 38px large.
+            */
+
+
+            margin-bottom: 10px;
+            /*
+                Adds 10px space below the heading.
+            */
+
+        }
+
+
+        .subtitle {
+        /*
+            Selects elements with:
+            class="subtitle"
+        */
+
+
+            color: #777;
+            /*
+                Makes the subtitle gray.
+            */
+
+
+            margin-bottom: 35px;
+            /*
+                Adds 35px space below the subtitle.
+            */
+
+        }
+
+
+        .media-box {
+        /*
+            Selects the main container
+            that holds all camera/media sections.
+        */
+
+
+            max-width: 700px;
+            /*
+                Prevents the media box from becoming
+                wider than 700px.
+            */
+
+
+            margin: auto;
+            /*
+                Automatically centers the box
+                horizontally.
+            */
+
+
+            background: white;
+            /*
+                Gives the media box a white background.
+            */
+
+
+            padding: 30px;
+            /*
+                Adds 30px internal space
+                around the contents.
+            */
+
+
+            border-radius: 20px;
+            /*
+                Makes the corners rounded.
+            */
+
+
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            /*
+                Adds a soft shadow around the box.
+
+                0     = horizontal shadow position
+                8px   = vertical shadow position
+                25px  = blur amount
+                rgba = transparent black color
+            */
+
+        }
+
+
+        .media-item {
+        /*
+            Styles each individual camera/media section.
+        */
+
+
+            margin-bottom: 25px;
+            /*
+                Adds 25px space below each section.
+            */
+
+
+            padding-bottom: 20px;
+            /*
+                Adds 20px space inside the bottom
+                of each section.
+            */
+
+
+            border-bottom: 1px solid #eee;
+            /*
+                Adds a light horizontal line
+                below each section.
+            */
+
+        }
+
+
+        .media-item:last-child {
+        /*
+            Selects only the last media section.
+        */
+
+
+            border-bottom: none;
+            /*
+                Removes the bottom line from
+                the last section.
+            */
+
+        }
+
+
+        h2 {
+        /*
+            Styles all second-level headings.
+        */
+
+
+            color: #8b0000;
+            /*
+                Makes section headings dark red.
+            */
+
+
+            margin-bottom: 8px;
+            /*
+                Adds 8px space below each heading.
+            */
+
+        }
+
+
+        .description {
+        /*
+            Styles the description text.
+        */
+
+
+            color: #666;
+            /*
+                Sets description text to gray.
+            */
+
+
+            margin-bottom: 12px;
+            /*
+                Adds 12px space below descriptions.
+            */
+
+        }
+
+
+        input[type="file"] {
+        /*
+            Selects every input whose type is file.
+
+            Example:
+            <input type="file">
+        */
+
+
+            display: none;
+            /*
+                Hides the default file input.
+
+                We hide it because we want to create
+                our own beautiful camera button.
+            */
+
+        }
+
+
+        label {
+        /*
+            Styles the <label> elements.
+
+            The labels will be used as
+            custom camera buttons.
+        */
+
+
+            display: inline-block;
+            /*
+                Allows the label to behave
+                like a button.
+            */
+
+
+            padding: 12px 22px;
+            /*
+                Adds:
+                12px top/bottom spacing.
+                22px left/right spacing.
+            */
+
+
+            background: #8b0000;
+            /*
+                Gives the button a dark red background.
+            */
+
+
+            color: white;
+            /*
+                Makes the button text white.
+            */
+
+
+            border-radius: 8px;
+            /*
+                Creates rounded button corners.
+            */
+
+
+            cursor: pointer;
+            /*
+                Changes the mouse cursor to a pointer
+                when the user moves over the button.
+            */
+
+
+            font-weight: bold;
+            /*
+                Makes the button text bold.
+            */
+
+
+            transition: 0.3s;
+            /*
+                Makes hover changes happen smoothly
+                over 0.3 seconds.
+            */
+
+        }
+
+
+        label:hover {
+        /*
+            Applies these styles when the mouse
+            is placed over a button.
+        */
+
+
+            background: #d4a017;
+            /*
+                Changes the button background
+                to golden color.
+            */
+
+
+            color: #222;
+            /*
+                Changes the button text
+                to dark color.
+            */
+
+        }
+
+
+        footer {
+        /*
+            Styles the footer section.
+        */
+
+
+            margin-top: 30px;
+            /*
+                Adds 30px space above the footer.
+            */
+
+
+            color: #777;
+            /*
+                Makes footer text gray.
+            */
+
+
+            font-size: 14px;
+            /*
+                Makes footer text smaller.
+            */
+
+        }
+
+    </style>
+    <!-- Ends the CSS section -->
+
+</head>
+<!-- Ends the head section -->
+
+
+
+<body>
+<!--
+    <body> contains everything visible
+    on the webpage.
+-->
+
+
+
+    <h1>
+        🍗 Anusha Biryani Paradise
+    </h1>
+    <!--
+        <h1> creates the main heading.
+
+        🍗 is a food emoji.
+
+        The restaurant name is displayed
+        as the main title.
+    -->
+
+
+
+    <p class="subtitle">
+        Capture Your Delicious Moments ❤️
+    </p>
+    <!--
+        <p> creates a paragraph.
+
+        class="subtitle" connects this paragraph
+        to the .subtitle CSS rule.
+
+        ❤️ adds a heart emoji.
+    -->
+
+
+
+    <div class="media-box">
+    <!--
+        Creates the main white container.
+
+        class="media-box" connects this div
+        to the .media-box CSS design.
+    -->
+
+
+
+        <!-- ================= FRONT CAMERA IMAGE ================= -->
+
+        <div class="media-item">
+        <!--
+            Creates one media section.
+
+            class="media-item" gives this section
+            its CSS styling.
+        -->
+
+
+            <h2>
+                🤳 Front Camera Photo
+            </h2>
+            <!--
+                Creates the title for the front camera section.
+
+                🤳 represents a selfie/front camera.
+            -->
+
+
+            <p class="description">
+                Take a selfie with your friends
+                at Anusha Biryani Paradise.
+            </p>
+            <!--
+                Displays instructions for the user.
+
+                class="description" applies
+                the description CSS style.
+            -->
+
+
+            <input
+                type="file"
+                id="frontImage"
+                accept="image/*"
+                capture="user"
+            >
+            <!--
+                Creates a file input.
+
+                type="file"
+                allows the user to select or capture a file.
+
+                id="frontImage"
+                gives this input a unique ID.
+
+                accept="image/*"
+                tells the browser that image files
+                are accepted.
+
+                capture="user"
+                requests the front-facing camera
+                on supported mobile browsers.
+
+                IMPORTANT:
+                This does not work as a live camera preview.
+                It opens the camera/file selection interface.
+            -->
+
+
+            <label for="frontImage">
+                📷 Open Front Camera
+            </label>
+            <!--
+                Creates the visible camera button.
+
+                for="frontImage"
+                connects this label to:
+
+                id="frontImage"
+
+                When the user clicks the label,
+                the hidden file input is activated.
+            -->
+
+        </div>
+        <!-- Ends the front camera section -->
+
+
+
+        <!-- ================= FRONT CAMERA VIDEO ================= -->
+
+        <div class="media-item">
+        <!--
+            Creates the front-camera video section.
+        -->
+
+
+            <h2>
+                🎥 Front Camera Video
+            </h2>
+            <!--
+                Displays the front video section heading.
+            -->
+
+
+            <p class="description">
+                Record your dining experience
+                and special moments.
+            </p>
+            <!--
+                Displays a description for
+                front-camera video recording.
+            -->
+
+
+            <input
+                type="file"
+                id="frontVideo"
+                accept="video/*"
+                capture="user"
+            >
+            <!--
+                type="file"
+                creates a file/capture input.
+
+                id="frontVideo"
+                gives the input a unique ID.
+
+                accept="video/*"
+                accepts video files.
+
+                capture="user"
+                requests the front camera
+                on supported mobile devices.
+            -->
+
+
+            <label for="frontVideo">
+                🎥 Record Front Video
+            </label>
+            <!--
+                Creates a custom button.
+
+                for="frontVideo"
+                connects this button to
+                the frontVideo input.
+            -->
+
+        </div>
+        <!-- Ends front video section -->
+
+
+
+        <!-- ================= AUDIO ================= -->
+
+        <div class="media-item">
+        <!--
+            Creates the audio recording section.
+        -->
+
+
+            <h2>
+                🎙️ Voice Recording
+            </h2>
+            <!--
+                Creates the audio section heading.
+            -->
+
+
+            <p class="description">
+                Record your feedback or
+                restaurant experience.
+            </p>
+            <!--
+                Explains what the audio option
+                can be used for.
+            -->
+
+
+            <input
+                type="file"
+                id="audio"
+                accept="audio/*"
+            >
+            <!--
+                Creates an audio file input.
+
+                type="file"
+                allows file selection.
+
+                id="audio"
+                gives this input a unique ID.
+
+                accept="audio/*"
+                tells the browser to accept
+                audio files.
+            -->
+
+
+            <label for="audio">
+                🎙️ Record Audio
+            </label>
+            <!--
+                Creates the visible audio button.
+
+                for="audio"
+                connects this label to
+                the hidden audio input.
+            -->
+
+        </div>
+        <!-- Ends audio section -->
+
+
+
+        <!-- ================= BACK CAMERA IMAGE ================= -->
+
+        <div class="media-item">
+        <!--
+            Creates the back-camera image section.
+        -->
+
+
+            <h2>
+                🍛 Food Photography
+            </h2>
+            <!--
+                Creates the food photography heading.
+
+                🍛 represents biryani/food.
+            -->
+
+
+            <p class="description">
+                Capture beautiful photos of
+                our delicious biryani.
+            </p>
+            <!--
+                Displays instructions for
+                taking food photographs.
+            -->
+
+
+            <input
+                type="file"
+                id="backImage"
+                accept="image/*"
+                capture="environment"
+            >
+            <!--
+                type="file"
+                creates the file/camera input.
+
+                id="backImage"
+                gives the input a unique ID.
+
+                accept="image/*"
+                accepts image files.
+
+                capture="environment"
+                requests the rear/back camera
+                on supported mobile browsers.
+
+                This is useful for taking
+                photos of biryani and food.
+            -->
+
+
+            <label for="backImage">
+                📸 Capture Food Photo
+            </label>
+            <!--
+                Creates the visible food-camera button.
+
+                for="backImage"
+                connects the button to
+                the backImage input.
+            -->
+
+        </div>
+        <!-- Ends food photography section -->
+
+
+
+        <!-- ================= BACK CAMERA VIDEO ================= -->
+
+        <div class="media-item">
+        <!--
+            Creates the rear-camera video section.
+        -->
+
+
+            <h2>
+                📹 Food Video
+            </h2>
+            <!--
+                Creates the food video heading.
+            -->
+
+
+            <p class="description">
+                Record videos of your favorite
+                dishes and dining experience.
+            </p>
+            <!--
+                Displays the description
+                for food video recording.
+            -->
+
+
+            <input
+                type="file"
+                id="backVideo"
+                accept="video/*"
+                capture="environment"
+            >
+            <!--
+                type="file"
+                creates a file/capture input.
+
+                id="backVideo"
+                gives the input a unique ID.
+
+                accept="video/*"
+                accepts video files.
+
+                capture="environment"
+                requests the rear camera
+                on supported mobile devices.
+            -->
+
+
+            <label for="backVideo">
+                📹 Record Food Video
+            </label>
+            <!--
+                Creates the visible video button.
+
+                for="backVideo"
+                connects this label to
+                the backVideo input.
+            -->
+
+
+        </div>
+        <!-- Ends the back video section -->
+
+
+    </div>
+    <!--
+        Ends the main media-box container.
+    -->
+
+
+
+    <footer>
+    <!--
+        Creates the footer section
+        at the bottom of the webpage.
+    -->
+
+
+        © 2026 Anusha Biryani Paradise
+        <br>
+        <!--
+            <br> moves the next text
+            to a new line.
+        -->
+
+
+        Authentic Taste • Memorable Moments ❤️
+        <!--
+            Displays the restaurant tagline
+            in the footer.
+        -->
+
+
+    </footer>
+    <!-- Ends the footer -->
+
+
+
+</body>
+<!-- Ends all visible webpage content -->
+
+
+</html>
+<!-- Ends the HTML document -->
+```

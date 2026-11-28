@@ -1,0 +1,709 @@
+
+<!DOCTYPE html>
+<!-- Tells the browser that this document uses HTML5. -->
+
+<html lang="en">
+<!-- Starts the HTML document and sets the language to English. -->
+
+
+<head>
+<!-- Starts the head section. -->
+
+
+    <meta charset="UTF-8">
+    <!-- Allows the webpage to display characters correctly. -->
+
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Makes the webpage responsive on different devices. -->
+
+
+    <title>CSS Multiple Columns</title>
+    <!-- Sets the title shown in the browser tab. -->
+
+
+    <style>
+    /* ========================================================= */
+    /*                     CSS SECTION                          */
+    /* ========================================================= */
+
+
+        * {
+        /* Selects every element on the webpage. */
+
+            box-sizing: border-box;
+            /* Includes padding and border inside the element's total size. */
+
+        }
+
+
+        body {
+        /* Styles the complete webpage. */
+
+            margin: 0;
+            /* Removes the browser's default margin. */
+
+            padding: 40px 20px;
+            /* Adds space around the webpage. */
+
+            font-family: Arial, sans-serif;
+            /* Sets the main font. */
+
+            background: linear-gradient(
+                135deg,
+                #667eea,
+                #764ba2
+            );
+            /* Creates a diagonal gradient background. */
+
+        }
+
+
+        .container {
+        /* Creates the main white container. */
+
+            max-width: 1100px;
+            /* Prevents the container from becoming too wide. */
+
+            margin: auto;
+            /* Centers the container horizontally. */
+
+            padding: 35px;
+            /* Adds space inside the container. */
+
+            background: white;
+            /* Gives the container a white background. */
+
+            border-radius: 20px;
+            /* Rounds the container corners. */
+
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            /* Adds a soft shadow around the container. */
+
+        }
+
+
+        h1 {
+        /* Styles the main heading. */
+
+            text-align: center;
+            /* Centers the heading. */
+
+            color: #333;
+            /* Sets the heading color. */
+
+            margin-top: 0;
+            /* Removes the default top margin. */
+
+        }
+
+
+        .intro {
+        /* Styles the introduction paragraph. */
+
+            text-align: center;
+            /* Centers the introduction. */
+
+            color: #666;
+            /* Sets the text color. */
+
+            margin-bottom: 35px;
+            /* Adds space below the introduction. */
+
+        }
+
+
+        .section {
+        /* Creates spacing around each example. */
+
+            margin-bottom: 40px;
+            /* Adds space between examples. */
+
+        }
+
+
+        .section h2 {
+        /* Styles the example headings. */
+
+            color: #667eea;
+            /* Gives the heading a purple color. */
+
+            margin-bottom: 15px;
+            /* Adds space below the heading. */
+
+        }
+
+
+        .text {
+        /* Common styling for multi-column text. */
+
+            padding: 20px;
+            /* Adds space inside the text area. */
+
+            background: #f8f9ff;
+            /* Gives the text area a light background. */
+
+            border-radius: 12px;
+            /* Rounds the text area's corners. */
+
+            line-height: 1.7;
+            /* Increases the space between lines. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 1. TWO COLUMNS                                            */
+        /* ========================================================= */
+
+
+        .two-columns {
+        /* Creates a two-column text layout. */
+
+            column-count: 2;
+            /* Divides the text into two columns. */
+
+            column-gap: 40px;
+            /* Creates 40px of space between the columns. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 2. THREE COLUMNS                                          */
+        /* ========================================================= */
+
+
+        .three-columns {
+        /* Creates a three-column text layout. */
+
+            column-count: 3;
+            /* Divides the text into three columns. */
+
+            column-gap: 30px;
+            /* Creates 30px of space between columns. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 3. FOUR COLUMNS                                           */
+        /* ========================================================= */
+
+
+        .four-columns {
+        /* Creates a four-column text layout. */
+
+            column-count: 4;
+            /* Divides the text into four columns. */
+
+            column-gap: 25px;
+            /* Creates 25px of space between columns. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 4. COLUMN RULE                                             */
+        /* ========================================================= */
+
+
+        .column-rule {
+        /* Creates columns with a dividing line. */
+
+            column-count: 3;
+            /* Divides the text into three columns. */
+
+            column-gap: 35px;
+            /* Creates space between the columns. */
+
+            column-rule: 2px solid #667eea;
+            /* Creates a purple vertical line between columns. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 5. DIFFERENT COLUMN RULE STYLE                            */
+        /* ========================================================= */
+
+
+        .dashed-rule {
+        /* Creates columns with a dashed separator. */
+
+            column-count: 3;
+            /* Creates three columns. */
+
+            column-gap: 35px;
+            /* Adds space between columns. */
+
+            column-rule: 2px dashed #e74c3c;
+            /* Creates a red dashed line between columns. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 6. COLUMN WIDTH                                            */
+        /* ========================================================= */
+
+
+        .column-width {
+        /* Creates columns based on their preferred width. */
+
+            column-width: 220px;
+            /* Gives each column a preferred width of 220px. */
+
+            column-gap: 30px;
+            /* Adds space between columns. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 7. COLUMN SPAN                                             */
+        /* ========================================================= */
+
+
+        .span-example {
+        /* Creates a multi-column layout. */
+
+            column-count: 3;
+            /* Divides the content into three columns. */
+
+            column-gap: 30px;
+            /* Adds space between columns. */
+
+        }
+
+
+        .span-example h3 {
+        /* Styles the heading inside the columns. */
+
+            column-span: all;
+            /* Makes the heading span across all columns. */
+
+            text-align: center;
+            /* Centers the heading. */
+
+            background: #667eea;
+            /* Gives the heading a purple background. */
+
+            color: white;
+            /* Makes the heading text white. */
+
+            padding: 10px;
+            /* Adds space inside the heading. */
+
+            border-radius: 8px;
+            /* Rounds the heading corners. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 8. COLUMN FILL                                             */
+        /* ========================================================= */
+
+
+        .fill-example {
+        /* Creates a multi-column layout. */
+
+            column-count: 3;
+            /* Creates three columns. */
+
+            column-gap: 30px;
+            /* Adds space between columns. */
+
+            column-fill: balance;
+            /* Attempts to distribute content evenly between columns. */
+
+        }
+
+
+        /* ========================================================= */
+        /* RESPONSIVE DESIGN                                          */
+        /* ========================================================= */
+
+
+        @media (max-width: 800px) {
+        /* Applies styles when the screen is 800px or smaller. */
+
+
+            .four-columns {
+            /* Selects the four-column layout. */
+
+                column-count: 2;
+                /* Changes four columns into two columns. */
+
+            }
+
+
+            .three-columns,
+            .column-rule,
+            .dashed-rule,
+            .span-example,
+            .fill-example {
+            /* Selects several three-column examples. */
+
+                column-count: 2;
+                /* Changes them to two columns on smaller screens. */
+
+            }
+
+        }
+
+
+        @media (max-width: 550px) {
+        /* Applies styles when the screen is 550px or smaller. */
+
+
+            .two-columns,
+            .three-columns,
+            .four-columns,
+            .column-rule,
+            .dashed-rule,
+            .span-example,
+            .fill-example {
+            /* Selects all fixed multi-column examples. */
+
+                column-count: 1;
+                /* Changes all columns into one column on mobile. */
+
+            }
+
+        }
+
+
+    </style>
+    <!-- Ends the CSS section. -->
+
+
+</head>
+<!-- Ends the head section. -->
+
+
+<body>
+<!-- Starts the visible webpage content. -->
+
+
+    <div class="container">
+    <!-- Creates the main webpage container. -->
+
+
+        <h1>
+            📖 CSS Multiple Columns
+        </h1>
+        <!-- Displays the main heading. -->
+
+
+        <p class="intro">
+            Learn how to display text in two, three, four,
+            and responsive columns using CSS.
+        </p>
+        <!-- Displays a short introduction. -->
+
+
+        <!-- ===================================================== -->
+        <!-- TWO COLUMN EXAMPLE                                    -->
+        <!-- ===================================================== -->
+
+
+        <div class="section">
+        <!-- Creates the first example section. -->
+
+
+            <h2>
+                1. Two Columns
+            </h2>
+            <!-- Displays the two-column heading. -->
+
+
+            <div class="text two-columns">
+            <!-- Creates a text area divided into two columns. -->
+
+                HTML is the standard markup language used to
+                create webpages. CSS is used to style those
+                webpages and make them attractive and responsive.
+                JavaScript adds interactivity and dynamic
+                functionality to websites. Modern websites
+                commonly use HTML, CSS and JavaScript together.
+                CSS provides many layout techniques including
+                Flexbox, Grid and multiple-column layouts.
+                The multiple-column layout is especially useful
+                for articles, newspapers, magazines and blogs.
+                It allows a large amount of text to be displayed
+                in a compact and organized format.
+
+            </div>
+            <!-- Ends the two-column text. -->
+
+
+        </div>
+        <!-- Ends the first section. -->
+
+
+        <!-- ===================================================== -->
+        <!-- THREE COLUMN EXAMPLE                                  -->
+        <!-- ===================================================== -->
+
+
+        <div class="section">
+        <!-- Creates the second example section. -->
+
+
+            <h2>
+                2. Three Columns
+            </h2>
+            <!-- Displays the three-column heading. -->
+
+
+            <div class="text three-columns">
+            <!-- Creates a text area divided into three columns. -->
+
+                Web development is the process of creating
+                websites and web applications. Front-end
+                development focuses on everything users see
+                and interact with. HTML provides the structure,
+                CSS controls presentation and JavaScript
+                provides behavior. Back-end development handles
+                servers, databases and application logic.
+                Developers use different programming languages
+                and frameworks to build modern applications.
+                Responsive design ensures that websites work
+                correctly on computers, tablets and mobile
+                devices.
+
+            </div>
+            <!-- Ends the three-column text. -->
+
+
+        </div>
+        <!-- Ends the second section. -->
+
+
+        <!-- ===================================================== -->
+        <!-- FOUR COLUMN EXAMPLE                                   -->
+        <!-- ===================================================== -->
+
+
+        <div class="section">
+        <!-- Creates the third example section. -->
+
+
+            <h2>
+                3. Four Columns
+            </h2>
+            <!-- Displays the four-column heading. -->
+
+
+            <div class="text four-columns">
+            <!-- Creates a text area divided into four columns. -->
+
+                HTML creates structure. CSS creates style.
+                JavaScript creates interaction. Responsive
+                design makes websites work on different screen
+                sizes. Flexbox is useful for one-dimensional
+                layouts. Grid is useful for two-dimensional
+                layouts. Multiple columns are useful when
+                displaying large amounts of text. Developers
+                can combine these techniques to create modern
+                and attractive webpages.
+
+            </div>
+            <!-- Ends the four-column text. -->
+
+
+        </div>
+        <!-- Ends the third section. -->
+
+
+        <!-- ===================================================== -->
+        <!-- COLUMN RULE EXAMPLE                                   -->
+        <!-- ===================================================== -->
+
+
+        <div class="section">
+        <!-- Creates the fourth example section. -->
+
+
+            <h2>
+                4. Columns With Vertical Border
+            </h2>
+            <!-- Displays the column-rule heading. -->
+
+
+            <div class="text column-rule">
+            <!-- Creates three columns with a vertical separator. -->
+
+                CSS column-rule creates a line between columns.
+                You can control the thickness, style and color
+                of this line. The column-gap property controls
+                the amount of space between columns. Together,
+                these properties can create newspaper-style
+                layouts. Column rules can be solid, dashed,
+                dotted, double or other supported border styles.
+                This makes long text easier to read and visually
+                separates each column.
+
+            </div>
+            <!-- Ends the column-rule example. -->
+
+
+        </div>
+        <!-- Ends the fourth section. -->
+
+
+        <!-- ===================================================== -->
+        <!-- DASHED COLUMN RULE                                    -->
+        <!-- ===================================================== -->
+
+
+        <div class="section">
+        <!-- Creates the fifth example section. -->
+
+
+            <h2>
+                5. Dashed Column Border
+            </h2>
+            <!-- Displays the dashed border heading. -->
+
+
+            <div class="text dashed-rule">
+            <!-- Creates three columns with dashed separators. -->
+
+                Multiple column layouts are not limited to
+                solid lines. CSS allows developers to customize
+                the appearance of the separator. A dashed rule
+                gives the page a different visual appearance.
+                You can also use dotted, double and other border
+                styles. This technique is useful for creative
+                article and magazine designs.
+
+            </div>
+            <!-- Ends the dashed column example. -->
+
+
+        </div>
+        <!-- Ends the fifth section. -->
+
+
+        <!-- ===================================================== -->
+        <!-- COLUMN WIDTH EXAMPLE                                  -->
+        <!-- ===================================================== -->
+
+
+        <div class="section">
+        <!-- Creates the sixth example section. -->
+
+
+            <h2>
+                6. Column Width
+            </h2>
+            <!-- Displays the column-width heading. -->
+
+
+            <div class="text column-width">
+            <!-- Creates columns using a preferred column width. -->
+
+                Instead of specifying the exact number of columns,
+                you can use column-width. The browser automatically
+                determines how many columns can fit in the available
+                space. This is useful for responsive layouts because
+                the number of columns can automatically change when
+                the screen becomes smaller or larger.
+
+            </div>
+            <!-- Ends the column-width example. -->
+
+
+        </div>
+        <!-- Ends the sixth section. -->
+
+
+        <!-- ===================================================== -->
+        <!-- COLUMN SPAN EXAMPLE                                   -->
+        <!-- ===================================================== -->
+
+
+        <div class="section">
+        <!-- Creates the seventh example section. -->
+
+
+            <h2>
+                7. Column Span
+            </h2>
+            <!-- Displays the column-span heading. -->
+
+
+            <div class="text span-example">
+            <!-- Creates a three-column layout. -->
+
+
+                <h3>
+                    Article Heading Across All Columns
+                </h3>
+                <!-- Spans the heading across all three columns. -->
+
+
+                CSS provides the column-span property for making
+                an element extend across multiple columns.
+                The value all allows the element to span across
+                every available column. This is useful for
+                newspaper-style article headings. The text below
+                the heading continues normally inside the columns.
+                This creates a professional editorial layout.
+
+            </div>
+            <!-- Ends the column-span example. -->
+
+
+        </div>
+        <!-- Ends the seventh section. -->
+
+
+        <!-- ===================================================== -->
+        <!-- COLUMN FILL EXAMPLE                                   -->
+        <!-- ===================================================== -->
+
+
+        <div class="section">
+        <!-- Creates the eighth example section. -->
+
+
+            <h2>
+                8. Balanced Columns
+            </h2>
+            <!-- Displays the column-fill heading. -->
+
+
+            <div class="text fill-example">
+            <!-- Creates a balanced three-column layout. -->
+
+                The column-fill property controls how content is
+                distributed between columns. The balance value
+                attempts to make the columns have a similar amount
+                of content. This is useful when you want your
+                columns to look visually balanced. Multiple-column
+                layouts can be used for articles, documentation,
+                news websites, blogs and magazine pages.
+
+            </div>
+            <!-- Ends the balanced-column example. -->
+
+
+        </div>
+        <!-- Ends the eighth section. -->
+
+
+    </div>
+    <!-- Ends the main container. -->
+
+
+</body>
+<!-- Ends the body section. -->
+
+
+</html>
+<!-- Ends the HTML document. -->
+

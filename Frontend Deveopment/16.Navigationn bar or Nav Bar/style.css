@@ -1,0 +1,286 @@
+/* Removes default margin and padding */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* Styles the complete webpage */
+body {
+    font-family: Arial, sans-serif;
+    /* Sets the font */
+
+    background-color: #f8f8f8;
+    /* Sets light background */
+}
+
+
+/* ==============================
+   NAVIGATION BAR
+============================== */
+
+.navbar {
+    display: flex;
+    /* Places logo and menu in one row */
+
+    justify-content: space-between;
+    /* Puts logo on left and menu on right */
+
+    align-items: center;
+    /* Vertically centers the items */
+
+    background-color: #b30000;
+    /* Dark red restaurant color */
+
+    padding: 15px 30px;
+    /* Adds space inside navbar */
+
+    position: sticky;
+    /* Keeps navbar visible while scrolling */
+
+    top: 0;
+    /* Sticks navbar to the top */
+
+    z-index: 1000;
+    /* Keeps navbar above other content */
+}
+
+
+/* ==============================
+   LOGO
+============================== */
+
+.logo {
+    color: white;
+    /* Makes logo text white */
+
+    font-size: 24px;
+    /* Sets logo size */
+
+    font-weight: bold;
+    /* Makes logo bold */
+
+    white-space: nowrap;
+    /* Prevents logo from breaking into two lines */
+}
+
+
+/* ==============================
+   NAVIGATION LINKS
+============================== */
+
+.nav-links {
+    display: flex;
+    /* Places menu items horizontally */
+
+    list-style: none;
+    /* Removes bullet points */
+
+    gap: 25px;
+    /* Adds space between menu items */
+
+    align-items: center;
+    /* Centers menu items vertically */
+}
+
+
+/* Removes default link underline */
+.nav-links a {
+    text-decoration: none;
+    /* Removes underline */
+
+    color: white;
+    /* Makes link text white */
+
+    font-size: 16px;
+    /* Sets link size */
+
+    font-weight: bold;
+    /* Makes links bold */
+
+    transition: 0.3s;
+    /* Makes hover effect smooth */
+}
+
+
+/* Link hover effect */
+.nav-links a:hover {
+    color: #ffd700;
+    /* Changes link color to gold */
+}
+
+
+/* ==============================
+   ORDER BUTTON
+============================== */
+
+.order-btn {
+    background-color: #198754;
+    /* Green background */
+
+    padding: 10px 18px;
+    /* Adds space inside button */
+
+    border-radius: 5px;
+    /* Rounds button corners */
+}
+
+
+/* Order button hover */
+.order-btn:hover {
+    color: white !important;
+    /* Keeps text white */
+
+    background-color: #146c43;
+    /* Makes button darker green */
+}
+
+
+/* ==============================
+   MOBILE MENU BUTTON
+============================== */
+
+.menu-btn {
+    display: none;
+    /* Hides hamburger button on desktop */
+
+    background: none;
+    /* Removes button background */
+
+    border: none;
+    /* Removes border */
+
+    color: white;
+    /* Makes hamburger white */
+
+    font-size: 28px;
+    /* Makes hamburger large */
+
+    cursor: pointer;
+    /* Shows pointer cursor */
+}
+
+
+/* ==============================
+   SAMPLE HOME SECTION
+============================== */
+
+section {
+    min-height: 80vh;
+    /* Makes section tall */
+
+    display: flex;
+    /* Enables flexbox */
+
+    flex-direction: column;
+    /* Places heading and paragraph vertically */
+
+    justify-content: center;
+    /* Centers content vertically */
+
+    align-items: center;
+    /* Centers content horizontally */
+
+    text-align: center;
+    /* Centers text */
+}
+
+section h1 {
+    color: #b30000;
+    /* Red heading */
+
+    margin-bottom: 10px;
+    /* Adds space below heading */
+}
+
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 768px) {
+    /* These styles work when screen width is 768px or smaller */
+
+
+    .navbar {
+        padding: 15px 20px;
+        /* Reduces navbar padding on mobile */
+    }
+
+
+    .logo {
+        font-size: 19px;
+        /* Makes logo smaller */
+    }
+
+
+    .menu-btn {
+        display: block;
+        /* Shows hamburger button on mobile */
+    }
+
+
+    .nav-links {
+        display: none;
+        /* Hides navigation links initially */
+
+        position: absolute;
+        /* Positions mobile menu */
+
+        top: 100%;
+        /* Places menu below navbar */
+
+        left: 0;
+        /* Starts from left edge */
+
+        width: 100%;
+        /* Makes menu full width */
+
+        background-color: #8b0000;
+        /* Dark red mobile menu */
+
+        flex-direction: column;
+        /* Places links vertically */
+
+        gap: 0;
+        /* Removes desktop gap */
+
+        padding: 10px 0;
+        /* Adds vertical spacing */
+    }
+
+
+    .nav-links.active {
+        display: flex;
+        /* Shows menu when active class is added */
+    }
+
+
+    .nav-links li {
+        width: 100%;
+        /* Makes each menu item full width */
+
+        text-align: center;
+        /* Centers menu text */
+    }
+
+
+    .nav-links a {
+        display: block;
+        /* Makes the complete area clickable */
+
+        padding: 15px;
+        /* Adds space around each link */
+    }
+
+
+    .order-btn {
+        display: block;
+        /* Makes order button full width */
+        
+        margin: 5px 20px;
+        /* Adds side spacing */
+    }
+
+}

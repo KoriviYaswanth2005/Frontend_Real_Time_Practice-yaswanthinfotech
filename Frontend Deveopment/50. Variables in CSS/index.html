@@ -1,0 +1,639 @@
+
+<!DOCTYPE html>
+<!-- Tells the browser that this document uses HTML5. -->
+
+<html lang="en">
+<!-- Starts the HTML document and sets the language to English. -->
+
+
+<head>
+<!-- Starts the head section. -->
+
+
+    <meta charset="UTF-8">
+    <!-- Allows the webpage to display characters correctly. -->
+
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Makes the webpage responsive on different screen sizes. -->
+
+
+    <title>CSS Variables Examples</title>
+    <!-- Sets the title displayed in the browser tab. -->
+
+
+    <style>
+    /* ========================================================= */
+    /*                    CSS VARIABLES                          */
+    /* ========================================================= */
+
+
+        :root {
+        /* :root represents the highest-level element of the webpage. */
+
+            --primary-color: #667eea;
+            /* Creates a CSS variable for the main color. */
+
+            --secondary-color: #764ba2;
+            /* Creates a CSS variable for the secondary color. */
+
+            --accent-color: #ff9800;
+            /* Creates a CSS variable for the accent color. */
+
+            --success-color: #27ae60;
+            /* Creates a CSS variable for the success color. */
+
+            --danger-color: #e74c3c;
+            /* Creates a CSS variable for the danger color. */
+
+            --text-color: #333333;
+            /* Creates a CSS variable for normal text color. */
+
+            --light-text: #666666;
+            /* Creates a CSS variable for secondary text color. */
+
+            --background-color: #f5f7ff;
+            /* Creates a CSS variable for the page background. */
+
+            --card-color: #ffffff;
+            /* Creates a CSS variable for card background. */
+
+            --border-color: #dddddd;
+            /* Creates a CSS variable for border color. */
+
+            --border-width: 2px;
+            /* Creates a CSS variable for border thickness. */
+
+            --border-radius: 15px;
+            /* Creates a CSS variable for common border radius. */
+
+            --small-radius: 8px;
+            /* Creates a CSS variable for smaller rounded corners. */
+
+            --spacing-small: 10px;
+            /* Creates a variable for small spacing. */
+
+            --spacing-medium: 20px;
+            /* Creates a variable for medium spacing. */
+
+            --spacing-large: 30px;
+            /* Creates a variable for large spacing. */
+
+            --main-font: Arial, sans-serif;
+            /* Creates a variable containing the main font. */
+
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            /* Creates a variable containing a box shadow. */
+
+            --button-padding: 12px 25px;
+            /* Creates a variable containing button padding. */
+
+        }
+
+
+        * {
+        /* Selects every element on the webpage. */
+
+            box-sizing: border-box;
+            /* Includes padding and border inside the element's total size. */
+
+        }
+
+
+        body {
+        /* Styles the complete webpage. */
+
+            margin: 0;
+            /* Removes the browser's default margin. */
+
+            padding: var(--spacing-large);
+            /* Uses the spacing variable instead of writing 30px. */
+
+            font-family: var(--main-font);
+            /* Uses the font stored in the CSS variable. */
+
+            background: var(--background-color);
+            /* Uses the background-color variable. */
+
+            color: var(--text-color);
+            /* Uses the text-color variable. */
+
+        }
+
+
+        .container {
+        /* Creates the main webpage container. */
+
+            max-width: 1100px;
+            /* Prevents the container from becoming too wide. */
+
+            margin: auto;
+            /* Centers the container horizontally. */
+
+            padding: var(--spacing-large);
+            /* Uses the large-spacing variable. */
+
+            background: var(--card-color);
+            /* Uses the card-color variable. */
+
+            border-radius: var(--border-radius);
+            /* Uses the border-radius variable. */
+
+            box-shadow: var(--shadow);
+            /* Uses the shadow variable. */
+
+        }
+
+
+        h1 {
+        /* Styles the main heading. */
+
+            text-align: center;
+            /* Centers the heading. */
+
+            color: var(--primary-color);
+            /* Uses the primary-color variable. */
+
+            margin-top: 0;
+            /* Removes the default top margin. */
+
+        }
+
+
+        .intro {
+        /* Styles the introduction paragraph. */
+
+            text-align: center;
+            /* Centers the paragraph. */
+
+            color: var(--light-text);
+            /* Uses the light-text variable. */
+
+            margin-bottom: var(--spacing-large);
+            /* Uses the large-spacing variable. */
+
+        }
+
+
+        .cards {
+        /* Creates the card layout. */
+
+            display: grid;
+            /* Enables CSS Grid. */
+
+            grid-template-columns: repeat(3, 1fr);
+            /* Creates three equal columns. */
+
+            gap: var(--spacing-medium);
+            /* Uses the medium-spacing variable. */
+
+        }
+
+
+        .card {
+        /* Styles each card. */
+
+            padding: var(--spacing-medium);
+            /* Uses the medium-spacing variable. */
+
+            background: var(--card-color);
+            /* Uses the card background variable. */
+
+            border: var(--border-width) solid var(--border-color);
+            /* Uses two variables for border width and color. */
+
+            border-radius: var(--border-radius);
+            /* Uses the common border-radius variable. */
+
+            transition: 0.3s;
+            /* Makes hover animation smooth. */
+
+        }
+
+
+        .card:hover {
+        /* Applies styles when the mouse moves over a card. */
+
+            transform: translateY(-5px);
+            /* Moves the card slightly upward. */
+
+            box-shadow: var(--shadow);
+            /* Uses the shadow variable. */
+
+        }
+
+
+        .card h2 {
+        /* Styles headings inside cards. */
+
+            color: var(--secondary-color);
+            /* Uses the secondary-color variable. */
+
+            margin-top: 0;
+            /* Removes the default top margin. */
+
+        }
+
+
+        .card p {
+        /* Styles paragraphs inside cards. */
+
+            color: var(--light-text);
+            /* Uses the light-text variable. */
+
+        }
+
+
+        /* ========================================================= */
+        /* BUTTON USING VARIABLES                                    */
+        /* ========================================================= */
+
+
+        .button {
+        /* Styles the common button. */
+
+            padding: var(--button-padding);
+            /* Uses the button padding variable. */
+
+            border: none;
+            /* Removes the default button border. */
+
+            border-radius: var(--small-radius);
+            /* Uses the small-radius variable. */
+
+            background: var(--primary-color);
+            /* Uses the primary-color variable. */
+
+            color: white;
+            /* Makes the button text white. */
+
+            font-size: 16px;
+            /* Sets the button text size. */
+
+            font-weight: bold;
+            /* Makes the button text bold. */
+
+            cursor: pointer;
+            /* Changes the mouse cursor to a pointer. */
+
+        }
+
+
+        .button:hover {
+        /* Applies when the mouse moves over the button. */
+
+            background: var(--secondary-color);
+            /* Changes the background using another variable. */
+
+        }
+
+
+        /* ========================================================= */
+        /* DIFFERENT BUTTON COLORS                                   */
+        /* ========================================================= */
+
+
+        .success-button {
+        /* Styles the success button. */
+
+            background: var(--success-color);
+            /* Uses the success-color variable. */
+
+        }
+
+
+        .danger-button {
+        /* Styles the danger button. */
+
+            background: var(--danger-color);
+            /* Uses the danger-color variable. */
+
+        }
+
+
+        .accent-button {
+        /* Styles the accent button. */
+
+            background: var(--accent-color);
+            /* Uses the accent-color variable. */
+
+        }
+
+
+        /* ========================================================= */
+        /* CALC() + CSS VARIABLE                                     */
+        /* ========================================================= */
+
+
+        .calculation-box {
+        /* Styles the calculation example. */
+
+            width: calc(100% - (var(--spacing-medium) * 2));
+            /* Uses a CSS variable inside calc().
+               20px is multiplied by 2 and subtracted from 100%. */
+
+            margin: var(--spacing-medium);
+            /* Adds medium spacing around the box. */
+
+            padding: var(--spacing-medium);
+            /* Adds medium spacing inside the box. */
+
+            background: var(--primary-color);
+            /* Uses the primary color variable. */
+
+            color: white;
+            /* Makes the text white. */
+
+            border-radius: var(--border-radius);
+            /* Uses the common radius variable. */
+
+            text-align: center;
+            /* Centers the text. */
+
+        }
+
+
+        /* ========================================================= */
+        /* VARIABLE WITH FALLBACK VALUE                              */
+        /* ========================================================= */
+
+
+        .fallback-box {
+        /* Styles the fallback example. */
+
+            color: var(
+                --unknown-color,
+                var(--primary-color)
+            );
+            /* Uses --unknown-color if it exists.
+               Otherwise it uses --primary-color. */
+
+            padding: var(--spacing-medium);
+            /* Uses the medium-spacing variable. */
+
+            border: var(--border-width) solid var(--primary-color);
+            /* Uses variables for border width and color. */
+
+            border-radius: var(--border-radius);
+            /* Uses the border-radius variable. */
+
+        }
+
+
+        /* ========================================================= */
+        /* LOCAL CSS VARIABLE                                       */
+        /* ========================================================= */
+
+
+        .local-variable {
+        /* Creates a local variable inside this element. */
+
+            --local-color: #9b59b6;
+            /* Creates a variable available to this element
+               and its child elements. */
+
+            background: var(--local-color);
+            /* Uses the local variable as the background color. */
+
+            color: white;
+            /* Makes the text white. */
+
+            padding: var(--spacing-medium);
+            /* Uses the global spacing variable. */
+
+            border-radius: var(--border-radius);
+            /* Uses the global radius variable. */
+
+        }
+
+
+        .local-variable span {
+        /* Styles the span inside the local-variable box. */
+
+            color: var(--local-color);
+            /* The child can access the parent's local variable. */
+
+            background: white;
+            /* Gives the span a white background. */
+
+            padding: 5px 10px;
+            /* Adds space inside the span. */
+
+            border-radius: var(--small-radius);
+            /* Uses the global small-radius variable. */
+
+        }
+
+
+        /* ========================================================= */
+        /* RESPONSIVE CSS VARIABLE                                   */
+        /* ========================================================= */
+
+
+        @media (max-width: 700px) {
+        /* Starts responsive styling for smaller screens. */
+
+
+            :root {
+            /* Selects the global CSS variables. */
+
+                --spacing-large: 20px;
+                /* Changes the large spacing from 30px to 20px. */
+
+                --spacing-medium: 15px;
+                /* Changes the medium spacing from 20px to 15px. */
+
+                --border-radius: 10px;
+                /* Changes the common radius from 15px to 10px. */
+
+            }
+
+
+            .cards {
+            /* Selects the card layout. */
+
+                grid-template-columns: 1fr;
+                /* Changes three columns into one column. */
+
+            }
+
+        }
+
+
+    </style>
+    <!-- Ends the CSS section. -->
+
+
+</head>
+<!-- Ends the head section. -->
+
+
+<body>
+<!-- Starts the visible webpage content. -->
+
+
+    <div class="container">
+    <!-- Creates the main webpage container. -->
+
+
+        <h1>
+            🎨 CSS Variables
+        </h1>
+        <!-- Displays the main heading. -->
+
+
+        <p class="intro">
+            Store values once and reuse them throughout your CSS.
+        </p>
+        <!-- Displays a short explanation of CSS variables. -->
+
+
+        <div class="cards">
+        <!-- Starts the card layout. -->
+
+
+            <div class="card">
+            <!-- Creates the first card. -->
+
+
+                <h2>
+                    🎨 Colors
+                </h2>
+                <!-- Displays the colors section heading. -->
+
+
+                <p>
+                    Primary, secondary, accent, success
+                    and danger colors are stored as variables.
+                </p>
+                <!-- Explains color variables. -->
+
+
+                <button class="button">
+                    Primary
+                </button>
+                <!-- Creates a button using the primary color variable. -->
+
+
+            </div>
+            <!-- Ends the first card. -->
+
+
+            <div class="card">
+            <!-- Creates the second card. -->
+
+
+                <h2>
+                    📏 Spacing
+                </h2>
+                <!-- Displays the spacing section heading. -->
+
+
+                <p>
+                    Small, medium and large spacing values
+                    are stored as reusable variables.
+                </p>
+                <!-- Explains spacing variables. -->
+
+
+                <button class="button success-button">
+                    Success
+                </button>
+                <!-- Creates a button using the success variable. -->
+
+
+            </div>
+            <!-- Ends the second card. -->
+
+
+            <div class="card">
+            <!-- Creates the third card. -->
+
+
+                <h2>
+                    🔲 Borders
+                </h2>
+                <!-- Displays the borders section heading. -->
+
+
+                <p>
+                    Border width, border color and
+                    border radius use CSS variables.
+                </p>
+                <!-- Explains border variables. -->
+
+
+                <button class="button danger-button">
+                    Danger
+                </button>
+                <!-- Creates a button using the danger variable. -->
+
+
+            </div>
+            <!-- Ends the third card. -->
+
+
+        </div>
+        <!-- Ends the card layout. -->
+
+
+        <div class="calculation-box">
+        <!-- Creates the calc() and CSS variable example. -->
+
+            🧮 calc() + CSS Variable
+        <!-- Displays the calculation example text. -->
+
+        </div>
+        <!-- Ends the calculation box. -->
+
+
+        <div class="fallback-box">
+        <!-- Creates the fallback variable example. -->
+
+            This box demonstrates a fallback value.
+        <!-- Displays the fallback example text. -->
+
+        </div>
+        <!-- Ends the fallback box. -->
+
+
+        <br>
+        <!-- Adds a line break for spacing. -->
+
+
+        <div class="local-variable">
+        <!-- Creates an element containing a local CSS variable. -->
+
+            Local CSS Variable:
+            <!-- Displays a description of the local variable. -->
+
+            <span>
+                Purple
+            </span>
+            <!-- The child element uses the parent's local variable. -->
+
+        </div>
+        <!-- Ends the local-variable example. -->
+
+
+        <br>
+        <!-- Adds a line break for spacing. -->
+
+
+        <button class="button accent-button">
+            Accent Button
+        </button>
+        <!-- Creates a button using the accent-color variable. -->
+
+
+    </div>
+    <!-- Ends the main webpage container. -->
+
+
+</body>
+<!-- Ends the body section. -->
+
+
+</html>
+<!-- Ends the HTML document. -->
+

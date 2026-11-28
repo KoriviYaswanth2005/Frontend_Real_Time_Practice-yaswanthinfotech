@@ -1,0 +1,300 @@
+<!DOCTYPE html> 
+<!-- Declares HTML5 document -->
+
+<html lang="en"> 
+<!-- Root HTML element, language = English -->
+
+<head>
+
+<meta charset="UTF-8"> 
+<!-- Supports all characters and symbols -->
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<!-- Makes page responsive on mobile and desktop -->
+
+<title>All 3D Flip Cards</title> 
+<!-- Browser tab title -->
+
+<style>
+
+/* ===== RESET ===== */
+*{
+    margin:0; 
+    /* Removes default margin */
+
+    padding:0; 
+    /* Removes default padding */
+
+    box-sizing:border-box; 
+    /* Includes padding + border in size */
+
+    font-family:Arial, sans-serif; 
+    /* Default font */
+}
+
+/* ===== PAGE LAYOUT ===== */
+body{
+    background:#111; 
+    /* Dark background */
+
+    display:grid; 
+    /* Grid layout */
+
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); 
+    /* Responsive columns */
+
+    gap:30px; 
+    /* Space between cards */
+
+    padding:40px; 
+    /* Space around page */
+}
+
+/* ===== CARD OUTER BOX ===== */
+.card{
+    width:250px; 
+    /* Card width */
+
+    height:300px; 
+    /* Card height */
+
+    perspective:1000px; 
+    /* Adds 3D depth effect */
+
+    margin:auto; 
+    /* Center card */
+}
+
+/* ===== INNER FLIP ELEMENT ===== */
+.inner{
+    width:100%; 
+    /* Full width */
+
+    height:100%; 
+    /* Full height */
+
+    position:relative; 
+    /* Needed for front/back positioning */
+
+    transform-style:preserve-3d; 
+    /* Enables 3D flip */
+
+    transition:0.8s; 
+    /* Smooth animation */
+}
+
+/* ===== FRONT & BACK COMMON STYLE ===== */
+.front, .back{
+    position:absolute; 
+    /* Stack both sides */
+
+    width:100%; 
+    /* Full width */
+
+    height:100%; 
+    /* Full height */
+
+    border-radius:10px; 
+    /* Rounded corners */
+
+    display:flex; 
+    /* Center content */
+
+    justify-content:center; 
+    /* Horizontal center */
+
+    align-items:center; 
+    /* Vertical center */
+
+    color:white; 
+    /* Text color */
+
+    backface-visibility:hidden; 
+    /* Hide back when flipped */
+}
+
+/* ===== FRONT SIDE ===== */
+.front{
+    background:linear-gradient(45deg,#ff416c,#ff4b2b); 
+    /* Pink gradient */
+}
+
+/* ===== BACK SIDE ===== */
+.back{
+    background:linear-gradient(45deg,#1e90ff,#00c6ff); 
+    /* Blue gradient */
+}
+
+/* ============================= */
+/* 1. HORIZONTAL FLIP */
+/* ============================= */
+.card1:hover .inner{
+    transform:rotateY(180deg); 
+    /* Flip left-right */
+}
+
+.card1 .back{
+    transform:rotateY(180deg); 
+    /* Position back side correctly */
+}
+
+/* ============================= */
+/* 2. VERTICAL FLIP */
+/* ============================= */
+.card2:hover .inner{
+    transform:rotateX(180deg); 
+    /* Flip top-bottom */
+}
+
+.card2 .back{
+    transform:rotateX(180deg); 
+    /* Align back side */
+}
+
+/* ============================= */
+/* 3. AUTO FLIP */
+/* ============================= */
+.card3 .inner{
+    animation:autoFlip 3s infinite; 
+    /* Continuous animation */
+}
+
+.card3 .back{
+    transform:rotateY(180deg); 
+    /* Back side position */
+}
+
+/* ============================= */
+/* 4. SLOW FLIP */
+/* ============================= */
+.card4:hover .inner{
+    transform:rotateY(180deg); 
+    /* Flip on hover */
+
+    transition:2s; 
+    /* Slow animation */
+}
+
+.card4 .back{
+    transform:rotateY(180deg); 
+    /* Back alignment */
+}
+
+/* ============================= */
+/* 5. SCALE + FLIP */
+/* ============================= */
+.card5:hover .inner{
+    transform:rotateY(180deg) scale(1.1); 
+    /* Flip + zoom */
+}
+
+.card5 .back{
+    transform:rotateY(180deg); 
+    /* Back alignment */
+}
+
+/* ===== AUTO FLIP ANIMATION ===== */
+@keyframes autoFlip{
+    0%{
+        transform:rotateY(0); 
+        /* Start normal */
+    }
+
+    50%{
+        transform:rotateY(180deg); 
+        /* Flip */
+    }
+
+    100%{
+        transform:rotateY(0); 
+        /* Return back */
+    }
+}
+
+/* ===== TITLE STYLE ===== */
+h3{
+    text-align:center; 
+    /* Center text */
+
+    color:white; 
+    /* White text */
+
+    margin-bottom:10px; 
+    /* Space below title */
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== 1. HORIZONTAL FLIP ===== -->
+<div>
+<h3>Horizontal Flip</h3>
+<div class="card card1">
+    <div class="inner">
+        <div class="front">Front</div>
+        <!-- Front side content -->
+
+        <div class="back">Back</div>
+        <!-- Back side content -->
+    </div>
+</div>
+</div>
+
+<!-- ===== 2. VERTICAL FLIP ===== -->
+<div>
+<h3>Vertical Flip</h3>
+<div class="card card2">
+    <div class="inner">
+        <div class="front">Front</div>
+        <div class="back">Back</div>
+    </div>
+</div>
+</div>
+
+<!-- ===== 3. AUTO FLIP ===== -->
+<div>
+<h3>Auto Flip</h3>
+<div class="card card3">
+    <div class="inner">
+        <div class="front">Front</div>
+        <div class="back">Back</div>
+    </div>
+</div>
+</div>
+
+<!-- ===== 4. SLOW FLIP ===== -->
+<div>
+<h3>Slow Flip</h3>
+<div class="card card4">
+    <div class="inner">
+        <div class="front">Front</div>
+        <div class="back">Back</div>
+    </div>
+</div>
+</div>
+
+<!-- ===== 5. SCALE + FLIP ===== -->
+<div>
+<h3>Scale + Flip</h3>
+<div class="card card5">
+    <div class="inner">
+        <div class="front">Front</div>
+        <div class="back">Back</div>
+    </div>
+</div>
+</div>
+
+
+<script>
+    alert("Welcome to the 3D Flip Card Showcase!"); // Show welcome alert
+    // You can add more JavaScript functionality here if needed
+    alert("Feel free to explore the different flip card effects."); // Show additional alert
+    //Adding javascript animations to  make the flip cards more interactive
+    // For example, you can add a hover effect or a click event to the cards       
+    // Add any JavaScript behavior for the flip cards here
+    //Adding the transistions and animations to make the user-experience more interactive and engaging
+    // You can also add event listeners for clicks or other interactions
+</body>
+</html>

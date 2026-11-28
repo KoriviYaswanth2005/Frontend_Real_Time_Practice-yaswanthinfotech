@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<!-- Declares this as an HTML5 document -->
+
+<html lang="en">
+<!-- Root element of the webpage -->
+
+<head>
+    <!-- Contains webpage settings and CSS -->
+
+    <meta charset="UTF-8">
+    <!-- Supports letters, symbols, and special characters -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Makes the webpage responsive on mobile, tablet, and desktop -->
+
+    <title>Download Resume</title>
+    <!-- Browser tab title -->
+
+
+    <style>
+        /* =====================================================
+           UNIVERSAL RESET
+           ===================================================== */
+
+        * {
+            /* Selects all HTML elements */
+
+            margin: 0;
+            /* Removes default browser margin */
+
+            padding: 0;
+            /* Removes default browser padding */
+
+            box-sizing: border-box;
+            /* Includes padding and border within width and height */
+
+            font-family: Arial, sans-serif;
+            /* Sets the default font */
+        }
+
+
+        /* =====================================================
+           PAGE BACKGROUND
+           ===================================================== */
+
+        body {
+            /* Styles the complete webpage */
+
+            min-height: 100vh;
+            /* Makes the page at least the full screen height */
+
+            display: flex;
+            /* Enables Flexbox */
+
+            justify-content: center;
+            /* Centers the button horizontally */
+
+            align-items: center;
+            /* Centers the button vertically */
+
+            padding: 20px;
+            /* Adds space around the button */
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #020617,
+                    #1e1b4b,
+                    #312e81
+                );
+            /* Creates a professional dark blue-purple gradient */
+        }
+
+
+        /* =====================================================
+           DOWNLOAD BUTTON
+           ===================================================== */
+
+        .download-btn {
+            /* Styles the complete download button */
+
+            display: inline-flex;
+            /* Places the icon and text in one row */
+
+            align-items: center;
+            /* Vertically centers the content */
+
+            justify-content: center;
+            /* Horizontally centers the content */
+
+            gap: 12px;
+            /* Adds space between icon and text */
+
+            padding: 14px 28px;
+            /* Adds space inside the button */
+
+            border-radius: 14px;
+            /* Creates rounded corners */
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #7c3aed
+                );
+            /* Creates a blue-to-purple gradient */
+
+            color: white;
+            /* Makes the text white */
+
+            text-decoration: none;
+            /* Removes the default link underline */
+
+            font-size: 15px;
+            /* Sets the text size */
+
+            font-weight: bold;
+            /* Makes the text bold */
+
+            box-shadow:
+                0 10px 25px rgba(37, 99, 235, 0.35);
+            /* Adds a soft blue-purple shadow */
+
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+            /* Makes hover effects smooth */
+        }
+
+
+        /* =====================================================
+           DOWNLOAD ICON
+           ===================================================== */
+
+        .download-icon {
+            /* Styles the download icon */
+
+            font-size: 22px;
+            /* Makes the icon larger */
+
+            transition: transform 0.3s ease;
+            /* Makes icon movement smooth */
+        }
+
+
+        /* =====================================================
+           HOVER EFFECT
+           ===================================================== */
+
+        .download-btn:hover {
+            /* Runs when the mouse moves over the button */
+
+            transform: translateY(-4px);
+            /* Moves the button upward slightly */
+
+            box-shadow:
+                0 15px 35px rgba(124, 58, 237, 0.5);
+            /* Increases the shadow during hover */
+        }
+
+
+        /* =====================================================
+           ICON HOVER EFFECT
+           ===================================================== */
+
+        .download-btn:hover .download-icon {
+            /* Selects the icon when the button is hovered */
+
+            transform: translateY(4px);
+            /* Moves the download icon downward */
+        }
+
+
+        /* =====================================================
+           CLICK EFFECT
+           ===================================================== */
+
+        .download-btn:active {
+            /* Runs while the button is being clicked */
+
+            transform: scale(0.97);
+            /* Slightly shrinks the button */
+        }
+
+
+        /* =====================================================
+           MOBILE RESPONSIVE DESIGN
+           ===================================================== */
+
+        @media (max-width: 480px) {
+            /* Applies these styles to small screens */
+
+            .download-btn {
+                /* Styles the button on mobile */
+
+                width: 100%;
+                /* Makes the button fill the available width */
+
+                max-width: 320px;
+                /* Prevents it from becoming too wide */
+
+                padding: 13px 20px;
+                /* Slightly reduces button padding */
+            }
+        }
+
+    </style>
+    <!-- Ends the CSS section -->
+
+</head>
+<!-- Ends the head section -->
+
+
+<body>
+<!-- Starts the visible webpage -->
+
+
+    <a
+        href="KORIVI YASWANTH-RESUME_PDF.pdf"
+        download="Korivi_Yaswanth_Resume.pdf"
+        class="download-btn"
+    >
+        <!--
+            href:
+            Specifies the file that should be downloaded.
+
+            download:
+            Tells the browser to download the file
+            instead of opening it normally.
+
+            class:
+            Connects this link with the CSS styling.
+        -->
+
+
+        <span class="download-icon">
+            ⬇
+        </span>
+        <!-- Displays the download icon -->
+
+
+        <span>
+            Download Resume
+        </span>
+        <!-- Displays the button text -->
+
+
+    </a>
+    <!-- Ends the download button -->
+
+
+</body>
+<!-- Ends the body -->
+
+
+</html>
+<!-- Ends the HTML document -->

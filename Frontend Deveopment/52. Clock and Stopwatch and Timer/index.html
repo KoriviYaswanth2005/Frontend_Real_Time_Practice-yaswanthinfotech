@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<!-- Declares HTML5 document -->
+
+<html lang="en">
+<!-- Root HTML element -->
+
+<head>
+
+<meta charset="UTF-8">
+<!-- Supports all characters -->
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Makes page responsive -->
+
+<title>All In One Clock App</title>
+<!-- Title in browser tab -->
+
+<style>
+
+/* ===== BODY DESIGN ===== */
+body {
+  margin: 0;
+  font-family: Arial;
+
+  background: #0f0f0f;
+  color: white;
+
+  text-align: center;
+  padding: 20px;
+}
+
+/* ===== SECTION BOX STYLE ===== */
+section {
+  margin: 30px auto;
+  padding: 20px;
+
+  background: #1c1c1c;
+  border-radius: 12px;
+
+  max-width: 500px;
+}
+
+/* ===== ANALOG CLOCK BOX ===== */
+.clock {
+  width: 200px;
+  height: 200px;
+
+  border: 5px solid #00ffcc;
+  border-radius: 50%;
+
+  margin: 20px auto;
+
+  position: relative;
+}
+
+/* ===== CLOCK HANDS COMMON STYLE ===== */
+.hand {
+  position: absolute;
+  background: white;
+
+  transform-origin: bottom;
+  left: 50%;
+  bottom: 50%;
+}
+
+/* ===== HOUR HAND ===== */
+.hour {
+  width: 4px;
+  height: 50px;
+}
+
+/* ===== MINUTE HAND ===== */
+.minute {
+  width: 3px;
+  height: 70px;
+}
+
+/* ===== SECOND HAND ===== */
+.second {
+  width: 2px;
+  height: 80px;
+  background: red;
+}
+
+/* ===== DIGITAL CLOCK TEXT ===== */
+#digital {
+  font-size: 30px;
+  color: #00ffcc;
+}
+
+button {
+  padding: 10px;
+  margin: 5px;
+  cursor: pointer;
+}
+
+input {
+  padding: 8px;
+  width: 80px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🔥 All In One Clock App</h1>
+
+<!-- ================= ANALOG CLOCK ================= -->
+<section>
+
+<h2>🕒 Analog Clock</h2>
+
+<div class="clock">
+  <div id="hour" class="hand hour"></div>
+  <div id="minute" class="hand minute"></div>
+  <div id="second" class="hand second"></div>
+</div>
+
+</section>
+
+<!-- ================= DIGITAL CLOCK ================= -->
+<section>
+
+<h2>💻 Digital Clock</h2>
+<div id="digital">00:00:00</div>
+
+</section>
+
+<!-- ================= STOPWATCH ================= -->
+<section>
+
+<h2>⏱ Stopwatch</h2>
+
+<div id="stopwatch">00:00:00</div>
+
+<button onclick="startStopwatch()">Start</button>
+<button onclick="stopStopwatch()">Stop</button>
+<button onclick="resetStopwatch()">Reset</button>
+
+</section>
+
+<!-- ================= TIMER ================= -->
+<section>
+
+<h2>⏳ Timer</h2>
+
+<input id="timerInput" type="number" placeholder="seconds">
+
+<button onclick="startTimer()">Start Timer</button>
+
+<div id="timer">00</div>
+
+</section>
+
+<br><br>
+<br><br>
+
+<script>
+  alert("Welcome to the All In One Clock App!"); // Show welcome alert
+/* ===== ANALOG + DIGITAL CLOCK FUNCTION ===== */
+function updateClock() {
+
+  let now = new Date(); // get current system time
+
+  let h = now.getHours();   // hours
+  let m = now.getMinutes(); // minutes
+  let s = now.getSeconds(); // seconds
+
+  // show digital time
+  document.getElementById("digital").innerText =
+    h + ":" + m + ":" + s;
+
+  // convert time into degrees for clock hands
+  let hDeg = (h % 12) * 30 + m / 2; // hour hand movement
+  let mDeg = m * 6;                 // minute hand movement
+  let sDeg = s * 6;                 // second hand movement
+
+  // rotate clock hands
+  document.getElementById("hour").style.transform = `rotate(${hDeg}deg)`;
+  document.getElementById("minute").style.transform = `rotate(${mDeg}deg)`;
+  document.getElementById("second").style.transform = `rotate(${sDeg}deg)`;
+}
+
+/* run clock every 1 second */
+setInterval(updateClock, 1000);
+
+/* initial call */
+updateClock();
+
+/* ===== STOPWATCH ===== */
+let sw = 0;        // stopwatch counter
+let interval;      // store interval ID
+
+function startStopwatch() {
+
+  interval = setInterval(() => {
+    sw++; // increase seconds
+
+    document.getElementById("stopwatch").innerText =
+      new Date(sw * 1000).toISOString().substr(11, 8);
+  }, 1000);
+}
+
+function stopStopwatch() {
+  clearInterval(interval); // stop timer
+}
+
+function resetStopwatch() {
+  sw = 0; // reset counter
+  document.getElementById("stopwatch").innerText = "00:00:00";
+}
+
+/* ===== TIMER ===== */
+let timerInterval;
+
+function startTimer() {
+
+  let time = document.getElementById("timerInput").value;
+
+  timerInterval = setInterval(() => {
+
+    if (time <= 0) {
+      clearInterval(timerInterval); // stop timer
+      document.getElementById("timer").innerText = "Done!";
+    } else {
+      document.getElementById("timer").innerText = time;
+    }
+
+    time--; // decrease every second
+
+  }, 1000);
+}
+
+</script>
+
+</body>
+</html>

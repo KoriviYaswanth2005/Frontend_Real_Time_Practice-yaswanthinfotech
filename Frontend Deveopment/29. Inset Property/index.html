@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<!-- Tells the browser that this is an HTML5 document -->
+
+
+<html lang="en">
+<!-- Root element of the webpage.
+     lang="en" tells the browser that the page language is English -->
+
+
+<head>
+    <!-- Starts the head section -->
+
+
+    <meta charset="UTF-8">
+    <!-- Defines UTF-8 character encoding.
+         It allows letters, symbols, and special characters -->
+
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Makes the webpage responsive.
+         The page will automatically fit mobile, tablet,
+         and desktop screen sizes -->
+
+
+    <title>Tiger Image Card</title>
+    <!-- Sets the title displayed in the browser tab -->
+
+
+    <style>
+        /* =====================================================
+           UNIVERSAL RESET
+           ===================================================== */
+
+        * {
+            /* The * selector selects every HTML element */
+
+            margin: 0;
+            /* Removes the default margin from all elements */
+
+            padding: 0;
+            /* Removes the default padding from all elements */
+
+            box-sizing: border-box;
+            /* Makes width and height include padding and border */
+
+            font-family: Arial, sans-serif;
+            /* Sets Arial as the default font */
+        }
+
+
+        /* =====================================================
+           BODY
+           ===================================================== */
+
+        body {
+            /* Styles the complete webpage */
+
+            min-height: 100vh;
+            /* Makes the body at least as tall as the screen */
+
+            display: flex;
+            /* Enables Flexbox */
+
+            justify-content: center;
+            /* Centers the card horizontally */
+
+            align-items: center;
+            /* Centers the card vertically */
+
+            padding: 30px;
+            /* Adds space around the card */
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #020617,
+                    #0f172a,
+                    #164e63
+                );
+            /* Creates a dark blue-green gradient background */
+        }
+
+
+        /* =====================================================
+           CARD
+           ===================================================== */
+
+        .card {
+            /* Selects the main card */
+
+            position: relative;
+            /* Creates a positioning reference for
+               the overlay and other absolute elements */
+
+            width: 420px;
+            /* Sets the card width to 420 pixels */
+
+            height: 560px;
+            /* Sets the card height to 560 pixels */
+
+            overflow: hidden;
+            /* Hides anything that goes outside the card */
+
+            border-radius: 25px;
+            /* Creates smooth rounded corners */
+
+            background: #000;
+            /* Gives the card a black background */
+
+            box-shadow:
+                0 25px 60px rgba(0, 0, 0, 0.55);
+            /* Creates a large soft shadow around the card */
+
+            cursor: pointer;
+            /* Changes the mouse pointer to a hand */
+        }
+
+
+        /* =====================================================
+           CARD HOVER EFFECT
+           ===================================================== */
+
+        .card {
+            /* Applies transition to the card */
+
+            transition:
+                transform 0.5s ease,
+                box-shadow 0.5s ease;
+            /* Makes movement and shadow changes smooth */
+        }
+
+
+        .card:hover {
+            /* Runs when the mouse pointer is placed over the card */
+
+            transform: translateY(-10px) scale(1.02);
+            /* Moves the card upward by 10px
+               and makes it slightly larger */
+
+            box-shadow:
+                0 35px 80px rgba(0, 0, 0, 0.7);
+            /* Makes the shadow stronger during hover */
+        }
+
+
+        /* =====================================================
+           TIGER IMAGE
+           ===================================================== */
+
+        .card img {
+            /* Selects the image inside the card */
+
+            width: 100%;
+            /* Makes the image fill the complete card width */
+
+            height: 100%;
+            /* Makes the image fill the complete card height */
+
+            display: block;
+            /* Removes the small inline gap below images */
+
+            object-fit: cover;
+            /* Makes the image cover the complete card
+               without stretching */
+
+            object-position: center;
+            /* Keeps the center portion of the image visible */
+
+            transition: transform 0.8s ease;
+            /* Makes image zoom animation smooth */
+        }
+
+
+        /* =====================================================
+           IMAGE ZOOM ON HOVER
+           ===================================================== */
+
+        .card:hover img {
+            /* Runs when the card is hovered */
+
+            transform: scale(1.08);
+            /* Enlarges the image by 8% */
+        }
+
+
+        /* =====================================================
+           DARK GRADIENT OVERLAY
+           ===================================================== */
+
+        .overlay {
+            /* Selects the overlay */
+
+            position: absolute;
+            /* Removes the overlay from normal document flow
+               and allows it to cover the image */
+
+            inset: 0;
+            /*
+               inset: 0 is shorthand for:
+
+               top: 0;
+               right: 0;
+               bottom: 0;
+               left: 0;
+
+               Therefore, the overlay covers
+               the complete card.
+            */
+
+            background:
+                linear-gradient(
+                    to bottom,
+                    rgba(0, 0, 0, 0.05) 25%,
+                    rgba(0, 0, 0, 0.25) 45%,
+                    rgba(0, 0, 0, 0.92) 100%
+                );
+            /* Creates a transparent-to-dark gradient.
+               
+               The top remains mostly visible.
+               The bottom becomes dark so the text is easy to read */
+
+            display: flex;
+            /* Enables Flexbox inside the overlay */
+
+            flex-direction: column;
+            /* Places the content vertically */
+
+            justify-content: flex-end;
+            /* Moves the content toward the bottom */
+
+            padding: 35px;
+            /* Creates space between the content and card edges */
+
+            color: white;
+            /* Makes all overlay text white */
+
+            opacity: 0.95;
+            /* Makes the overlay slightly transparent */
+
+            transition: 0.5s ease;
+            /* Makes overlay changes smooth */
+        }
+
+
+        /* =====================================================
+           OVERLAY HOVER
+           ===================================================== */
+
+        .card:hover .overlay {
+            /* Selects the overlay when the card is hovered */
+
+            background:
+                linear-gradient(
+                    to bottom,
+                    rgba(0, 0, 0, 0.05) 15%,
+                    rgba(0, 0, 0, 0.35) 40%,
+                    rgba(0, 0, 0, 0.95) 100%
+                );
+            /* Makes the bottom of the image slightly darker
+               during hover */
+        }
+
+
+        /* =====================================================
+           SMALL LABEL
+           ===================================================== */
+
+        .tag {
+            /* Styles the small label above the title */
+
+            display: inline-block;
+            /* Allows the label to have padding */
+
+            width: fit-content;
+            /* Makes the label only as wide as its content */
+
+            padding: 6px 12px;
+            /* Adds space inside the label */
+
+            margin-bottom: 12px;
+            /* Adds space below the label */
+
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            /* Creates a transparent white border */
+
+            border-radius: 20px;
+            /* Makes the label rounded */
+
+            background: rgba(255, 255, 255, 0.12);
+            /* Gives the label a transparent white background */
+
+            backdrop-filter: blur(8px);
+            /* Creates a glass/frosted effect behind the label */
+
+            font-size: 12px;
+            /* Sets the label text size */
+
+            letter-spacing: 2px;
+            /* Adds spacing between letters */
+
+            text-transform: uppercase;
+            /* Converts the text to uppercase */
+        }
+
+
+        /* =====================================================
+           TIGER TITLE
+           ===================================================== */
+
+        .overlay h2 {
+            /* Styles the Tiger heading */
+
+            font-size: 42px;
+            /* Makes the title large */
+
+            font-weight: 700;
+            /* Makes the title bold */
+
+            margin-bottom: 10px;
+            /* Adds space below the title */
+
+            letter-spacing: 1px;
+            /* Slightly increases letter spacing */
+        }
+
+
+        /* =====================================================
+           DESCRIPTION
+           ===================================================== */
+
+        .overlay p {
+            /* Styles the description */
+
+            max-width: 340px;
+            /* Prevents the text from becoming too wide */
+
+            color: rgba(255, 255, 255, 0.82);
+            /* Uses slightly transparent white */
+
+            font-size: 14px;
+            /* Sets the description size */
+
+            line-height: 1.6;
+            /* Creates comfortable line spacing */
+
+            margin-bottom: 20px;
+            /* Adds space below the description */
+        }
+
+
+        /* =====================================================
+           BUTTON
+           ===================================================== */
+
+        .btn {
+            /* Styles the Explore button */
+
+            display: inline-flex;
+            /* Allows the button content to be aligned */
+
+            align-items: center;
+            /* Centers content vertically */
+
+            justify-content: center;
+            /* Centers content horizontally */
+
+            width: fit-content;
+            /* Makes the button only as wide as necessary */
+
+            padding: 11px 20px;
+            /* Adds space inside the button */
+
+            border-radius: 25px;
+            /* Creates rounded button corners */
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f59e0b,
+                    #ea580c
+                );
+            /* Creates an orange-to-red gradient */
+
+            color: white;
+            /* Makes button text white */
+
+            text-decoration: none;
+            /* Removes the default underline */
+
+            font-size: 13px;
+            /* Sets button text size */
+
+            font-weight: bold;
+            /* Makes button text bold */
+
+            transition: 0.3s ease;
+            /* Makes hover animation smooth */
+        }
+
+
+        /* =====================================================
+           BUTTON HOVER
+           ===================================================== */
+
+        .btn:hover {
+            /* Runs when the mouse is placed over the button */
+
+            transform: translateX(5px);
+            /* Moves the button 5px to the right */
+
+            box-shadow:
+                0 8px 20px rgba(234, 88, 12, 0.4);
+            /* Adds an orange glow */
+        }
+
+
+        /* =====================================================
+           TOP CORNER ICON
+           ===================================================== */
+
+        .icon {
+            /* Styles the small icon in the top-right corner */
+
+            position: absolute;
+            /* Positions the icon relative to the card */
+
+            top: 20px;
+            /* Places it 20px from the top */
+
+            right: 20px;
+            /* Places it 20px from the right */
+
+            width: 42px;
+            /* Sets icon container width */
+
+            height: 42px;
+            /* Sets icon container height */
+
+            display: flex;
+            /* Enables Flexbox */
+
+            justify-content: center;
+            /* Centers the icon horizontally */
+
+            align-items: center;
+            /* Centers the icon vertically */
+
+            border-radius: 50%;
+            /* Makes the icon container circular */
+
+            background: rgba(0, 0, 0, 0.35);
+            /* Creates a semi-transparent dark background */
+
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            /* Adds a subtle white border */
+
+            backdrop-filter: blur(8px);
+            /* Creates a glass effect */
+
+            color: white;
+            /* Makes the icon white */
+
+            font-size: 20px;
+            /* Sets icon size */
+
+            z-index: 2;
+            /* Keeps the icon above the image */
+        }
+
+
+        /* =====================================================
+           RESPONSIVE DESIGN
+           ===================================================== */
+
+        @media (max-width: 500px) {
+            /* Applies these styles when the screen
+               width is 500px or smaller */
+
+            body {
+                /* Styles the body on small screens */
+
+                padding: 15px;
+                /* Reduces outer spacing */
+            }
+
+
+            .card {
+                /* Styles the card on mobile */
+
+                width: 100%;
+                /* Makes the card fit the available width */
+
+                max-width: 390px;
+                /* Prevents the card from becoming too wide */
+
+                height: 520px;
+                /* Slightly reduces card height */
+            }
+
+
+            .overlay {
+                /* Styles overlay on mobile */
+
+                padding: 25px;
+                /* Reduces internal spacing */
+            }
+
+
+            .overlay h2 {
+                /* Styles the title on mobile */
+
+                font-size: 34px;
+                /* Reduces title size */
+            }
+        }
+
+    </style>
+    <!-- Ends the CSS section -->
+
+</head>
+<!-- Ends the head section -->
+
+
+<body>
+<!-- Starts the visible webpage content -->
+
+
+    <div class="card">
+    <!-- Main image card -->
+
+
+        <img
+            src="Inset.jpeg"
+            alt="Tiger standing in water"
+        >
+        <!-- Displays the tiger image.
+             Replace "Inset.jpeg" with your image filename
+             if your filename is different -->
+
+
+        <div class="icon">
+            🐅
+        </div>
+        <!-- Creates a small tiger icon in the top-right corner -->
+
+
+        <div class="overlay">
+        <!-- Creates the dark gradient overlay.
+             inset: 0 makes it cover the complete card -->
+
+
+            <span class="tag">
+                Wildlife
+            </span>
+            <!-- Small category label -->
+
+
+            <h2>Tiger</h2>
+            <!-- Main title of the card -->
+
+
+            <p>
+                A powerful tiger moving gracefully through
+                the water, surrounded by the beauty of nature.
+            </p>
+            <!-- Short description of the image -->
+
+
+            <a href="#" class="btn">
+                Explore →
+            </a>
+            <!-- Creates an Explore button.
+                 Replace # with your actual link -->
+
+        </div>
+        <!-- Ends the overlay -->
+
+
+    </div>
+    <!-- Ends the card -->
+
+
+</body>
+<script>
+    alert("Welcome to the Tiger Image Card!"); // Show welcome alert
+    // You can add more JavaScript functionality here if needed
+    alert("Feel free to explore the tiger image and its details."); // Show additional alert
+    //Adding javascript animations to  make the card more interactive
+    // For example, you can add a hover effect or a click event to the Explore button       
+    // Add any JavaScript behavior for the card here
+
+
+</html>

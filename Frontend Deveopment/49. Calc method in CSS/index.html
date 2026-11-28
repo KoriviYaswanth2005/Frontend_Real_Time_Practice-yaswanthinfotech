@@ -1,0 +1,792 @@
+
+<!DOCTYPE html>
+<!-- Tells the browser that this document uses HTML5. -->
+
+<html lang="en">
+<!-- Starts the HTML document and sets the language to English. -->
+
+
+<head>
+<!-- Starts the head section. -->
+
+
+    <meta charset="UTF-8">
+    <!-- Allows the webpage to display characters correctly. -->
+
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Makes the webpage responsive on different screen sizes. -->
+
+
+    <title>CSS calc() Examples</title>
+    <!-- Sets the title displayed in the browser tab. -->
+
+
+    <style>
+    /* ========================================================= */
+    /*                       CSS SECTION                         */
+    /* ========================================================= */
+
+
+        * {
+        /* Selects every element on the webpage. */
+
+            box-sizing: border-box;
+            /* Includes padding and border inside the element's total size. */
+
+        }
+
+
+        body {
+        /* Styles the complete webpage. */
+
+            margin: 0;
+            /* Removes the browser's default margin. */
+
+            min-height: 100vh;
+            /* Makes the body at least the full height of the screen. */
+
+            padding: 30px;
+            /* Adds space around the webpage. */
+
+            font-family: Arial, sans-serif;
+            /* Sets Arial as the main font. */
+
+            background: linear-gradient(
+                135deg,
+                #667eea,
+                #764ba2
+            );
+            /* Creates a diagonal gradient background. */
+
+        }
+
+
+        .container {
+        /* Creates the main webpage container. */
+
+            width: calc(100% - 60px);
+            /* Calculates the width as 100% of the available space minus 60px. */
+
+            max-width: 1100px;
+            /* Prevents the container from becoming too wide. */
+
+            margin: 0 auto;
+            /* Centers the container horizontally. */
+
+            padding: 30px;
+            /* Adds space inside the container. */
+
+            background: white;
+            /* Gives the container a white background. */
+
+            border-radius: 20px;
+            /* Rounds the corners of the container. */
+
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            /* Adds a soft shadow around the container. */
+
+        }
+
+
+        h1 {
+        /* Styles the main heading. */
+
+            text-align: center;
+            /* Centers the heading. */
+
+            color: #333;
+            /* Sets the heading color. */
+
+            font-size: calc(24px + 1vw);
+            /* Calculates the heading size using a fixed 24px plus 1% of viewport width. */
+
+            margin-top: 0;
+            /* Removes the default top margin. */
+
+        }
+
+
+        .intro {
+        /* Styles the introduction paragraph. */
+
+            text-align: center;
+            /* Centers the paragraph. */
+
+            color: #666;
+            /* Sets the paragraph color. */
+
+            margin-bottom: 30px;
+            /* Adds space below the paragraph. */
+
+        }
+
+
+        .examples {
+        /* Creates the area containing the examples. */
+
+            display: grid;
+            /* Enables CSS Grid. */
+
+            grid-template-columns: repeat(
+                2,
+                calc(50% - 10px)
+            );
+            /* Creates two columns.
+               Each column is 50% width minus 10px
+               to account for the gap. */
+
+            gap: 20px;
+            /* Adds 20px space between the columns. */
+
+        }
+
+
+        .example {
+        /* Styles each calculation example. */
+
+            padding: 25px;
+            /* Adds space inside the example card. */
+
+            background: #f8f9ff;
+            /* Gives the card a light background. */
+
+            border: 2px solid #667eea;
+            /* Creates a purple border. */
+
+            border-radius: 15px;
+            /* Rounds the card corners. */
+
+        }
+
+
+        .example h2 {
+        /* Styles the heading inside each example. */
+
+            margin-top: 0;
+            /* Removes the default top margin. */
+
+            color: #444;
+            /* Sets the heading color. */
+
+        }
+
+
+        .demo-box {
+        /* Creates a common demonstration box. */
+
+            padding: 20px;
+            /* Adds space inside the box. */
+
+            background: #667eea;
+            /* Gives the box a purple background. */
+
+            color: white;
+            /* Makes the text white. */
+
+            border-radius: 10px;
+            /* Rounds the box corners. */
+
+            text-align: center;
+            /* Centers the text. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 1. WIDTH USING CALC()                                     */
+        /* ========================================================= */
+
+
+        .width-box {
+        /* Selects the width calculation example. */
+
+            width: calc(100% - 40px);
+            /* Calculates the width by subtracting 40px from 100%. */
+
+            margin: auto;
+            /* Centers the box horizontally. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 2. HEIGHT USING CALC()                                    */
+        /* ========================================================= */
+
+
+        .height-box {
+        /* Selects the height calculation example. */
+
+            height: calc(200px - 50px);
+            /* Calculates the height as 200px minus 50px, giving 150px. */
+
+            display: flex;
+            /* Enables Flexbox. */
+
+            justify-content: center;
+            /* Centers the content horizontally. */
+
+            align-items: center;
+            /* Centers the content vertically. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 3. WIDTH WITH FIXED SIDEBAR                               */
+        /* ========================================================= */
+
+
+        .content-area {
+        /* Creates a content area next to a sidebar. */
+
+            display: flex;
+            /* Places the sidebar and content beside each other. */
+
+            gap: 20px;
+            /* Adds 20px space between the two sections. */
+
+        }
+
+
+        .sidebar {
+        /* Styles the sidebar. */
+
+            width: 200px;
+            /* Gives the sidebar a fixed width of 200px. */
+
+            padding: 20px;
+            /* Adds space inside the sidebar. */
+
+            background: #764ba2;
+            /* Gives the sidebar a purple background. */
+
+            color: white;
+            /* Makes the text white. */
+
+            border-radius: 10px;
+            /* Rounds the sidebar corners. */
+
+        }
+
+
+        .main-content {
+        /* Styles the main content area. */
+
+            width: calc(100% - 220px);
+            /* Calculates the remaining width after
+               subtracting the 200px sidebar and 20px gap. */
+
+            padding: 20px;
+            /* Adds space inside the content area. */
+
+            background: #eee;
+            /* Gives the content area a light background. */
+
+            border-radius: 10px;
+            /* Rounds the content corners. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 4. HEIGHT OF SCREEN USING CALC()                          */
+        /* ========================================================= */
+
+
+        .screen-box {
+        /* Selects the screen-height example. */
+
+            min-height: calc(100vh - 100px);
+            /* Calculates the minimum height as the viewport height
+               minus 100px. */
+
+            display: flex;
+            /* Enables Flexbox. */
+
+            justify-content: center;
+            /* Centers the content horizontally. */
+
+            align-items: center;
+            /* Centers the content vertically. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 5. PADDING USING CALC()                                   */
+        /* ========================================================= */
+
+
+        .padding-box {
+        /* Selects the padding calculation example. */
+
+            padding: calc(10px + 1vw);
+            /* Calculates padding using 10px plus 1% of viewport width. */
+
+            background: #27ae60;
+            /* Gives the box a green background. */
+
+            color: white;
+            /* Makes the text white. */
+
+            border-radius: 10px;
+            /* Rounds the box corners. */
+
+            text-align: center;
+            /* Centers the text. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 6. MARGIN USING CALC()                                    */
+        /* ========================================================= */
+
+
+        .margin-box {
+        /* Selects the margin calculation example. */
+
+            width: 200px;
+            /* Sets the box width to 200px. */
+
+            margin-left: calc(50% - 100px);
+            /* Calculates the left margin so that
+               a 200px box is centered. */
+
+            padding: 20px;
+            /* Adds space inside the box. */
+
+            background: #e67e22;
+            /* Gives the box an orange background. */
+
+            color: white;
+            /* Makes the text white. */
+
+            border-radius: 10px;
+            /* Rounds the box corners. */
+
+            text-align: center;
+            /* Centers the text. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 7. THREE COLUMNS USING CALC()                             */
+        /* ========================================================= */
+
+
+        .three-columns {
+        /* Creates a three-column layout. */
+
+            display: grid;
+            /* Enables CSS Grid. */
+
+            grid-template-columns: repeat(
+                3,
+                calc((100% - 40px) / 3)
+            );
+            /* Calculates three equal columns.
+               40px is subtracted for two 20px gaps. */
+
+            gap: 20px;
+            /* Creates a 20px gap between columns. */
+
+        }
+
+
+        .column {
+        /* Styles each column. */
+
+            padding: 20px;
+            /* Adds space inside the column. */
+
+            background: #3498db;
+            /* Gives the column a blue background. */
+
+            color: white;
+            /* Makes the text white. */
+
+            text-align: center;
+            /* Centers the text. */
+
+            border-radius: 10px;
+            /* Rounds the column corners. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 8. FONT SIZE USING CALC()                                 */
+        /* ========================================================= */
+
+
+        .responsive-text {
+        /* Selects the responsive text example. */
+
+            font-size: calc(16px + 0.5vw);
+            /* Calculates font size using 16px plus
+               half of 1% of the viewport width. */
+
+            color: #8e44ad;
+            /* Sets the text color to purple. */
+
+            font-weight: bold;
+            /* Makes the text bold. */
+
+            text-align: center;
+            /* Centers the text. */
+
+        }
+
+
+        /* ========================================================= */
+        /* 9. CALC() WITH MULTIPLICATION-LIKE EFFECT                 */
+        /* ========================================================= */
+
+
+        .spacing-box {
+        /* Selects the spacing example. */
+
+            width: calc(100% - 20px);
+            /* Calculates the width by subtracting 20px. */
+
+            margin: 10px;
+            /* Adds 10px margin around the box. */
+
+            padding: 20px;
+            /* Adds 20px internal spacing. */
+
+            background: #e74c3c;
+            /* Gives the box a red background. */
+
+            color: white;
+            /* Makes the text white. */
+
+            border-radius: 10px;
+            /* Rounds the box corners. */
+
+            text-align: center;
+            /* Centers the text. */
+
+        }
+
+
+        /* ========================================================= */
+        /* RESPONSIVE DESIGN                                         */
+        /* ========================================================= */
+
+
+        @media (max-width: 700px) {
+        /* Applies these styles when the screen is 700px or smaller. */
+
+
+            .examples {
+            /* Selects the examples grid. */
+
+                grid-template-columns: 1fr;
+                /* Changes the two columns into one column. */
+
+            }
+
+
+            .content-area {
+            /* Selects the sidebar-content layout. */
+
+                flex-direction: column;
+                /* Places the sidebar above the main content. */
+
+            }
+
+
+            .sidebar {
+            /* Selects the sidebar. */
+
+                width: 100%;
+                /* Makes the sidebar use the full available width. */
+
+            }
+
+
+            .main-content {
+            /* Selects the main content. */
+
+                width: 100%;
+                /* Makes the main content use the full available width. */
+
+            }
+
+
+            .three-columns {
+            /* Selects the three-column layout. */
+
+                grid-template-columns: 1fr;
+                /* Changes three columns into one column. */
+
+            }
+
+        }
+
+
+    </style>
+    <!-- Ends the CSS section. -->
+
+
+</head>
+<!-- Ends the head section. -->
+
+
+<body>
+<!-- Starts the visible webpage content. -->
+
+
+    <div class="container">
+    <!-- Creates the main webpage container. -->
+
+
+        <h1>
+            🧮 CSS calc() Examples
+        </h1>
+        <!-- Displays the main heading. -->
+
+
+        <p class="intro">
+            Learn how to calculate CSS sizes dynamically using calc().
+        </p>
+        <!-- Displays a short introduction. -->
+
+
+        <div class="examples">
+        <!-- Starts the examples grid. -->
+
+
+            <div class="example">
+            <!-- Creates the first example card. -->
+
+
+                <h2>
+                    1. Width Calculation
+                </h2>
+                <!-- Displays the width example heading. -->
+
+
+                <div class="demo-box width-box">
+                    Width = 100% - 40px
+                </div>
+                <!-- Demonstrates calc() for width. -->
+
+
+            </div>
+            <!-- Ends the first example card. -->
+
+
+            <div class="example">
+            <!-- Creates the second example card. -->
+
+
+                <h2>
+                    2. Height Calculation
+                </h2>
+                <!-- Displays the height example heading. -->
+
+
+                <div class="demo-box height-box">
+                    Height = 200px - 50px
+                </div>
+                <!-- Demonstrates calc() for height. -->
+
+
+            </div>
+            <!-- Ends the second example card. -->
+
+
+            <div class="example">
+            <!-- Creates the third example card. -->
+
+
+                <h2>
+                    3. Sidebar + Content
+                </h2>
+                <!-- Displays the sidebar example heading. -->
+
+
+                <div class="content-area">
+                <!-- Creates the sidebar and content layout. -->
+
+
+                    <div class="sidebar">
+                        Sidebar
+                    </div>
+                    <!-- Creates the fixed-width sidebar. -->
+
+
+                    <div class="main-content">
+                        Main Content
+                    </div>
+                    <!-- Creates the calculated-width content area. -->
+
+
+                </div>
+                <!-- Ends the content-area layout. -->
+
+
+            </div>
+            <!-- Ends the third example card. -->
+
+
+            <div class="example">
+            <!-- Creates the fourth example card. -->
+
+
+                <h2>
+                    4. Viewport Height
+                </h2>
+                <!-- Displays the viewport-height heading. -->
+
+
+                <div class="demo-box screen-box">
+                    100vh - 100px
+                </div>
+                <!-- Demonstrates calc() with viewport height. -->
+
+
+            </div>
+            <!-- Ends the fourth example card. -->
+
+
+            <div class="example">
+            <!-- Creates the fifth example card. -->
+
+
+                <h2>
+                    5. Dynamic Padding
+                </h2>
+                <!-- Displays the padding example heading. -->
+
+
+                <div class="padding-box">
+                    Responsive Padding
+                </div>
+                <!-- Demonstrates calculated responsive padding. -->
+
+
+            </div>
+            <!-- Ends the fifth example card. -->
+
+
+            <div class="example">
+            <!-- Creates the sixth example card. -->
+
+
+                <h2>
+                    6. Center Using calc()
+                </h2>
+                <!-- Displays the centering example heading. -->
+
+
+                <div class="margin-box">
+                    Centered Box
+                </div>
+                <!-- Demonstrates centering with calc(). -->
+
+
+            </div>
+            <!-- Ends the sixth example card. -->
+
+
+            <div class="example">
+            <!-- Creates the seventh example card. -->
+
+
+                <h2>
+                    7. Three Columns
+                </h2>
+                <!-- Displays the three-column heading. -->
+
+
+                <div class="three-columns">
+                <!-- Starts the three-column layout. -->
+
+
+                    <div class="column">
+                        Column 1
+                    </div>
+                    <!-- Creates the first column. -->
+
+
+                    <div class="column">
+                        Column 2
+                    </div>
+                    <!-- Creates the second column. -->
+
+
+                    <div class="column">
+                        Column 3
+                    </div>
+                    <!-- Creates the third column. -->
+
+
+                </div>
+                <!-- Ends the three-column layout. -->
+
+
+            </div>
+            <!-- Ends the seventh example card. -->
+
+
+            <div class="example">
+            <!-- Creates the eighth example card. -->
+
+
+                <h2>
+                    8. Responsive Font Size
+                </h2>
+                <!-- Displays the font-size example heading. -->
+
+
+                <p class="responsive-text">
+                    This text changes size with the screen.
+                </p>
+                <!-- Demonstrates calc() with responsive font size. -->
+
+
+            </div>
+            <!-- Ends the eighth example card. -->
+
+
+            <div class="example">
+            <!-- Creates the ninth example card. -->
+
+
+                <h2>
+                    9. Dynamic Spacing
+                </h2>
+                <!-- Displays the spacing example heading. -->
+
+
+                <div class="spacing-box">
+                    Width and spacing calculated using calc()
+                </div>
+                <!-- Demonstrates calculated width and spacing. -->
+
+
+            </div>
+            <!-- Ends the ninth example card. -->
+
+
+        </div>
+        <!-- Ends the examples grid. -->
+
+
+    </div>
+    <!-- Ends the main webpage container. -->
+
+
+</body>
+<!-- Ends the body section. -->
+
+
+</html>
+<!-- Ends the HTML document. -->

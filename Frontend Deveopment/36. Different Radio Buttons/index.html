@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<!-- Declares this document as HTML5 -->
+
+<html lang="en">
+<!-- Root element of the webpage -->
+
+<head>
+    <!-- Starts the head section -->
+
+
+    <meta charset="UTF-8">
+    <!-- Supports letters, symbols, emojis, and special characters -->
+
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Makes the webpage responsive on mobile, tablet, and desktop -->
+
+
+    <title>Custom Radio Buttons</title>
+    <!-- Text displayed in the browser tab -->
+
+
+    <style>
+
+        /* =====================================================
+           UNIVERSAL RESET
+           ===================================================== */
+
+        * {
+            /* Selects every HTML element */
+
+            margin: 0;
+            /* Removes default browser margin */
+
+            padding: 0;
+            /* Removes default browser padding */
+
+            box-sizing: border-box;
+            /* Makes width and height include padding and border */
+
+            font-family: Arial, sans-serif;
+            /* Sets the default font */
+        }
+
+
+        /* =====================================================
+           PAGE
+           ===================================================== */
+
+        body {
+            /* Styles the complete webpage */
+
+            min-height: 100vh;
+            /* Makes the page at least as tall as the screen */
+
+            padding: 40px 20px;
+            /* Adds space around the content */
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #020617,
+                    #172554,
+                    #312e81,
+                    #581c87
+                );
+            /* Creates a professional multi-color gradient */
+
+            color: white;
+            /* Makes normal text white */
+        }
+
+
+        /* =====================================================
+           MAIN CONTAINER
+           ===================================================== */
+
+        .container {
+            /* Contains the complete radio-button examples */
+
+            width: 900px;
+            /* Sets the maximum content width */
+
+            max-width: 100%;
+            /* Prevents overflow on small screens */
+
+            margin: auto;
+            /* Centers the container horizontally */
+        }
+
+
+        /* =====================================================
+           MAIN HEADING
+           ===================================================== */
+
+        h1 {
+            /* Styles the main heading */
+
+            text-align: center;
+            /* Centers the heading */
+
+            font-size: 38px;
+            /* Sets heading size */
+
+            margin-bottom: 10px;
+            /* Adds space below the heading */
+        }
+
+
+        /* =====================================================
+           DESCRIPTION
+           ===================================================== */
+
+        .intro {
+            /* Styles the introductory paragraph */
+
+            text-align: center;
+            /* Centers the text */
+
+            color: #cbd5e1;
+            /* Gives the text a light gray color */
+
+            margin-bottom: 40px;
+            /* Adds space below the paragraph */
+
+            line-height: 1.6;
+            /* Improves readability */
+        }
+
+
+        /* =====================================================
+           EXAMPLE SECTION
+           ===================================================== */
+
+        .section {
+            /* Styles every example section */
+
+            margin-bottom: 30px;
+            /* Adds space between examples */
+
+            padding: 25px;
+            /* Adds space inside each section */
+
+            background: rgba(255, 255, 255, 0.08);
+            /* Creates a transparent glass background */
+
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            /* Adds a subtle border */
+
+            border-radius: 20px;
+            /* Rounds the section corners */
+
+            backdrop-filter: blur(12px);
+            /* Creates a glass/frosted effect */
+        }
+
+
+        .section h2 {
+            /* Styles each example heading */
+
+            font-size: 20px;
+            /* Sets heading size */
+
+            margin-bottom: 18px;
+            /* Adds space below the heading */
+        }
+
+
+        /* =====================================================
+           HIDE DEFAULT RADIO BUTTON
+           ===================================================== */
+
+        input[type="radio"] {
+            /* Selects all radio inputs */
+
+            position: absolute;
+            /* Removes the radio from normal layout */
+
+            opacity: 0;
+            /* Makes the original radio invisible */
+
+            pointer-events: none;
+            /* Prevents the invisible radio from interfering
+               with mouse interaction */
+        }
+
+
+        /* =====================================================
+           TYPE 1 — CLASSIC CUSTOM RADIO
+           ===================================================== */
+
+        .classic-group {
+            /* Places classic radio buttons in a row */
+
+            display: flex;
+            /* Enables Flexbox */
+
+            gap: 25px;
+            /* Adds space between options */
+
+            flex-wrap: wrap;
+            /* Allows options to move to another line */
+        }
+
+
+        .classic-label {
+            /* Styles the label containing the radio */
+
+            display: flex;
+            /* Places circle and text in one row */
+
+            align-items: center;
+            /* Vertically centers the circle */
+
+            gap: 8px;
+            /* Adds space between circle and text */
+
+            cursor: pointer;
+            /* Shows a pointer when hovering */
+        }
+
+
+        .classic-circle {
+            /* Creates the custom radio circle */
+
+            width: 22px;
+            /* Sets circle width */
+
+            height: 22px;
+            /* Sets circle height */
+
+            border: 2px solid #94a3b8;
+            /* Creates the circle border */
+
+            border-radius: 50%;
+            /* Makes it perfectly circular */
+
+            position: relative;
+            /* Creates a positioning reference */
+        }
+
+
+        .classic-label input:checked + .classic-circle {
+            /* Selects the circle when its radio is checked */
+
+            border-color: #60a5fa;
+            /* Changes the border color */
+        }
+
+
+        .classic-label input:checked + .classic-circle::after {
+            /* Creates the inner dot when selected */
+
+            content: "";
+            /* Required for a pseudo-element */
+
+            position: absolute;
+            /* Positions the dot inside the circle */
+
+            width: 10px;
+            /* Sets dot width */
+
+            height: 10px;
+            /* Sets dot height */
+
+            top: 4px;
+            /* Positions the dot vertically */
+
+            left: 4px;
+            /* Positions the dot horizontally */
+
+            border-radius: 50%;
+            /* Makes the dot circular */
+
+            background: #60a5fa;
+            /* Gives the dot a blue color */
+        }
+
+
+        /* =====================================================
+           TYPE 2 — PILL RADIO BUTTONS
+           ===================================================== */
+
+        .pill-group {
+            /* Contains pill-style radio buttons */
+
+            display: flex;
+            /* Enables Flexbox */
+
+            gap: 10px;
+            /* Adds space between pills */
+
+            flex-wrap: wrap;
+            /* Allows wrapping on smaller screens */
+        }
+
+
+        .pill {
+            /* Styles each pill */
+
+            padding: 10px 20px;
+            /* Adds space inside the pill */
+
+            border: 1px solid #64748b;
+            /* Creates a border */
+
+            border-radius: 50px;
+            /* Creates a completely rounded pill */
+
+            cursor: pointer;
+            /* Changes mouse pointer */
+
+            color: #cbd5e1;
+            /* Sets text color */
+
+            transition: 0.3s ease;
+            /* Makes changes smooth */
+        }
+
+
+        .pill input:checked + span {
+            /* Styles the text when selected */
+
+            color: white;
+            /* Makes selected text white */
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #7c3aed
+                );
+            /* Adds a blue-purple gradient */
+
+            border-radius: 50px;
+            /* Keeps the selected option rounded */
+
+            padding: 10px 20px;
+            /* Adds selected-option spacing */
+        }
+
+
+        /* =====================================================
+           TYPE 3 — CARD RADIO BUTTONS
+           ===================================================== */
+
+        .card-group {
+            /* Creates a grid for card radio buttons */
+
+            display: grid;
+            /* Enables CSS Grid */
+
+            grid-template-columns:
+                repeat(3, 1fr);
+            /* Creates three equal columns */
+
+            gap: 15px;
+            /* Adds space between cards */
+        }
+
+
+        .option-card {
+            /* Styles each option card */
+
+            padding: 25px 15px;
+            /* Adds internal spacing */
+
+            text-align: center;
+            /* Centers the content */
+
+            border: 2px solid #475569;
+            /* Creates the card border */
+
+            border-radius: 15px;
+            /* Rounds card corners */
+
+            cursor: pointer;
+            /* Shows pointer on hover */
+
+            transition: 0.3s ease;
+            /* Makes hover and selection smooth */
+        }
+
+
+        .option-card span {
+            /* Styles the card text */
+
+            display: block;
+            /* Places the text on its own line */
+
+            margin-top: 10px;
+            /* Adds space above text */
+        }
+
+
+        .option-card input:checked + span {
+            /* Styles selected card text */
+
+            color: #93c5fd;
+            /* Changes text color */
+        }
+
+
+        .option-card:has(input:checked) {
+            /* Styles the entire card when selected */
+
+            border-color: #60a5fa;
+            /* Changes border to blue */
+
+            background: rgba(96, 165, 250, 0.15);
+            /* Adds a light blue background */
+
+            transform: translateY(-3px);
+            /* Slightly moves the card upward */
+        }
+
+
+        /* =====================================================
+           TYPE 4 — COLOR RADIO BUTTONS
+           ===================================================== */
+
+        .color-group {
+            /* Contains color options */
+
+            display: flex;
+            /* Places colors in a row */
+
+            gap: 15px;
+            /* Adds space between colors */
+        }
+
+
+        .color-label {
+            /* Styles each color option */
+
+            cursor: pointer;
+            /* Shows pointer on hover */
+        }
+
+
+        .color-circle {
+            /* Creates colored radio circles */
+
+            display: block;
+            /* Allows width and height */
+
+            width: 45px;
+            /* Sets circle width */
+
+            height: 45px;
+            /* Sets circle height */
+
+            border-radius: 50%;
+            /* Makes the shape circular */
+
+            border: 3px solid transparent;
+            /* Creates space for the selection border */
+
+            outline: 2px solid transparent;
+            /* Creates an outer selection outline */
+
+            outline-offset: 3px;
+            /* Adds space between border and outline */
+
+            transition: 0.3s ease;
+            /* Makes selection smooth */
+        }
+
+
+        .red {
+            /* Red color option */
+
+            background: #ef4444;
+        }
+
+
+        .green {
+            /* Green color option */
+
+            background: #22c55e;
+        }
+
+
+        .blue {
+            /* Blue color option */
+
+            background: #3b82f6;
+        }
+
+
+        .yellow {
+            /* Yellow color option */
+
+            background: #eab308;
+        }
+
+
+        .color-label input:checked + .color-circle {
+            /* Styles selected color */
+
+            outline-color: white;
+            /* Adds a white selection outline */
+        }
+
+
+        /* =====================================================
+           TYPE 5 — EMOJI RADIO BUTTONS
+           ===================================================== */
+
+        .emoji-group {
+            /* Creates a row of emoji options */
+
+            display: flex;
+            /* Enables Flexbox */
+
+            gap: 15px;
+            /* Adds space between options */
+
+            flex-wrap: wrap;
+            /* Allows wrapping */
+        }
+
+
+        .emoji-label {
+            /* Styles each emoji option */
+
+            cursor: pointer;
+            /* Shows pointer */
+
+            font-size: 35px;
+            /* Makes emoji large */
+
+            padding: 10px;
+            /* Adds space around emoji */
+
+            border-radius: 15px;
+            /* Rounds the background */
+
+            transition: 0.3s ease;
+            /* Makes animation smooth */
+        }
+
+
+        .emoji-label input:checked + span {
+            /* Styles the selected emoji */
+
+            background: rgba(255, 255, 255, 0.2);
+            /* Adds a glass background */
+
+            padding: 8px;
+            /* Adds spacing around emoji */
+
+            border-radius: 12px;
+            /* Rounds selected emoji background */
+
+            transform: scale(1.2);
+            /* Makes selected emoji larger */
+        }
+
+
+        /* =====================================================
+           TYPE 6 — ICON RADIO BUTTONS
+           ===================================================== */
+
+        .icon-group {
+            /* Creates icon options */
+
+            display: flex;
+            /* Enables Flexbox */
+
+            gap: 15px;
+            /* Adds space between icons */
+        }
+
+
+        .icon-label {
+            /* Styles each icon */
+
+            width: 70px;
+            /* Sets icon box width */
+
+            height: 70px;
+            /* Sets icon box height */
+
+            display: flex;
+            /* Enables Flexbox */
+
+            align-items: center;
+            /* Centers icon vertically */
+
+            justify-content: center;
+            /* Centers icon horizontally */
+
+            border: 2px solid #475569;
+            /* Creates border */
+
+            border-radius: 15px;
+            /* Rounds corners */
+
+            cursor: pointer;
+            /* Shows pointer */
+
+            font-size: 28px;
+            /* Makes icon large */
+
+            transition: 0.3s ease;
+            /* Makes changes smooth */
+        }
+
+
+        .icon-label:has(input:checked) {
+            /* Styles selected icon box */
+
+            background: #2563eb;
+            /* Gives selected icon a blue background */
+
+            border-color: #60a5fa;
+            /* Changes border color */
+
+            transform: scale(1.08);
+            /* Slightly enlarges selected option */
+        }
+
+
+        /* =====================================================
+           TYPE 7 — SWITCH STYLE RADIO
+           ===================================================== */
+
+        .switch-group {
+            /* Contains switch-style radio buttons */
+
+            display: flex;
+            /* Enables Flexbox */
+
+            gap: 15px;
+            /* Adds space between switches */
+
+            flex-wrap: wrap;
+            /* Allows wrapping */
+        }
+
+
+        .switch {
+            /* Styles each switch label */
+
+            position: relative;
+            /* Creates a positioning reference */
+
+            width: 100px;
+            /* Sets switch width */
+
+            height: 45px;
+            /* Sets switch height */
+
+            background: #334155;
+            /* Default dark background */
+
+            border-radius: 50px;
+            /* Makes the switch pill-shaped */
+
+            cursor: pointer;
+            /* Shows pointer */
+
+            transition: 0.3s ease;
+            /* Makes changes smooth */
+        }
+
+
+        .switch span {
+            /* Styles the switch text */
+
+            position: absolute;
+            /* Positions text inside switch */
+
+            inset: 0;
+            /* Covers the entire switch */
+
+            display: flex;
+            /* Enables Flexbox */
+
+            justify-content: center;
+            /* Centers text horizontally */
+
+            align-items: center;
+            /* Centers text vertically */
+
+            font-size: 13px;
+            /* Sets text size */
+        }
+
+
+        .switch input:checked + span {
+            /* Styles selected switch */
+
+            background: #22c55e;
+            /* Changes background to green */
+
+            border-radius: 50px;
+            /* Keeps the pill shape */
+        }
+
+
+        /* =====================================================
+           TYPE 8 — GLASS RADIO CARDS
+           ===================================================== */
+
+        .glass-group {
+            /* Contains glass-style options */
+
+            display: grid;
+            /* Enables CSS Grid */
+
+            grid-template-columns:
+                repeat(2, 1fr);
+            /* Creates two equal columns */
+
+            gap: 15px;
+            /* Adds space between cards */
+        }
+
+
+        .glass-option {
+            /* Styles each glass option */
+
+            padding: 18px;
+            /* Adds internal spacing */
+
+            border-radius: 15px;
+            /* Rounds corners */
+
+            background: rgba(255, 255, 255, 0.08);
+            /* Creates transparent glass background */
+
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            /* Adds a glass border */
+
+            cursor: pointer;
+            /* Shows pointer */
+
+            transition: 0.3s ease;
+            /* Makes effects smooth */
+        }
+
+
+        .glass-option:has(input:checked) {
+            /* Styles the selected glass option */
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(59, 130, 246, 0.4),
+                    rgba(139, 92, 246, 0.4)
+                );
+            /* Adds a blue-purple transparent gradient */
+
+            border-color: #93c5fd;
+            /* Changes border color */
+
+            transform: translateY(-3px);
+            /* Moves selected card upward */
+        }
+
+
+        /* =====================================================
+           RESPONSIVE DESIGN
+           ===================================================== */
+
+        @media (max-width: 650px) {
+            /* Runs when screen width is 650px or smaller */
+
+            .card-group {
+                /* Changes card layout on smaller screens */
+
+                grid-template-columns: 1fr;
+                /* Makes cards one per row */
+            }
+
+
+            .glass-group {
+                /* Changes glass layout on smaller screens */
+
+                grid-template-columns: 1fr;
+                /* Makes glass cards one per row */
+            }
+
+
+            h1 {
+                /* Changes main heading on mobile */
+
+                font-size: 30px;
+                /* Reduces heading size */
+            }
+        }
+
+    </style>
+    <!-- Ends the CSS section -->
+
+</head>
+<!-- Ends the head -->
+
+
+<body>
+<!-- Starts the visible webpage -->
+
+
+    <main class="container">
+    <!-- Main container for all radio examples -->
+
+
+        <h1>Custom Radio Buttons</h1>
+        <!-- Main page heading -->
+
+
+        <p class="intro">
+            Explore different styles of custom radio buttons
+            created using HTML and CSS.
+        </p>
+        <!-- Introduction text -->
+
+
+        <!-- =================================================
+             TYPE 1 — CLASSIC RADIO
+             ================================================= -->
+
+        <section class="section">
+        <!-- Starts classic radio section -->
+
+            <h2>1. Classic Custom Radio</h2>
+            <!-- Section heading -->
+
+
+            <div class="classic-group">
+            <!-- Contains classic radio options -->
+
+
+                <label class="classic-label">
+                <!-- Makes the complete option clickable -->
+
+                    <input type="radio" name="classic" checked>
+                    <!-- Hidden radio input.
+                         name="classic" makes these options
+                         part of the same radio group -->
+
+                    <span class="classic-circle"></span>
+                    <!-- Custom radio circle -->
+
+                    <span>Option One</span>
+                    <!-- Text displayed beside the radio -->
+
+                </label>
+
+
+                <label class="classic-label">
+
+                    <input type="radio" name="classic">
+
+                    <span class="classic-circle"></span>
+
+                    <span>Option Two</span>
+
+                </label>
+
+
+                <label class="classic-label">
+
+                    <input type="radio" name="classic">
+
+                    <span class="classic-circle"></span>
+
+                    <span>Option Three</span>
+
+                </label>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             TYPE 2 — PILL RADIO
+             ================================================= -->
+
+        <section class="section">
+
+            <h2>2. Pill Radio Buttons</h2>
+
+            <div class="pill-group">
+
+                <label class="pill">
+
+                    <input
+                        type="radio"
+                        name="pill"
+                        checked
+                    >
+                    <!-- Radio input -->
+
+                    <span>Beginner</span>
+                    <!-- Pill text -->
+
+                </label>
+
+
+                <label class="pill">
+
+                    <input
+                        type="radio"
+                        name="pill"
+                    >
+
+                    <span>Intermediate</span>
+
+                </label>
+
+
+                <label class="pill">
+
+                    <input
+                        type="radio"
+                        name="pill"
+                    >
+
+                    <span>Advanced</span>
+
+                </label>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             TYPE 3 — CARD RADIO
+             ================================================= -->
+
+        <section class="section">
+
+            <h2>3. Card Radio Buttons</h2>
+
+            <div class="card-group">
+
+                <label class="option-card">
+
+                    <input
+                        type="radio"
+                        name="card"
+                        checked
+                    >
+
+                    <span>
+                        💻
+                        <br>
+                        Web Development
+                    </span>
+
+                </label>
+
+
+                <label class="option-card">
+
+                    <input
+                        type="radio"
+                        name="card"
+                    >
+
+                    <span>
+                        🐍
+                        <br>
+                        Python
+                    </span>
+
+                </label>
+
+
+                <label class="option-card">
+
+                    <input
+                        type="radio"
+                        name="card"
+                    >
+
+                    <span>
+                        📱
+                        <br>
+                        App Development
+                    </span>
+
+                </label>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             TYPE 4 — COLOR RADIO
+             ================================================= -->
+
+        <section class="section">
+
+            <h2>4. Color Radio Buttons</h2>
+
+            <div class="color-group">
+
+                <label class="color-label">
+
+                    <input
+                        type="radio"
+                        name="color"
+                    >
+
+                    <span class="color-circle red"></span>
+
+                </label>
+
+
+                <label class="color-label">
+
+                    <input
+                        type="radio"
+                        name="color"
+                        checked
+                    >
+
+                    <span class="color-circle green"></span>
+
+                </label>
+
+
+                <label class="color-label">
+
+                    <input
+                        type="radio"
+                        name="color"
+                    >
+
+                    <span class="color-circle blue"></span>
+
+                </label>
+
+
+                <label class="color-label">
+
+                    <input
+                        type="radio"
+                        name="color"
+                    >
+
+                    <span class="color-circle yellow"></span>
+
+                </label>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             TYPE 5 — EMOJI RADIO
+             ================================================= -->
+
+        <section class="section">
+
+            <h2>5. Emoji Radio Buttons</h2>
+
+            <div class="emoji-group">
+
+                <label class="emoji-label">
+
+                    <input
+                        type="radio"
+                        name="emoji"
+                        checked
+                    >
+
+                    <span>😀</span>
+
+                </label>
+
+
+                <label class="emoji-label">
+
+                    <input
+                        type="radio"
+                        name="emoji"
+                    >
+
+                    <span>😍</span>
+
+                </label>
+
+
+                <label class="emoji-label">
+
+                    <input
+                        type="radio"
+                        name="emoji"
+                    >
+
+                    <span>😎</span>
+
+                </label>
+
+
+                <label class="emoji-label">
+
+                    <input
+                        type="radio"
+                        name="emoji"
+                    >
+
+                    <span>🤩</span>
+
+                </label>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             TYPE 6 — ICON RADIO
+             ================================================= -->
+
+        <section class="section">
+
+            <h2>6. Icon Radio Buttons</h2>
+
+            <div class="icon-group">
+
+                <label class="icon-label">
+
+                    <input
+                        type="radio"
+                        name="icon"
+                        checked
+                    >
+
+                    🏠
+
+                </label>
+
+
+                <label class="icon-label">
+
+                    <input
+                        type="radio"
+                        name="icon"
+                    >
+
+                    ❤️
+
+                </label>
+
+
+                <label class="icon-label">
+
+                    <input
+                        type="radio"
+                        name="icon"
+                    >
+
+                    ⭐
+
+                </label>
+
+
+                <label class="icon-label">
+
+                    <input
+                        type="radio"
+                        name="icon"
+                    >
+
+                    🔔
+
+                </label>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             TYPE 7 — SWITCH STYLE RADIO
+             ================================================= -->
+
+        <section class="section">
+
+            <h2>7. Switch-Style Radio Buttons</h2>
+
+            <div class="switch-group">
+
+                <label class="switch">
+
+                    <input
+                        type="radio"
+                        name="switch"
+                        checked
+                    >
+
+                    <span>Monthly</span>
+
+                </label>
+
+
+                <label class="switch">
+
+                    <input
+                        type="radio"
+                        name="switch"
+                    >
+
+                    <span>Yearly</span>
+
+                </label>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             TYPE 8 — GLASS RADIO
+             ================================================= -->
+
+        <section class="section">
+
+            <h2>8. Glassmorphism Radio Cards</h2>
+
+            <div class="glass-group">
+
+                <label class="glass-option">
+
+                    <input
+                        type="radio"
+                        name="glass"
+                        checked
+                    >
+
+                    🚀 Fast Performance
+
+                </label>
+
+
+                <label class="glass-option">
+
+                    <input
+                        type="radio"
+                        name="glass"
+                    >
+
+                    🔒 High Security
+
+                </label>
+
+
+                <label class="glass-option">
+
+                    <input
+                        type="radio"
+                        name="glass"
+                    >
+
+                    🎨 Modern Design
+
+                </label>
+
+
+                <label class="glass-option">
+
+                    <input
+                        type="radio"
+                        name="glass"
+                    >
+
+                    📱 Responsive
+
+                </label>
+
+            </div>
+
+        </section>
+
+
+    </main>
+    <!-- Ends the main container -->
+
+
+</body>
+<!-- Ends the body -->
+
+
+</html>
+<!-- Ends the HTML document -->

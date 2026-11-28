@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<!-- Tells the browser that this is an HTML5 document -->
+
+<html lang="en">
+<!-- Starts the HTML document -->
+
+<head>
+    <!-- Head section starts -->
+
+    <meta charset="UTF-8">
+    <!-- Supports normal characters and symbols -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Makes the website responsive on mobile devices -->
+
+    <title>Anusha Biryani Paradise</title>
+    <!-- Website title shown in the browser tab -->
+
+    <link rel="stylesheet" href="style.css">
+    <!-- Connects the CSS file -->
+
+</head>
+
+<body>
+<!-- Visible webpage content starts -->
+
+
+    <nav class="navbar">
+    <!-- Creates the navigation bar -->
+
+
+        <div class="logo">
+            Anusha Biryani Paradise
+        </div>
+        <!-- Restaurant logo/name -->
+
+
+        <button class="menu-btn" onclick="toggleMenu()">
+            ☰
+        </button>
+        <!-- Mobile menu button -->
+
+
+        <ul class="nav-links" id="navLinks">
+        <!-- Creates the navigation links list -->
+
+
+            <li>
+                <a href="#home">Home</a>
+            </li>
+            <!-- Home link -->
+
+
+            <li>
+                <a href="#menu">Menu</a>
+            </li>
+            <!-- Menu link -->
+
+
+            <li>
+                <a href="#about">About</a>
+            </li>
+            <!-- About link -->
+
+
+            <li>
+                <a href="#gallery">Gallery</a>
+            </li>
+            <!-- Gallery link -->
+
+
+            <li>
+                <a href="#contact">Contact</a>
+            </li>
+            <!-- Contact link -->
+
+
+            <li>
+                <a href="#order" class="order-btn">
+                    Order Now
+                </a>
+            </li>
+            <!-- Order Now button -->
+
+        </ul>
+        <!-- Ends navigation links -->
+
+    </nav>
+    <!-- Ends navigation bar -->
+
+
+    <!-- Simple homepage content -->
+
+    <section id="home">
+        <h1>Welcome to Anusha Biryani Paradise</h1>
+
+        <p>Enjoy delicious and authentic biryani.</p>
+    </section>
+
+
+    <script>
+        // Creates a function called toggleMenu
+        function toggleMenu() {
+
+            // Finds the navigation menu using its ID
+            let menu = document.getElementById("navLinks");
+
+            // Adds or removes the "active" class
+            menu.classList.toggle("active");
+
+        }
+    </script>
+    <!-- Ends JavaScript -->
+
+
+</body>
+<!-- Ends body -->
+<!---Javascript code-->
+<script>
+    alert("Welcome to Anusha Biryani Paradise! Enjoy our delicious biryani.");
+    //creates the alert message when the order button is clicked
+    document.querySelector('.order-btn').addEventListener('click', function (event) {
+        event.preventDefault(); // Prevents the default link behavior
+        alert('Thank you for your order! We will contact you shortly.');
+    });
+
+    // Creates a function called toggleMenu
+    function toggleMenu() {
+
+        // Finds the navigation menu using its ID
+        let menu = document.getElementById("navLinks");
+
+        // Adds or removes the "active" class
+        menu.classList.toggle("active");
+
+        //adding alert message when the navigation buttons is clicked
+        document.querySelectorAll('.nav-links a').forEach(function (link) {
+            link.addEventListener('click', function () {
+                alert('You clicked on ' + link.textContent + '!');
+            });
+        });
+    }
+</script>
+</html>

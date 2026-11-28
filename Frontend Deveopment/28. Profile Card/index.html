@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<!-- Tells the browser that this is an HTML5 document -->
+
+<html lang="en">
+<!-- Root element of the webpage -->
+
+<head>
+    <!-- Contains webpage settings and CSS -->
+
+    <meta charset="UTF-8">
+    <!-- Supports letters, symbols, and special characters -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Makes the webpage responsive on mobile, tablet, and desktop -->
+
+    <title>Korivi Yaswanth | Profile</title>
+    <!-- Sets the title displayed on the browser tab -->
+
+
+    <style>
+        /* =====================================================
+           RESET
+           ===================================================== */
+
+        * {
+            /* Selects every HTML element */
+
+            margin: 0;
+            /* Removes default browser margin */
+
+            padding: 0;
+            /* Removes default browser padding */
+
+            box-sizing: border-box;
+            /* Includes padding and border inside
+               the element's total width and height */
+
+            font-family: Arial, sans-serif;
+            /* Sets Arial as the default font */
+        }
+
+
+        /* =====================================================
+           PAGE BACKGROUND
+           ===================================================== */
+
+        body {
+            /* Styles the complete webpage */
+
+            min-height: 100vh;
+            /* Makes the body at least the full height
+               of the browser window */
+
+            display: flex;
+            /* Enables Flexbox */
+
+            justify-content: center;
+            /* Centers the profile card horizontally */
+
+            align-items: center;
+            /* Centers the profile card vertically */
+
+            padding: 30px;
+            /* Adds space around the card */
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #0f172a,
+                    #1e1b4b,
+                    #312e81
+                );
+            /* Creates a professional dark blue-purple gradient */
+        }
+
+
+        /* =====================================================
+           PROFILE CARD
+           ===================================================== */
+
+        .profile-card {
+            /* Main profile card */
+
+            width: 390px;
+            /* Sets the card width to 390px */
+
+            max-width: 100%;
+            /* Prevents the card from becoming wider
+               than the mobile screen */
+
+            background: white;
+            /* Gives the card a white background */
+
+            border-radius: 24px;
+            /* Creates rounded corners */
+
+            overflow: hidden;
+            /* Keeps everything inside the rounded corners */
+
+            text-align: center;
+            /* Centers the content */
+
+            box-shadow:
+                0 20px 50px rgba(0, 0, 0, 0.4);
+            /* Adds a professional shadow */
+
+            transition: 0.4s ease;
+            /* Makes hover animation smooth */
+        }
+
+
+        /* =====================================================
+           CARD HOVER EFFECT
+           ===================================================== */
+
+        .profile-card:hover {
+            /* Runs when the mouse is placed over the card */
+
+            transform: translateY(-8px);
+            /* Moves the card upward by 8px */
+        }
+
+
+        /* =====================================================
+           CARD HEADER
+           ===================================================== */
+
+        .card-header {
+            /* Styles the top gradient section */
+
+            height: 145px;
+            /* Sets the header height */
+
+            position: relative;
+            /* Allows decorative elements
+               to be positioned inside it */
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #7c3aed,
+                    #ec4899
+                );
+            /* Creates a blue-purple-pink gradient */
+        }
+
+
+        /* =====================================================
+           DECORATIVE CIRCLE
+           ===================================================== */
+
+        .card-header::after {
+            /* Creates a decorative circle */
+
+            content: "";
+            /* Required for a pseudo-element */
+
+            position: absolute;
+            /* Allows the circle to be positioned */
+
+            width: 190px;
+            /* Sets circle width */
+
+            height: 190px;
+            /* Sets circle height */
+
+            border-radius: 50%;
+            /* Converts it into a perfect circle */
+
+            background: rgba(255, 255, 255, 0.08);
+            /* Creates a transparent white effect */
+
+            top: -90px;
+            /* Moves the circle upward */
+
+            right: -60px;
+            /* Moves the circle toward the right */
+        }
+
+
+        /* =====================================================
+           PROFILE IMAGE
+           ===================================================== */
+
+        .profile-image {
+            /* Styles your professional photo */
+
+            width: 145px;
+            /* Sets image width */
+
+            height: 145px;
+            /* Sets image height */
+
+            object-fit: cover;
+            /* Prevents the photo from becoming distorted */
+
+            object-position: center;
+            /* Keeps the center of the photo visible */
+
+            border-radius: 50%;
+            /* Converts the photo into a circle */
+
+            border: 6px solid white;
+            /* Adds a white border around the photo */
+
+            position: relative;
+            /* Allows z-index to work */
+
+            margin-top: -72px;
+            /* Moves the photo upward so it overlaps
+               the gradient header */
+
+            z-index: 2;
+            /* Places the photo above the header */
+        }
+
+
+        /* =====================================================
+           PROFILE CONTENT
+           ===================================================== */
+
+        .profile-content {
+            /* Contains all information below the photo */
+
+            padding: 18px 25px 28px;
+            /* Adds space inside the content */
+        }
+
+
+        /* =====================================================
+           NAME
+           ===================================================== */
+
+        .profile-content h1 {
+            /* Styles your name */
+
+            font-size: 27px;
+            /* Sets the name size */
+
+            color: #111827;
+            /* Uses a professional dark color */
+
+            margin-bottom: 6px;
+            /* Adds space below the name */
+        }
+
+
+        /* =====================================================
+           PROFESSIONAL ROLE
+           ===================================================== */
+
+        .role {
+            /* Styles the professional title */
+
+            color: #2563eb;
+            /* Blue text */
+
+            font-size: 15px;
+            /* Sets the font size */
+
+            font-weight: bold;
+            /* Makes the role bold */
+
+            margin-bottom: 15px;
+            /* Adds space below the role */
+        }
+
+
+        /* =====================================================
+           DESCRIPTION
+           ===================================================== */
+
+        .description {
+            /* Styles the introduction */
+
+            color: #64748b;
+            /* Gray text color */
+
+            font-size: 14px;
+            /* Sets description size */
+
+            line-height: 1.6;
+            /* Adds comfortable line spacing */
+
+            margin-bottom: 18px;
+            /* Adds space below description */
+        }
+
+
+        /* =====================================================
+           CONTACT INFORMATION
+           ===================================================== */
+
+        .contact {
+            /* Container for contact details */
+
+            padding: 15px 0;
+            /* Adds vertical spacing */
+
+            border-top: 1px solid #e5e7eb;
+            /* Adds a top separator */
+
+            border-bottom: 1px solid #e5e7eb;
+            /* Adds a bottom separator */
+
+            margin-bottom: 18px;
+            /* Adds space below contact information */
+        }
+
+
+        .contact p {
+            /* Styles each contact line */
+
+            font-size: 13px;
+            /* Sets contact text size */
+
+            color: #475569;
+            /* Sets a professional gray-blue color */
+
+            margin: 8px 0;
+            /* Adds vertical spacing */
+        }
+
+
+        /* =====================================================
+           SKILLS
+           ===================================================== */
+
+        .skills {
+            /* Container for skill badges */
+
+            display: flex;
+            /* Places the skills in a flexible row */
+
+            justify-content: center;
+            /* Centers the skills */
+
+            flex-wrap: wrap;
+            /* Allows skills to move to another line */
+
+            gap: 8px;
+            /* Adds space between skill badges */
+
+            margin-bottom: 20px;
+            /* Adds space below the skills */
+        }
+
+
+        .skill {
+            /* Individual skill badge */
+
+            padding: 7px 13px;
+            /* Adds space inside the badge */
+
+            border-radius: 20px;
+            /* Makes the badge rounded */
+
+            background: #eff6ff;
+            /* Light blue background */
+
+            color: #2563eb;
+            /* Blue text */
+
+            font-size: 12px;
+            /* Small text size */
+
+            font-weight: bold;
+            /* Makes skill text bold */
+        }
+
+
+        /* =====================================================
+           SOCIAL MEDIA
+           ===================================================== */
+
+        .social-links {
+            /* Container for social buttons */
+
+            display: flex;
+            /* Places social buttons in a row */
+
+            justify-content: center;
+            /* Centers the buttons */
+
+            gap: 10px;
+            /* Adds space between buttons */
+
+            margin-bottom: 20px;
+            /* Adds space below social buttons */
+        }
+
+
+        .social-links a {
+            /* Styles each social button */
+
+            width: 40px;
+            /* Button width */
+
+            height: 40px;
+            /* Button height */
+
+            display: flex;
+            /* Enables Flexbox */
+
+            align-items: center;
+            /* Centers content vertically */
+
+            justify-content: center;
+            /* Centers content horizontally */
+
+            border-radius: 50%;
+            /* Makes the button circular */
+
+            background: #f1f5f9;
+            /* Light gray background */
+
+            color: #334155;
+            /* Dark icon/text color */
+
+            text-decoration: none;
+            /* Removes underline */
+
+            font-size: 15px;
+            /* Sets icon/text size */
+
+            font-weight: bold;
+            /* Makes the letters bold */
+
+            transition: 0.3s ease;
+            /* Smooth hover animation */
+        }
+
+
+        .social-links a:hover {
+            /* Runs when the mouse moves over a social button */
+
+            background: #2563eb;
+            /* Changes the button background to blue */
+
+            color: white;
+            /* Changes the icon/text to white */
+
+            transform: translateY(-3px);
+            /* Moves the button slightly upward */
+        }
+
+
+        /* =====================================================
+           CONTACT BUTTON
+           ===================================================== */
+
+        .contact-button {
+            /* Styles the contact button */
+
+            display: inline-block;
+            /* Allows padding to work correctly */
+
+            padding: 12px 30px;
+            /* Adds space inside the button */
+
+            border-radius: 25px;
+            /* Creates rounded corners */
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #7c3aed
+                );
+            /* Creates a blue-to-purple gradient */
+
+            color: white;
+            /* Makes button text white */
+
+            text-decoration: none;
+            /* Removes underline */
+
+            font-size: 14px;
+            /* Sets text size */
+
+            font-weight: bold;
+            /* Makes text bold */
+
+            transition: 0.3s ease;
+            /* Makes hover animation smooth */
+        }
+
+
+        /* =====================================================
+           BUTTON HOVER
+           ===================================================== */
+
+        .contact-button:hover {
+            /* Runs when the mouse is over the button */
+
+            transform: scale(1.05);
+            /* Makes the button slightly larger */
+
+            box-shadow:
+                0 8px 20px rgba(37, 99, 235, 0.35);
+            /* Adds a soft blue shadow */
+        }
+
+
+        /* =====================================================
+           MOBILE RESPONSIVE DESIGN
+           ===================================================== */
+
+        @media (max-width: 480px) {
+            /* Applies these styles to small screens */
+
+            body {
+                padding: 15px;
+                /* Reduces outer spacing on mobile */
+            }
+
+            .profile-card {
+                width: 100%;
+                /* Makes the card fit the available screen width */
+            }
+        }
+
+    </style>
+    <!-- Ends the CSS -->
+
+</head>
+<!-- Ends the head -->
+
+
+<body>
+<!-- Starts the visible webpage -->
+
+
+    <div class="profile-card">
+    <!-- Main profile card -->
+
+
+        <div class="card-header"></div>
+        <!-- Creates the gradient header -->
+
+
+        <img
+            src="Yaswanthinnfotech_CEO.jpeg"
+            alt="Korivi Yaswanth professional profile photo"
+            class="profile-image"
+        >
+        <!-- Displays your uploaded professional photograph -->
+
+
+
+        <div class="profile-content">
+        <!-- Contains your profile information -->
+
+
+            <h1>Korivi Yaswanth</h1>
+            <!-- Displays your full name -->
+
+
+            <div class="role">
+                Web Developer | Python Enthusiast
+            </div>
+            <!-- Displays your professional role -->
+
+
+            <p class="description">
+                Passionate about building modern, responsive
+                and user-friendly web applications.
+            </p>
+            <!-- Displays a short professional introduction -->
+
+
+            <div class="skills">
+            <!-- Contains your technical skills -->
+
+                <span class="skill">HTML</span>
+                <!-- HTML skill -->
+
+                <span class="skill">CSS</span>
+                <!-- CSS skill -->
+
+                <span class="skill">JavaScript</span>
+                <!-- JavaScript skill -->
+
+                <span class="skill">Python</span>
+                <!-- Python skill -->
+
+            </div>
+            <!-- Ends skills section -->
+
+
+            <div class="contact">
+            <!-- Contains your contact information -->
+
+                <p>📧 koriviyaswanth2005@gmail.com</p>
+                <!-- Your email address -->
+
+                <p>📱 8125807927</p>
+                <!-- Your phone number -->
+
+                <p>📍 India</p>
+                <!-- Your location -->
+
+            </div>
+            <!-- Ends contact section -->
+
+
+            <div class="social-links">
+            <!-- Contains social media buttons -->
+
+                <a href="#" aria-label="GitHub">GH</a>
+                <!-- GitHub profile link -->
+
+                <a href="#" aria-label="LinkedIn">in</a>
+                <!-- LinkedIn profile link -->
+
+                <a href="#" aria-label="Instagram">IG</a>
+                <!-- Instagram profile link -->
+
+                <a
+                    href="mailto:koriviyaswanth2005@gmail.com"
+                    aria-label="Email"
+                >
+                    @
+                </a>
+                <!-- Opens the user's email application -->
+
+            </div>
+            <!-- Ends social links -->
+
+
+            <a
+                href="tel:8125807927"
+                class="contact-button"
+            >
+                Contact Me
+            </a>
+            <!-- Clicking this button opens the phone dialer
+                 on supported devices -->
+
+
+        </div>
+        <!-- Ends profile content -->
+
+
+    </div>
+    <!-- Ends profile card -->
+
+
+</body>
+<!-- JavaScript behavior -->
+<script>
+    alert("Welcome to Korivi Yaswanth's Profile Card!"); // Show welcome alert
+    // You can add more JavaScript functionality here if needed
+    alert("Feel free to explore my skills and contact information."); // Show additional alert
+    //Adding javascript animations to  make the profile card more interactive
+    // For example, you can add a hover effect or a click event to the contact button       
+    // Add any JavaScript behavior for the profile card here
+</script>
+
+</html>
+
+
+<!--Thus page can modifies a lot of aspects to enhance the user experience and the webpage content-->

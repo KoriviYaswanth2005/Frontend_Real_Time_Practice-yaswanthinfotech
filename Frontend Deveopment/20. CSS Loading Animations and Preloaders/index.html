@@ -1,0 +1,346 @@
+<!DOCTYPE html> 
+<!-- Declares HTML5 document -->
+
+<html lang="en"> 
+<!-- Root HTML element, language = English -->
+
+<head>
+
+<meta charset="UTF-8"> 
+<!-- Supports all characters including symbols -->
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<!-- Makes page responsive for mobile and desktop -->
+
+<title>All CSS Loaders</title> 
+<!-- Browser tab title -->
+
+<style>
+
+/* ===== RESET ===== */
+*{
+    margin:0; 
+    /* Removes default browser margin */
+
+    padding:0; 
+    /* Removes default browser padding */
+
+    box-sizing:border-box; 
+    /* Includes padding + border in size calculation */
+
+    font-family:Arial, sans-serif; 
+    /* Sets default font */
+}
+
+/* ===== PAGE STYLE ===== */
+body{
+    background:#111; 
+    /* Dark background */
+
+    color:white; 
+    /* White text color */
+
+    display:grid; 
+    /* Grid layout */
+
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); 
+    /* Responsive grid columns */
+
+    gap:30px; 
+    /* Space between boxes */
+
+    padding:40px; 
+    /* Space around page */
+
+    text-align:center; 
+    /* Center text */
+}
+
+/* ===== CARD BOX ===== */
+.box{
+    background:#222; 
+    /* Dark card background */
+
+    padding:20px; 
+    /* Inner spacing */
+
+    border-radius:10px; 
+    /* Rounded corners */
+}
+
+/* ===== TITLE ===== */
+h2{
+    margin-bottom:15px; 
+    /* Space below title */
+
+    font-size:18px; 
+    /* Font size */
+}
+
+/* ============================= */
+/* 1. SPINNER LOADER */
+/* ============================= */
+.spinner{
+    width:50px; 
+    /* Width of circle */
+
+    height:50px; 
+    /* Height of circle */
+
+    border:5px solid #444; 
+    /* Gray border */
+
+    border-top:5px solid cyan; 
+    /* Colored top border */
+
+    border-radius:50%; 
+    /* Makes circle */
+
+    animation:spin 1s linear infinite; 
+    /* Rotation animation */
+}
+
+/* ============================= */
+/* 2. DOTS LOADER */
+/* ============================= */
+.dots span{
+    display:inline-block; 
+    /* Makes dots inline */
+
+    width:10px; 
+    /* Dot width */
+
+    height:10px; 
+    /* Dot height */
+
+    margin:4px; 
+    /* Space between dots */
+
+    background:cyan; 
+    /* Dot color */
+
+    border-radius:50%; 
+    /* Circle shape */
+
+    animation:bounce 0.6s infinite alternate; 
+    /* Bounce animation */
+}
+
+/* Delay each dot */
+.dots span:nth-child(2){
+    animation-delay:0.2s;
+}
+
+.dots span:nth-child(3){
+    animation-delay:0.4s;
+}
+
+/* ============================= */
+/* 3. PULSE LOADER */
+/* ============================= */
+.pulse{
+    width:40px; 
+    /* Size */
+
+    height:40px;
+
+    background:cyan; 
+    /* Color */
+
+    border-radius:50%; 
+    /* Circle */
+
+    animation:pulse 1s infinite; 
+    /* Pulse effect */
+}
+
+/* ============================= */
+/* 4. DUAL RING */
+/* ============================= */
+.ring{
+    width:50px; 
+    /* Size */
+
+    height:50px;
+
+    border:5px solid transparent; 
+    /* Invisible border */
+
+    border-top:5px solid cyan; 
+    /* Top colored */
+
+    border-bottom:5px solid cyan; 
+    /* Bottom colored */
+
+    border-radius:50%; 
+    /* Circle */
+
+    animation:spin 1s linear infinite; 
+    /* Rotation */
+}
+
+/* ============================= */
+/* 5. SQUARE SPINNER */
+/* ============================= */
+.square{
+    width:40px; 
+    /* Size */
+
+    height:40px;
+
+    background:cyan; 
+    /* Color */
+
+    animation:rotate 1s infinite linear; 
+    /* Rotate animation */
+}
+
+/* ============================= */
+/* 6. BAR LOADER */
+/* ============================= */
+.bar{
+    display:flex; 
+    /* Horizontal layout */
+
+    justify-content:center; 
+    /* Center bars */
+}
+
+.bar div{
+    width:6px; 
+    /* Bar width */
+
+    height:30px; 
+    /* Bar height */
+
+    margin:3px; 
+    /* Space between bars */
+
+    background:cyan; 
+    /* Color */
+
+    animation:stretch 1s infinite; 
+    /* Stretch animation */
+}
+
+/* Delay bars */
+.bar div:nth-child(2){
+    animation-delay:0.2s;
+}
+
+.bar div:nth-child(3){
+    animation-delay:0.4s;
+}
+
+/* ============================= */
+/* KEYFRAMES (ANIMATIONS) */
+/* ============================= */
+
+/* Spin animation */
+@keyframes spin{
+    100%{
+        transform:rotate(360deg); 
+        /* Full rotation */
+    }
+}
+
+/* Bounce animation */
+@keyframes bounce{
+    from{
+        transform:translateY(0); 
+        /* Start position */
+    }
+
+    to{
+        transform:translateY(-10px); 
+        /* Move up */
+    }
+}
+
+/* Pulse animation */
+@keyframes pulse{
+    0%{
+        transform:scale(1); 
+        opacity:1;
+    }
+
+    50%{
+        transform:scale(1.5); 
+        opacity:0.5;
+    }
+
+    100%{
+        transform:scale(1); 
+        opacity:1;
+    }
+}
+
+/* Square rotation */
+@keyframes rotate{
+    100%{
+        transform:rotate(360deg);
+    }
+}
+
+/* Bar stretch */
+@keyframes stretch{
+    0%,100%{
+        transform:scaleY(1);
+    }
+
+    50%{
+        transform:scaleY(2);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Spinner -->
+<div class="box">
+    <h2>Spinner</h2>
+    <div class="spinner"></div>
+</div>
+
+<!-- Dots -->
+<div class="box">
+    <h2>Dots</h2>
+    <div class="dots">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</div>
+
+<!-- Pulse -->
+<div class="box">
+    <h2>Pulse</h2>
+    <div class="pulse"></div>
+</div>
+
+<!-- Ring -->
+<div class="box">
+    <h2>Dual Ring</h2>
+    <div class="ring"></div>
+</div>
+
+<!-- Square -->
+<div class="box">
+    <h2>Square Spin</h2>
+    <div class="square"></div>
+</div>
+
+<!-- Bars -->
+<div class="box">
+    <h2>Bar Loader</h2>
+    <div class="bar">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+</div>
+
+</body>
+</html>

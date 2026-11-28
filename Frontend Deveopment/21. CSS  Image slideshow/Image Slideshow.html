@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<!-- Tells the browser that this document uses HTML5 -->
+
+<html lang="en">
+<!-- Starts the HTML document.
+     lang="en" tells the browser that the page language is English -->
+
+<head>
+    <!-- The <head> section contains page information and CSS -->
+
+    <meta charset="UTF-8">
+    <!-- Allows the page to display almost all characters correctly -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Makes the webpage responsive on mobile, tablet, and desktop screens -->
+
+    <title>CSS Image Slideshow</title>
+    <!-- Sets the title displayed on the browser tab -->
+
+
+    <style>
+        /* =====================================================
+           🌐 PAGE CENTER
+           ===================================================== */
+
+        body {
+            /* Removes the browser's default margin */
+            margin: 0;
+
+            /* Makes the body occupy the full height of the screen */
+            height: 100vh;
+
+            /* Enables Flexbox layout */
+            display: flex;
+
+            /* Centers the slideshow horizontally */
+            justify-content: center;
+
+            /* Centers the slideshow vertically */
+            align-items: center;
+
+            /* Sets a dark background color */
+            background: #111;
+        }
+
+
+        /* =====================================================
+           🖼️ SLIDESHOW CONTAINER
+           ===================================================== */
+
+        .slideshow {
+            /* Sets the width of the slideshow */
+            width: 400px;
+
+            /* Sets the height of the slideshow */
+            height: 250px;
+
+            /* Makes this element the positioning reference
+               for the images inside it */
+            position: relative;
+
+            /* Hides anything that goes outside the container */
+            overflow: hidden;
+
+            /* Rounds the corners of the slideshow */
+            border-radius: 10px;
+        }
+
+
+        /* =====================================================
+           📸 ALL IMAGES
+           ===================================================== */
+
+        .slideshow img {
+            /* Makes every image fill the full width */
+            width: 100%;
+
+            /* Makes every image fill the full height */
+            height: 100%;
+
+            /* Removes the images from normal document flow
+               and places them on top of each other */
+            position: absolute;
+
+            /* Places the image at the top */
+            top: 0;
+
+            /* Places the image at the left */
+            left: 0;
+
+            /* Hides every image initially */
+            opacity: 0;
+
+            /* Applies the "fade" animation */
+            /* 9s = animation takes 9 seconds */
+            /* infinite = animation repeats forever */
+            animation: fade 9s infinite;
+        }
+
+
+        /* =====================================================
+           ⏳ IMAGE 1 DELAY
+           ===================================================== */
+
+        .slideshow img:nth-child(1) {
+            /* First image starts immediately */
+            animation-delay: 0s;
+        }
+
+
+        /* =====================================================
+           ⏳ IMAGE 2 DELAY
+           ===================================================== */
+
+        .slideshow img:nth-child(2) {
+            /* Second image waits 3 seconds before starting */
+            animation-delay: 3s;
+        }
+
+
+        /* =====================================================
+           ⏳ IMAGE 3 DELAY
+           ===================================================== */
+
+        .slideshow img:nth-child(3) {
+            /* Third image waits 6 seconds before starting */
+            animation-delay: 6s;
+        }
+
+
+        /* =====================================================
+           🎞️ FADE ANIMATION
+           ===================================================== */
+
+        @keyframes fade {
+
+            /* At the beginning of the animation */
+            0% {
+                /* Image is completely invisible */
+                opacity: 0;
+            }
+
+
+            /* At 10% of the animation */
+            10% {
+                /* Image becomes completely visible */
+                opacity: 1;
+            }
+
+
+            /* At 30% of the animation */
+            30% {
+                /* Image remains visible */
+                opacity: 1;
+            }
+
+
+            /* At 40% of the animation */
+            40% {
+                /* Image starts disappearing */
+                opacity: 0;
+            }
+
+
+            /* From 40% until the end */
+            100% {
+                /* Image remains invisible */
+                opacity: 0;
+            }
+        }
+
+    </style>
+    <!-- End of CSS -->
+
+</head>
+<!-- End of the <head> section -->
+
+
+<body>
+    <!-- The visible content of the webpage starts here -->
+
+
+    <!-- =====================================================
+         🖼️ SLIDESHOW START
+         ===================================================== -->
+
+    <div class="slideshow">
+        <!-- Creates the slideshow container -->
+
+
+        <!-- =================================================
+             📸 IMAGE 1
+             ================================================= -->
+
+        <img
+            src="https://picsum.photos/id/1015/400/250"
+            alt="Slideshow image 1"
+        >
+        <!-- Displays the first image -->
+
+
+        <!-- =================================================
+             📸 IMAGE 2
+             ================================================= -->
+
+        <img
+            src="https://picsum.photos/id/1016/400/250"
+            alt="Slideshow image 2"
+        >
+        <!-- Displays the second image -->
+
+
+        <!-- =================================================
+             📸 IMAGE 3
+             ================================================= -->
+
+        <img
+            src="https://picsum.photos/id/1018/400/250"
+            alt="Slideshow image 3"
+        >
+        <!-- Displays the third image -->
+
+
+    </div>
+    <!-- End of slideshow container -->
+
+
+</body>
+
+
+</html>

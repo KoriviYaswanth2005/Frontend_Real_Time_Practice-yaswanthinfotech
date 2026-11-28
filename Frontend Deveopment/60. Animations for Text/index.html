@@ -1,0 +1,1316 @@
+
+<!DOCTYPE html>
+<!-- Tells the browser that this document uses HTML5 -->
+
+<html lang="en">
+<!-- Root element of the webpage -->
+<!-- lang="en" tells browsers and screen readers that the page is in English -->
+
+<head>
+
+    <meta charset="UTF-8">
+    <!-- Allows the webpage to display letters, numbers, symbols and special characters correctly -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Makes the webpage responsive on mobile, tablet and desktop screens -->
+
+    <title>All Text Animations</title>
+    <!-- Text displayed on the browser tab -->
+
+    <style>
+
+        /* ========================================================= */
+        /* RESET */
+        /* ========================================================= */
+
+        * {
+            margin: 0;
+            /* Removes the browser's default margin */
+
+            padding: 0;
+            /* Removes the browser's default padding */
+
+            box-sizing: border-box;
+            /* Includes padding and border inside the element's total width and height */
+
+            font-family: Arial, sans-serif;
+            /* Sets Arial as the default font */
+        }
+
+
+        /* ========================================================= */
+        /* BODY */
+        /* ========================================================= */
+
+        body {
+            min-height: 100vh;
+            /* Makes the body at least as tall as the screen */
+
+            background: #111;
+            /* Gives the page a dark background */
+
+            color: white;
+            /* Makes normal text white */
+
+            display: grid;
+            /* Uses CSS Grid to arrange the animation boxes */
+
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(250px, 1fr)
+            );
+            /* Automatically creates responsive columns */
+
+            gap: 30px;
+            /* Creates 30px space between boxes */
+
+            padding: 40px;
+            /* Creates space around the complete webpage */
+
+            text-align: center;
+            /* Centers text inside the boxes */
+
+            overflow-x: hidden;
+            /* Prevents horizontal scrolling caused by animations */
+        }
+
+
+        /* ========================================================= */
+        /* MAIN BOX */
+        /* ========================================================= */
+
+        .box {
+            background: #222;
+            /* Gives every animation box a dark background */
+
+            padding: 30px 20px;
+            /* Adds inside spacing */
+
+            border-radius: 15px;
+            /* Makes the corners rounded */
+
+            min-height: 130px;
+            /* Gives every box a minimum height */
+
+            display: flex;
+            /* Uses Flexbox inside the box */
+
+            flex-direction: column;
+            /* Places the heading and animated text vertically */
+
+            justify-content: center;
+            /* Centers the content vertically */
+
+            align-items: center;
+            /* Centers the content horizontally */
+
+            border: 1px solid #333;
+            /* Adds a subtle border */
+
+            transition: 0.4s ease;
+            /* Makes hover changes smooth */
+
+            overflow: hidden;
+            /* Hides animation parts that move outside the box */
+
+            position: relative;
+            /* Allows pseudo-elements and positioned children */
+        }
+
+
+        /* ========================================================= */
+        /* BOX HOVER EFFECT */
+        /* ========================================================= */
+
+        .box:hover {
+            transform: translateY(-8px) scale(1.02);
+            /* Moves the box upward and slightly enlarges it */
+
+            border-color: cyan;
+            /* Changes the border color when hovering */
+
+            box-shadow:
+                0 0 10px rgba(0, 255, 255, 0.3),
+                0 0 25px rgba(0, 255, 255, 0.15);
+            /* Creates a glowing shadow around the box */
+        }
+
+
+        /* ========================================================= */
+        /* BOX TITLE */
+        /* ========================================================= */
+
+        h2 {
+            margin-bottom: 20px;
+            /* Adds space between title and animation */
+
+            font-size: 16px;
+            /* Sets the heading size */
+
+            color: #aaa;
+            /* Makes the small title light gray */
+
+            letter-spacing: 1px;
+            /* Adds space between heading letters */
+
+            text-transform: uppercase;
+            /* Converts heading text to uppercase */
+        }
+
+
+        /* ========================================================= */
+        /* 1. TYPING ANIMATION */
+        /* ========================================================= */
+
+        .typing {
+            width: 0;
+            /* Starts with zero visible width */
+
+            white-space: nowrap;
+            /* Prevents the text from moving onto another line */
+
+            overflow: hidden;
+            /* Hides text that is outside the current width */
+
+            border-right: 3px solid white;
+            /* Creates the typing cursor */
+
+            animation:
+                typing 3s steps(16) infinite alternate,
+                /* Types the text step by step */
+
+                blink 0.6s infinite;
+                /* Makes the cursor blink */
+        }
+
+
+        /* ========================================================= */
+        /* 2. FADE IN */
+        /* ========================================================= */
+
+        .fade {
+            opacity: 0;
+            /* Makes the text invisible at the beginning */
+
+            animation: fadeIn 2s ease forwards infinite;
+            /* Fades the text into view repeatedly */
+        }
+
+
+        /* ========================================================= */
+        /* 3. SLIDE UP */
+        /* ========================================================= */
+
+        .slide {
+            transform: translateY(40px);
+            /* Starts the text 40px below its normal position */
+
+            opacity: 0;
+            /* Makes the text invisible initially */
+
+            animation: slideUp 1.5s ease forwards infinite;
+            /* Moves the text upward and makes it visible */
+        }
+
+
+        /* ========================================================= */
+        /* 4. GLOW */
+        /* ========================================================= */
+
+        .glow {
+            text-shadow:
+                0 0 5px cyan,
+                /* First small glow */
+
+                0 0 10px cyan,
+                /* Second glow layer */
+
+                0 0 20px cyan;
+                /* Large glow layer */
+
+            animation: glowAnim 1.5s infinite alternate;
+            /* Continuously changes between weak and strong glow */
+        }
+
+
+        /* ========================================================= */
+        /* 5. WAVE */
+        /* ========================================================= */
+
+        .wave span {
+            display: inline-block;
+            /* Allows each individual letter to move */
+
+            animation: wave 1s infinite;
+            /* Applies the wave animation to every letter */
+        }
+
+
+        /* Delay for each wave letter */
+
+        .wave span:nth-child(1) {
+            animation-delay: 0s;
+            /* First letter starts immediately */
+        }
+
+        .wave span:nth-child(2) {
+            animation-delay: 0.1s;
+            /* Second letter starts slightly later */
+        }
+
+        .wave span:nth-child(3) {
+            animation-delay: 0.2s;
+            /* Third letter starts later */
+        }
+
+        .wave span:nth-child(4) {
+            animation-delay: 0.3s;
+            /* Fourth letter starts later */
+        }
+
+        .wave span:nth-child(5) {
+            animation-delay: 0.4s;
+            /* Fifth letter starts later */
+        }
+
+        .wave span:nth-child(6) {
+            animation-delay: 0.5s;
+            /* Sixth letter starts later */
+        }
+
+        .wave span:nth-child(7) {
+            animation-delay: 0.6s;
+            /* Seventh letter starts later */
+        }
+
+
+        /* ========================================================= */
+        /* 6. BOUNCE */
+        /* ========================================================= */
+
+        .bounce {
+            animation: bounce 1s infinite;
+            /* Repeatedly moves the text upward and downward */
+        }
+
+
+        /* ========================================================= */
+        /* 7. ZOOM */
+        /* ========================================================= */
+
+        .zoom {
+            animation: zoom 1.5s ease-in-out infinite alternate;
+            /* Continuously enlarges and reduces the text */
+        }
+
+
+        /* ========================================================= */
+        /* 8. ROTATE */
+        /* ========================================================= */
+
+        .rotate {
+            display: inline-block;
+            /* Allows transform to work correctly */
+
+            animation: rotate 3s linear infinite;
+            /* Continuously rotates the text */
+        }
+
+
+        /* ========================================================= */
+        /* 9. SHAKE */
+        /* ========================================================= */
+
+        .shake {
+            display: inline-block;
+            /* Allows horizontal transform */
+
+            animation: shake 0.5s infinite;
+            /* Repeatedly moves the text left and right */
+        }
+
+
+        /* ========================================================= */
+        /* 10. HEARTBEAT */
+        /* ========================================================= */
+
+        .heartbeat {
+            display: inline-block;
+            /* Allows the scale transformation */
+
+            animation: heartbeat 1s infinite;
+            /* Makes the text grow and shrink like a heartbeat */
+        }
+
+
+        /* ========================================================= */
+        /* 11. FLIP */
+        /* ========================================================= */
+
+        .flip {
+            display: inline-block;
+            /* Allows 3D transformation */
+
+            animation: flip 2s infinite;
+            /* Continuously flips the text */
+        }
+
+
+        /* ========================================================= */
+        /* 12. SHIMMER */
+        /* ========================================================= */
+
+        .shimmer {
+            background: linear-gradient(
+                90deg,
+                #777,
+                #fff,
+                #777
+            );
+            /* Creates a gray-white gradient */
+
+            background-size: 200% auto;
+            /* Makes the gradient wider than the text */
+
+            color: transparent;
+            /* Hides the normal text color */
+
+            background-clip: text;
+            /* Clips the gradient to the shape of the text */
+
+            -webkit-background-clip: text;
+            /* Adds compatibility for WebKit browsers */
+
+            animation: shimmer 2s linear infinite;
+            /* Moves the gradient continuously */
+        }
+
+
+        /* ========================================================= */
+        /* 13. COLOR CHANGE */
+        /* ========================================================= */
+
+        .color {
+            animation: colorChange 3s infinite;
+            /* Continuously changes the text color */
+        }
+
+
+        /* ========================================================= */
+        /* 14. BLUR */
+        /* ========================================================= */
+
+        .blur {
+            animation: blurEffect 2s ease-in-out infinite alternate;
+            /* Changes the text between blurred and clear */
+        }
+
+
+        /* ========================================================= */
+        /* 15. UNDERLINE ANIMATION */
+        /* ========================================================= */
+
+        .underline {
+            position: relative;
+            /* Allows the underline pseudo-element to be positioned */
+
+            display: inline-block;
+            /* Makes the element fit its content */
+        }
+
+
+        .underline::after {
+            content: "";
+            /* Creates an empty pseudo-element */
+
+            position: absolute;
+            /* Positions the underline relative to the text */
+
+            left: 0;
+            /* Starts the underline from the left */
+
+            bottom: -5px;
+            /* Places the underline slightly below the text */
+
+            width: 0;
+            /* Starts with no visible underline */
+
+            height: 3px;
+            /* Sets underline thickness */
+
+            background: cyan;
+            /* Gives the underline a cyan color */
+
+            animation: underline 2s infinite alternate;
+            /* Expands and contracts the underline */
+        }
+
+
+        /* ========================================================= */
+        /* 16. LETTER SPACING */
+        /* ========================================================= */
+
+        .spacing {
+            animation: spacing 2s infinite alternate;
+            /* Continuously increases and decreases letter spacing */
+        }
+
+
+        /* ========================================================= */
+        /* 17. SWING */
+        /* ========================================================= */
+
+        .swing {
+            display: inline-block;
+            /* Allows rotation */
+
+            transform-origin: top center;
+            /* Makes the rotation happen from the top center */
+
+            animation: swing 2s infinite ease-in-out;
+            /* Creates a swinging movement */
+        }
+
+
+        /* ========================================================= */
+        /* 18. FLOAT */
+        /* ========================================================= */
+
+        .float {
+            display: inline-block;
+            /* Allows vertical transformation */
+
+            animation: float 2s ease-in-out infinite;
+            /* Makes the text gently float up and down */
+        }
+
+
+        /* ========================================================= */
+        /* 19. SKEW */
+        /* ========================================================= */
+
+        .skew {
+            display: inline-block;
+            /* Allows skew transformation */
+
+            animation: skew 2s infinite alternate;
+            /* Tilts the text from one side to another */
+        }
+
+
+        /* ========================================================= */
+        /* 20. POP */
+        /* ========================================================= */
+
+        .pop {
+            display: inline-block;
+            /* Allows scaling */
+
+            animation: pop 1.5s infinite;
+            /* Creates a popping effect */
+        }
+
+
+        /* ========================================================= */
+        /* KEYFRAMES */
+        /* ========================================================= */
+
+
+        /* --------------------------------------------------------- */
+        /* Typing */
+        /* --------------------------------------------------------- */
+
+        @keyframes typing {
+
+            from {
+                width: 0;
+                /* Starts with no visible text */
+            }
+
+            to {
+                width: 16ch;
+                /* Reveals the complete text */
+            }
+        }
+
+
+        /* --------------------------------------------------------- */
+        /* Cursor blink */
+        /* --------------------------------------------------------- */
+
+        @keyframes blink {
+
+            50% {
+                border-color: transparent;
+                /* Makes the cursor invisible for half the animation */
+            }
+        }
+
+
+        /* --------------------------------------------------------- */
+        /* Fade */
+        /* --------------------------------------------------------- */
+
+        @keyframes fadeIn {
+
+            0% {
+                opacity: 0;
+                /* Completely invisible */
+            }
+
+            50% {
+                opacity: 0.5;
+                /* Half visible */
+            }
+
+            100% {
+                opacity: 1;
+                /* Completely visible */
+            }
+        }
+
+
+        /* --------------------------------------------------------- */
+        /* Slide Up */
+        /* --------------------------------------------------------- */
+
+        @keyframes slideUp {
+
+            0% {
+                transform: translateY(40px);
+                /* Starts below the original position */
+
+                opacity: 0;
+                /* Starts invisible */
+            }
+
+            100% {
+                transform: translateY(0);
+                /* Returns to normal position */
+
+                opacity: 1;
+                /* Becomes completely visible */
+            }
+        }
+
+
+        /* --------------------------------------------------------- */
+        /* Glow */
+        /* --------------------------------------------------------- */
+
+        @keyframes glowAnim {
+
+            from {
+                text-shadow: 0 0 5px cyan;
+                /* Weak glow */
+            }
+
+            to {
+                text-shadow:
+                    0 0 10px cyan,
+                    0 0 25px cyan,
+                    0 0 40px cyan;
+                /* Strong glow */
+            }
+        }
+
+
+        /* --------------------------------------------------------- */
+        /* Wave */
+        /* --------------------------------------------------------- */
+
+        @keyframes wave {
+
+            0%,
+            100% {
+                transform: translateY(0);
+                /* Normal position */
+            }
+
+            50% {
+                transform: translateY(-12px);
+                /* Moves the letter upward */
+            }
+        }
+
+
+        /* --------------------------------------------------------- */
+        /* Bounce */
+        /* --------------------------------------------------------- */
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+                /* Normal position */
+            }
+
+            50% {
+                transform: translateY(-20px);
+                /* Moves the text upward */
+            }
+        }
+
+
+        /* --------------------------------------------------------- */
+        /* Zoom */
+        /* --------------------------------------------------------- */
+
+        @keyframes zoom {
+
+            from {
+                transform: scale(1);
+                /* Normal size */
+            }
+
+            to {
+                transform: scale(1.4);
+                /* Enlarges the text */
+            }
+        }
+
+
+        /* --------------------------------------------------------- */
+        /* Rotate */
+        /* --------------------------------------------------------- */
+
+        @keyframes rotate {
+
+            from {
+                transform: rotate(0deg);
+                /* Starts at zero degrees */
+            }
+
+            to {
+                transform: rotate(360deg);
+                /* Completes one full rotation */
+            }
+        }
+
+
+        /* --------------------------------------------------------- */
+        /* Shake */
+        /* --------------------------------------------------------- */
+
+        @keyframes shake {
+
+            0% {
+                transform: translateX(0);
+                /* Starting position */
+            }
+
+            25% {
+                transform: translateX(-8px);
+                /* Moves left */
+            }
+
+            50% {
+                transform: translateX(8px);
+                /* Moves right */
+            }
+
+            75% {
+                transform: translateX(-8px);
+                /* Moves left again */
+            }
+
+            100% {
+                transform: translateX(0);
+                /* Returns to normal */
+            }
+        }
+
+
+        /* --------------------------------------------------------- */
+        /* Heartbeat */
+        /* --------------------------------------------------------- */
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+                /* Normal size */
+            }
+
+            25% {
+                transform: scale(1.15);
+                /* First heartbeat */
+            }
+
+            40% {
+                transform: scale(1);
+                /* Returns to normal */
+            }
+
+            60% {
+                transform: scale(1.15);
+                /* Second heartbeat */
+            }
+        }
+
+
+        /* --------------------------------------------------------- */
+        /* Flip */
+        /* --------------------------------------------------------- */
+
+        @keyframes flip {
+
+            0% {
+                transform: perspective(400px) rotateY(0);
+                /* Starts normally */
+            }
+
+            50% {
+                transform: perspective(400px) rotateY(180deg);
+                /* Turns halfway around */
+            }
+
+            100% {
+                transform: perspective(400px) rotateY(360deg);
+                /* Completes the flip */
+            }
+        }
+
+
+        /* --------------------------------------------------------- */
+        /* Shimmer */
+        /* --------------------------------------------------------- */
+
+        @keyframes shimmer {
+
+            from {
+                background-position: 200% center;
+                /* Gradient starts from the right */
+            }
+
+            to {
+                background-position: -200% center;
+                /* Gradient moves toward the left */
+            }
+        }
+
+
+        /* --------------------------------------------------------- */
+        /* Color Change */
+        /* --------------------------------------------------------- */
+
+        @keyframes colorChange {
+
+            0% {
+                color: #ff4d4d;
+                /* Red */
+            }
+
+            25% {
+                color: #ffd24d;
+                /* Yellow */
+            }
+
+            50% {
+                color: #4dff88;
+                /* Green */
+            }
+
+            75% {
+                color: #4dd2ff;
+                /* Blue */
+            }
+
+            100% {
+                color: #d24dff;
+                /* Purple */
+            }
+        }
+
+
+        /* --------------------------------------------------------- */
+        /* Blur */
+        /* --------------------------------------------------------- */
+
+        @keyframes blurEffect {
+
+            from {
+                filter: blur(0);
+                /* Completely clear */
+            }
+
+            to {
+                filter: blur(5px);
+                /* Strongly blurred */
+            }
+        }
+
+
+        /* --------------------------------------------------------- */
+        /* Underline */
+        /* --------------------------------------------------------- */
+
+        @keyframes underline {
+
+            from {
+                width: 0;
+                /* Underline starts with zero width */
+            }
+
+            to {
+                width: 100%;
+                /* Underline expands across the complete text */
+            }
+        }
+
+
+        /* --------------------------------------------------------- */
+        /* Letter spacing */
+        /* --------------------------------------------------------- */
+
+        @keyframes spacing {
+
+            from {
+                letter-spacing: 0;
+                /* Normal letter spacing */
+            }
+
+            to {
+                letter-spacing: 12px;
+                /* Widens the spaces between letters */
+            }
+        }
+
+
+        /* --------------------------------------------------------- */
+        /* Swing */
+        /* --------------------------------------------------------- */
+
+        @keyframes swing {
+
+            0% {
+                transform: rotate(0deg);
+                /* Starting position */
+            }
+
+            25% {
+                transform: rotate(15deg);
+                /* Swings right */
+            }
+
+            50% {
+                transform: rotate(-15deg);
+                /* Swings left */
+            }
+
+            75% {
+                transform: rotate(10deg);
+                /* Swings right again */
+            }
+
+            100% {
+                transform: rotate(0deg);
+                /* Returns to normal */
+            }
+        }
+
+
+        /* --------------------------------------------------------- */
+        /* Float */
+        /* --------------------------------------------------------- */
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+                /* Normal position */
+            }
+
+            50% {
+                transform: translateY(-15px);
+                /* Floats upward */
+            }
+        }
+
+
+        /* --------------------------------------------------------- */
+        /* Skew */
+        /* --------------------------------------------------------- */
+
+        @keyframes skew {
+
+            from {
+                transform: skewX(0deg);
+                /* Normal shape */
+            }
+
+            to {
+                transform: skewX(20deg);
+                /* Tilts the text */
+            }
+        }
+
+
+        /* --------------------------------------------------------- */
+        /* Pop */
+        /* --------------------------------------------------------- */
+
+        @keyframes pop {
+
+            0% {
+                transform: scale(1);
+                /* Normal size */
+            }
+
+            50% {
+                transform: scale(1.3);
+                /* Enlarges quickly */
+            }
+
+            100% {
+                transform: scale(1);
+                /* Returns to normal */
+            }
+        }
+
+
+        /* ========================================================= */
+        /* MOBILE RESPONSIVE STYLE */
+        /* ========================================================= */
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 20px;
+                /* Reduces page padding on small screens */
+
+                gap: 20px;
+                /* Reduces space between boxes */
+            }
+
+            .box {
+                min-height: 120px;
+                /* Keeps boxes comfortable on mobile */
+            }
+
+            h2 {
+                font-size: 14px;
+                /* Makes headings slightly smaller */
+            }
+
+            h3 {
+                font-size: 18px;
+                /* Makes animated text fit better on mobile */
+            }
+        }
+
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ========================================================= -->
+    <!-- 1. TYPING ANIMATION -->
+    <!-- ========================================================= -->
+
+    <div class="box">
+        <!-- Creates the first animation box -->
+
+        <h2>Typing</h2>
+        <!-- Displays the animation name -->
+
+        <h3 class="typing">Hello, Welcome!</h3>
+        <!-- Applies the typing animation to the text -->
+    </div>
+
+
+    <!-- ========================================================= -->
+    <!-- 2. FADE ANIMATION -->
+    <!-- ========================================================= -->
+
+    <div class="box">
+
+        <h2>Fade In</h2>
+        <!-- Displays the animation name -->
+
+        <h3 class="fade">Fade Animation</h3>
+        <!-- Applies the fade animation -->
+    </div>
+
+
+    <!-- ========================================================= -->
+    <!-- 3. SLIDE ANIMATION -->
+    <!-- ========================================================= -->
+
+    <div class="box">
+
+        <h2>Slide Up</h2>
+        <!-- Displays the animation name -->
+
+        <h3 class="slide">Slide Animation</h3>
+        <!-- Applies the slide-up animation -->
+    </div>
+
+
+    <!-- ========================================================= -->
+    <!-- 4. GLOW ANIMATION -->
+    <!-- ========================================================= -->
+
+    <div class="box">
+
+        <h2>Glow</h2>
+        <!-- Displays the animation name -->
+
+        <h3 class="glow">Glow Effect</h3>
+        <!-- Applies the glowing text animation -->
+    </div>
+
+
+    <!-- ========================================================= -->
+    <!-- 5. WAVE ANIMATION -->
+    <!-- ========================================================= -->
+
+    <div class="box">
+
+        <h2>Wave</h2>
+        <!-- Displays the animation name -->
+
+        <h3 class="wave">
+            <!-- Container for individual animated letters -->
+
+            <span>H</span>
+            <!-- First letter -->
+
+            <span>E</span>
+            <!-- Second letter -->
+
+            <span>L</span>
+            <!-- Third letter -->
+
+            <span>L</span>
+            <!-- Fourth letter -->
+
+            <span>O</span>
+            <!-- Fifth letter -->
+
+            <span>!</span>
+            <!-- Sixth letter -->
+        </h3>
+    </div>
+
+
+    <!-- ========================================================= -->
+    <!-- 6. BOUNCE -->
+    <!-- ========================================================= -->
+
+    <div class="box">
+
+        <h2>Bounce</h2>
+        <!-- Animation name -->
+
+        <h3 class="bounce">Bounce Text</h3>
+        <!-- Applies the bounce animation -->
+    </div>
+
+
+    <!-- ========================================================= -->
+    <!-- 7. ZOOM -->
+    <!-- ========================================================= -->
+
+    <div class="box">
+
+        <h2>Zoom</h2>
+        <!-- Animation name -->
+
+        <h3 class="zoom">Zoom Text</h3>
+        <!-- Applies the zoom animation -->
+    </div>
+
+
+    <!-- ========================================================= -->
+    <!-- 8. ROTATE -->
+    <!-- ========================================================= -->
+
+    <div class="box">
+
+        <h2>Rotate</h2>
+        <!-- Animation name -->
+
+        <h3 class="rotate">Rotate</h3>
+        <!-- Applies continuous rotation -->
+    </div>
+
+
+    <!-- ========================================================= -->
+    <!-- 9. SHAKE -->
+    <!-- ========================================================= -->
+
+    <div class="box">
+
+        <h2>Shake</h2>
+        <!-- Animation name -->
+
+        <h3 class="shake">Shake Text</h3>
+        <!-- Applies horizontal shaking -->
+    </div>
+
+
+    <!-- ========================================================= -->
+    <!-- 10. HEARTBEAT -->
+    <!-- ========================================================= -->
+
+    <div class="box">
+
+        <h2>Heartbeat</h2>
+        <!-- Animation name -->
+
+        <h3 class="heartbeat">Heartbeat</h3>
+        <!-- Applies heartbeat scaling -->
+    </div>
+
+
+    <!-- ========================================================= -->
+    <!-- 11. FLIP -->
+    <!-- ========================================================= -->
+
+    <div class="box">
+
+        <h2>3D Flip</h2>
+        <!-- Animation name -->
+
+        <h3 class="flip">Flip Text</h3>
+        <!-- Applies 3D Y-axis rotation -->
+    </div>
+
+
+    <!-- ========================================================= -->
+    <!-- 12. SHIMMER -->
+    <!-- ========================================================= -->
+
+    <div class="box">
+
+        <h2>Shimmer</h2>
+        <!-- Animation name -->
+
+        <h3 class="shimmer">Shimmer Text</h3>
+        <!-- Applies moving gradient animation -->
+    </div>
+
+
+    <!-- ========================================================= -->
+    <!-- 13. COLOR CHANGE -->
+    <!-- ========================================================= -->
+
+    <div class="box">
+
+        <h2>Color Change</h2>
+        <!-- Animation name -->
+
+        <h3 class="color">Changing Color</h3>
+        <!-- Applies multiple text colors -->
+    </div>
+
+
+    <!-- ========================================================= -->
+    <!-- 14. BLUR -->
+    <!-- ========================================================= -->
+
+    <div class="box">
+
+        <h2>Blur</h2>
+        <!-- Animation name -->
+
+        <h3 class="blur">Blur Effect</h3>
+        <!-- Applies blur and clear animation -->
+    </div>
+
+
+    <!-- ========================================================= -->
+    <!-- 15. UNDERLINE -->
+    <!-- ========================================================= -->
+
+    <div class="box">
+
+        <h2>Underline</h2>
+        <!-- Animation name -->
+
+        <h3 class="underline">Animated Line</h3>
+        <!-- Creates an animated underline -->
+    </div>
+
+
+    <!-- ========================================================= -->
+    <!-- 16. LETTER SPACING -->
+    <!-- ========================================================= -->
+
+    <div class="box">
+
+        <h2>Letter Spacing</h2>
+        <!-- Animation name -->
+
+        <h3 class="spacing">Spacing</h3>
+        <!-- Continuously changes letter spacing -->
+    </div>
+
+
+    <!-- ========================================================= -->
+    <!-- 17. SWING -->
+    <!-- ========================================================= -->
+
+    <div class="box">
+
+        <h2>Swing</h2>
+        <!-- Animation name -->
+
+        <h3 class="swing">Swing Text</h3>
+        <!-- Makes the text swing from side to side -->
+    </div>
+
+
+    <!-- ========================================================= -->
+    <!-- 18. FLOAT -->
+    <!-- ========================================================= -->
+
+    <div class="box">
+
+        <h2>Float</h2>
+        <!-- Animation name -->
+
+        <h3 class="float">Floating Text</h3>
+        <!-- Makes the text gently move upward and downward -->
+    </div>
+
+
+    <!-- ========================================================= -->
+    <!-- 19. SKEW -->
+    <!-- ========================================================= -->
+
+    <div class="box">
+
+        <h2>Skew</h2>
+        <!-- Animation name -->
+
+        <h3 class="skew">Skew Text</h3>
+        <!-- Tilts the text using skewX() -->
+    </div>
+
+
+    <!-- ========================================================= -->
+    <!-- 20. POP -->
+    <!-- ========================================================= -->
+
+    <div class="box">
+
+        <h2>Pop</h2>
+        <!-- Animation name -->
+
+        <h3 class="pop">Pop Text</h3>
+        <!-- Creates a pop-in/pop-out effect -->
+    </div>
+
+
+</body>
+
+</html>

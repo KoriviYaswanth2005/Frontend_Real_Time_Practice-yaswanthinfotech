@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!-- Declares HTML5 document -->
+
+<html lang="en">
+<!-- Root element -->
+
+<head>
+<meta charset="UTF-8">
+<!-- Character encoding -->
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Responsive design -->
+
+<title>Donut Chart (CSS Only)</title>
+
+<style>
+
+/* Center the chart on screen */
+body {
+    display: flex; 
+    /* Enables flexbox */
+
+    justify-content: center; 
+    /* Center horizontally */
+
+    align-items: center; 
+    /* Center vertically */
+
+    height: 100vh; 
+    /* Full screen height */
+
+    background: #f4f4f4; 
+    /* Light background */
+}
+
+/* Donut chart outer circle */
+.donut {
+    width: 200px; 
+    /* Width of circle */
+
+    height: 200px; 
+    /* Height of circle */
+
+    border-radius: 50%; 
+    /* Makes it a circle */
+
+    background: conic-gradient(
+        #4caf50 0% 40%,   /* Green portion (40%) */
+        #2196f3 40% 70%,  /* Blue portion (30%) */
+        #ff9800 70% 100%  /* Orange portion (30%) */
+    ); 
+    /* Creates pie chart effect */
+
+    position: relative; 
+    /* Needed for inner circle */
+}
+
+/* Inner circle to create donut hole */
+.donut::before {
+    content: ""; 
+    /* Required for pseudo-element */
+
+    position: absolute; 
+    /* Positioned inside donut */
+
+    top: 50%; 
+    /* Center vertically */
+
+    left: 50%; 
+    /* Center horizontally */
+
+    transform: translate(-50%, -50%); 
+    /* Perfect center */
+
+    width: 100px; 
+    /* Inner circle size */
+
+    height: 100px; 
+    /* Inner circle size */
+
+    background: white; 
+    /* Same as background to create hole */
+
+    border-radius: 50%; 
+    /* Circle shape */
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="donut"></div>
+<!-- Donut chart -->
+
+</body>
+</html>

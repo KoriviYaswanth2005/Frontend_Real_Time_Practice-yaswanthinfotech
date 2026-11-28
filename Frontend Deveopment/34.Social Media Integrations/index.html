@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<!-- Tells the browser that this is an HTML5 document -->
+
+
+<html lang="en">
+<!-- Root element of the webpage.
+     lang="en" tells the browser that the page is in English -->
+
+
+<head>
+    <!-- Starts the head section -->
+
+
+    <meta charset="UTF-8">
+    <!-- Supports letters, numbers, symbols and emojis -->
+
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Makes the webpage responsive on mobile, tablet and desktop -->
+
+
+    <title>Korivi Yaswanth | Social Media</title>
+    <!-- Sets the browser tab title -->
+
+
+    <style>
+
+        /* =====================================================
+           UNIVERSAL RESET
+           ===================================================== */
+
+        * {
+            /* Selects every HTML element */
+
+            margin: 0;
+            /* Removes default browser margin */
+
+            padding: 0;
+            /* Removes default browser padding */
+
+            box-sizing: border-box;
+            /* Makes width and height include padding and border */
+
+            font-family: Arial, sans-serif;
+            /* Sets the default font */
+        }
+
+
+        /* =====================================================
+           BODY
+           ===================================================== */
+
+        body {
+            /* Styles the complete webpage */
+
+            min-height: 100vh;
+            /* Makes the page at least the full screen height */
+
+            display: flex;
+            /* Enables Flexbox */
+
+            justify-content: center;
+            /* Centers the social card horizontally */
+
+            align-items: center;
+            /* Centers the social card vertically */
+
+            padding: 30px;
+            /* Adds space around the card */
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #020617,
+                    #0f172a,
+                    #312e81,
+                    #581c87
+                );
+            /* Creates a professional multi-color gradient */
+
+            color: white;
+            /* Makes the default text white */
+        }
+
+
+        /* =====================================================
+           SOCIAL MEDIA CARD
+           ===================================================== */
+
+        .social-card {
+            /* Main social-media card */
+
+            width: 430px;
+            /* Sets the card width */
+
+            max-width: 100%;
+            /* Prevents overflow on small screens */
+
+            padding: 35px 25px;
+            /* Adds space inside the card */
+
+            text-align: center;
+            /* Centers all card content */
+
+            background: rgba(255, 255, 255, 0.10);
+            /* Creates a transparent glass background */
+
+            border: 1px solid rgba(255, 255, 255, 0.20);
+            /* Adds a subtle glass border */
+
+            border-radius: 28px;
+            /* Rounds all four corners */
+
+            backdrop-filter: blur(18px);
+            /* Creates the frosted-glass effect */
+
+            box-shadow:
+                0 25px 60px rgba(0, 0, 0, 0.45);
+            /* Adds a professional shadow */
+
+            transition: 0.4s ease;
+            /* Makes hover animations smooth */
+        }
+
+
+        /* =====================================================
+           CARD HOVER
+           ===================================================== */
+
+        .social-card:hover {
+            /* Runs when the mouse is placed over the card */
+
+            transform: translateY(-8px);
+            /* Moves the card upward */
+
+            box-shadow:
+                0 35px 80px rgba(0, 0, 0, 0.55);
+            /* Makes the shadow stronger */
+        }
+
+
+        /* =====================================================
+           PROFILE IMAGE
+           ===================================================== */
+
+        .profile-image {
+            /* Styles the profile photograph */
+
+            width: 120px;
+            /* Sets image width */
+
+            height: 120px;
+            /* Sets image height */
+
+            object-fit: cover;
+            /* Prevents image distortion */
+
+            object-position: center;
+            /* Keeps the center of the image visible */
+
+            border-radius: 50%;
+            /* Makes the image circular */
+
+            border: 4px solid rgba(255, 255, 255, 0.9);
+            /* Adds a white border */
+
+            margin-bottom: 15px;
+            /* Adds space below the image */
+
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.35);
+            /* Adds a shadow around the profile photo */
+        }
+
+
+        /* =====================================================
+           NAME
+           ===================================================== */
+
+        .social-card h1 {
+            /* Styles the person's name */
+
+            font-size: 28px;
+            /* Sets the name size */
+
+            margin-bottom: 6px;
+            /* Adds space below the name */
+
+            letter-spacing: 0.5px;
+            /* Slightly increases letter spacing */
+        }
+
+
+        /* =====================================================
+           SUBTITLE
+           ===================================================== */
+
+        .subtitle {
+            /* Styles the professional subtitle */
+
+            color: #cbd5e1;
+            /* Uses a light gray color */
+
+            font-size: 14px;
+            /* Sets subtitle size */
+
+            margin-bottom: 8px;
+            /* Adds space below subtitle */
+        }
+
+
+        /* =====================================================
+           SOCIAL PAGE DESCRIPTION
+           ===================================================== */
+
+        .description {
+            /* Styles the description text */
+
+            color: #94a3b8;
+            /* Uses a soft gray color */
+
+            font-size: 13px;
+            /* Sets description size */
+
+            line-height: 1.6;
+            /* Adds comfortable line spacing */
+
+            margin-bottom: 25px;
+            /* Adds space below description */
+        }
+
+
+        /* =====================================================
+           SOCIAL LINKS CONTAINER
+           ===================================================== */
+
+        .social-links {
+            /* Contains all social media buttons */
+
+            display: flex;
+            /* Enables Flexbox */
+
+            flex-direction: column;
+            /* Places buttons vertically */
+
+            gap: 12px;
+            /* Adds space between buttons */
+        }
+
+
+        /* =====================================================
+           COMMON SOCIAL BUTTON
+           ===================================================== */
+
+        .social-link {
+            /* Common style for every social button */
+
+            display: flex;
+            /* Enables Flexbox */
+
+            align-items: center;
+            /* Centers content vertically */
+
+            width: 100%;
+            /* Makes the button fill the card */
+
+            padding: 13px 18px;
+            /* Adds space inside the button */
+
+            border-radius: 15px;
+            /* Rounds button corners */
+
+            color: white;
+            /* Makes text white */
+
+            text-decoration: none;
+            /* Removes the default underline */
+
+            font-size: 14px;
+            /* Sets text size */
+
+            font-weight: bold;
+            /* Makes text bold */
+
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+            /* Makes hover effects smooth */
+        }
+
+
+        /* =====================================================
+           SOCIAL ICON
+           ===================================================== */
+
+        .social-icon {
+            /* Styles the icon area */
+
+            width: 42px;
+            /* Sets icon container width */
+
+            height: 42px;
+            /* Sets icon container height */
+
+            display: flex;
+            /* Enables Flexbox */
+
+            align-items: center;
+            /* Centers icon vertically */
+
+            justify-content: center;
+            /* Centers icon horizontally */
+
+            border-radius: 50%;
+            /* Makes the icon circular */
+
+            margin-right: 14px;
+            /* Adds space between icon and text */
+
+            background: rgba(255, 255, 255, 0.18);
+            /* Creates a transparent white icon background */
+
+            font-size: 19px;
+            /* Sets icon size */
+        }
+
+
+        /* =====================================================
+           SOCIAL NAME
+           ===================================================== */
+
+        .social-name {
+            /* Styles the name of each platform */
+
+            flex: 1;
+            /* Uses the remaining available space */
+
+            text-align: left;
+            /* Aligns platform names to the left */
+        }
+
+
+        /* =====================================================
+           ARROW
+           ===================================================== */
+
+        .arrow {
+            /* Styles the arrow at the right side */
+
+            font-size: 20px;
+            /* Makes the arrow slightly larger */
+
+            opacity: 0.7;
+            /* Makes the arrow slightly transparent */
+        }
+
+
+        /* =====================================================
+           WHATSAPP
+           ===================================================== */
+
+        .whatsapp {
+            /* Styles WhatsApp button */
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #25D366,
+                    #128C7E
+                );
+            /* WhatsApp-style green gradient */
+        }
+
+
+        /* =====================================================
+           INSTAGRAM
+           ===================================================== */
+
+        .instagram {
+            /* Styles Instagram button */
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #833AB4,
+                    #E1306C,
+                    #F77737
+                );
+            /* Instagram-style purple-pink-orange gradient */
+        }
+
+
+        /* =====================================================
+           FACEBOOK
+           ===================================================== */
+
+        .facebook {
+            /* Styles Facebook button */
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #1877F2,
+                    #4267B2
+                );
+            /* Facebook-style blue gradient */
+        }
+
+
+        /* =====================================================
+           LINKEDIN
+           ===================================================== */
+
+        .linkedin {
+            /* Styles LinkedIn button */
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #0077B5,
+                    #005582
+                );
+            /* LinkedIn-style blue gradient */
+        }
+
+
+        /* =====================================================
+           GITHUB
+           ===================================================== */
+
+        .github {
+            /* Styles GitHub button */
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #333333,
+                    #111111
+                );
+            /* Creates a dark GitHub-style gradient */
+        }
+
+
+        /* =====================================================
+           X / TWITTER
+           ===================================================== */
+
+        .twitter {
+            /* Styles X/Twitter button */
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #111111,
+                    #000000
+                );
+            /* Creates a black gradient */
+        }
+
+
+        /* =====================================================
+           YOUTUBE
+           ===================================================== */
+
+        .youtube {
+            /* Styles YouTube button */
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #FF0000,
+                    #B91C1C
+                );
+            /* YouTube-style red gradient */
+        }
+
+
+        /* =====================================================
+           TELEGRAM
+           ===================================================== */
+
+        .telegram {
+            /* Styles Telegram button */
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #229ED9,
+                    #0088CC
+                );
+            /* Telegram-style blue gradient */
+        }
+
+
+        /* =====================================================
+           EMAIL
+           ===================================================== */
+
+        .email {
+            /* Styles Email button */
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ef4444,
+                    #b91c1c
+                );
+            /* Creates a red gradient */
+        }
+
+
+        /* =====================================================
+           CALL
+           ===================================================== */
+
+        .call {
+            /* Styles Call button */
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #1d4ed8
+                );
+            /* Creates a blue gradient */
+        }
+
+
+        /* =====================================================
+           SMS
+           ===================================================== */
+
+        .sms {
+            /* Styles SMS button */
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #8b5cf6,
+                    #6d28d9
+                );
+            /* Creates a purple gradient */
+        }
+
+
+        /* =====================================================
+           HOVER EFFECT
+           ===================================================== */
+
+        .social-link:hover {
+            /* Runs when the mouse is over a social button */
+
+            transform: translateY(-4px) scale(1.01);
+            /* Moves the button upward and slightly enlarges it */
+
+            box-shadow:
+                0 10px 25px rgba(0, 0, 0, 0.30);
+            /* Adds a stronger shadow */
+        }
+
+
+        /* =====================================================
+           CLICK EFFECT
+           ===================================================== */
+
+        .social-link:active {
+            /* Runs while clicking the button */
+
+            transform: scale(0.98);
+            /* Slightly shrinks the button */
+        }
+
+
+        /* =====================================================
+           FOOTER
+           ===================================================== */
+
+        .footer {
+            /* Styles the bottom text */
+
+            margin-top: 25px;
+            /* Adds space above footer */
+
+            color: #64748b;
+            /* Uses gray text */
+
+            font-size: 12px;
+            /* Makes footer text small */
+        }
+
+
+        /* =====================================================
+           MOBILE RESPONSIVE DESIGN
+           ===================================================== */
+
+        @media (max-width: 480px) {
+            /* Applies styles to small screens */
+
+            body {
+                /* Styles the mobile page */
+
+                padding: 15px;
+                /* Reduces page padding */
+            }
+
+
+            .social-card {
+                /* Styles the mobile card */
+
+                padding: 28px 18px;
+                /* Reduces card padding */
+            }
+
+
+            .social-card h1 {
+                /* Styles the name on mobile */
+
+                font-size: 24px;
+                /* Reduces heading size */
+            }
+        }
+
+    </style>
+    <!-- Ends the CSS section -->
+
+</head>
+<!-- Ends the head section -->
+
+
+<body>
+<!-- Starts the visible webpage -->
+
+
+    <div class="social-card">
+    <!-- Main social media card -->
+
+
+        <img
+            src="Yaswanthinnfotech_CEO.jpeg"
+            alt="Korivi Yaswanth"
+            class="profile-image"
+        >
+        <!-- Displays the profile image -->
+
+
+        <h1>Korivi Yaswanth</h1>
+        <!-- Displays your name -->
+
+
+        <div class="subtitle">
+            Web Developer | Python Enthusiast
+        </div>
+        <!-- Displays your professional title -->
+
+
+        <p class="description">
+            Connect with me on social media
+            and stay connected.
+        </p>
+        <!-- Displays a short introduction -->
+
+
+        <div class="social-links">
+        <!-- Contains all social media links -->
+
+
+            <!-- =================================================
+                 WHATSAPP
+                 ================================================= -->
+
+            <a
+                href="https://wa.me/918125807927"
+                target="_blank"
+                class="social-link whatsapp"
+            >
+                <!-- Opens WhatsApp chat in a new browser tab -->
+
+                <span class="social-icon">💬</span>
+                <!-- WhatsApp/message icon -->
+
+                <span class="social-name">
+                    WhatsApp
+                </span>
+                <!-- Displays WhatsApp name -->
+
+                <span class="arrow">→</span>
+                <!-- Displays right arrow -->
+
+            </a>
+
+
+            <!-- =================================================
+                 INSTAGRAM
+                 ================================================= -->
+
+            <a
+                href="https://www.instagram.com/ya.swanth444?igsh=bXFzOXRzMDNmdDZ1"
+                target="_blank"
+                class="social-link instagram"
+            >
+                <!-- Replace # with your Instagram URL -->
+
+                <span class="social-icon">◎</span>
+                <!-- Instagram-style icon -->
+
+                <span class="social-name">
+                    Instagram
+                </span>
+                <!-- Displays Instagram -->
+
+                <span class="arrow">→</span>
+                <!-- Displays right arrow -->
+
+            </a>
+
+
+            <!-- =================================================
+                 FACEBOOK
+                 ================================================= -->
+
+            <a
+                href="https://www.facebook.com/share/1G6G8Hj6hQ/"
+                target="_blank"
+                class="social-link facebook"
+            >
+                <!-- Replace # with your Facebook URL -->
+
+                <span class="social-icon">f</span>
+                <!-- Facebook-style icon -->
+
+                <span class="social-name">
+                    Facebook
+                </span>
+                <!-- Displays Facebook -->
+
+                <span class="arrow">→</span>
+                <!-- Displays right arrow -->
+
+            </a>
+
+
+            <!-- =================================================
+                 LINKEDIN
+                 ================================================= -->
+
+            <a
+                href="https://linkedin.com/in/korivi-yaswanth-55277a2b1"
+                target="_blank"
+                class="social-link linkedin"
+            >
+                <!-- Replace # with your LinkedIn URL -->
+
+                <span class="social-icon">in</span>
+                <!-- LinkedIn-style icon -->
+
+                <span class="social-name">
+                    LinkedIn
+                </span>
+                <!-- Displays LinkedIn -->
+
+                <span class="arrow">→</span>
+                <!-- Displays right arrow -->
+
+            </a>
+
+
+            <!-- =================================================
+                 GITHUB
+                 ================================================= -->
+
+            <a
+                href="https://github.com/KoriviYaswanth2005"
+                target="_blank"
+                class="social-link github"
+            >
+                <!-- Replace # with your GitHub URL -->
+
+                <span class="social-icon">GH</span>
+                <!-- GitHub text icon -->
+
+                <span class="social-name">
+                    GitHub
+                </span>
+                <!-- Displays GitHub -->
+
+                <span class="arrow">→</span>
+                <!-- Displays right arrow -->
+
+            </a>
+
+
+            <!-- =================================================
+                 X / TWITTER
+                 ================================================= -->
+
+            <a
+                href="https://x.com/KoriviYaswanth"
+                target="_blank"
+                class="social-link twitter"
+            >
+                <!-- Replace # with your X/Twitter URL -->
+
+                <span class="social-icon">𝕏</span>
+                <!-- X logo character -->
+
+                <span class="social-name">
+                    X / Twitter
+                </span>
+                <!-- Displays X/Twitter -->
+
+                <span class="arrow">→</span>
+                <!-- Displays right arrow -->
+
+            </a>
+
+
+            <!-- =================================================
+                 YOUTUBE
+                 ================================================= -->
+
+            <a
+                href="https://youtube.com/@koriviyaswanth?si=YetjZJW-6CdFAAkd"
+                target="_blank"
+                class="social-link youtube"
+            >
+                <!-- Replace # with your YouTube URL -->
+
+                <span class="social-icon">▶</span>
+                <!-- YouTube play icon -->
+
+                <span class="social-name">
+                    YouTube
+                </span>
+                <!-- Displays YouTube -->
+
+                <span class="arrow">→</span>
+                <!-- Displays right arrow -->
+
+            </a>
+
+
+            <!-- =================================================
+                 TELEGRAM
+                 ================================================= -->
+
+            <a
+                href="https://t.me/Koriviyaswanth"
+                target="_blank"
+                class="social-link telegram"
+            >
+                <!-- Replace # with your Telegram URL -->
+
+                <span class="social-icon">➤</span>
+                <!-- Telegram-style icon -->
+
+                <span class="social-name">
+                    Telegram
+                </span>
+                <!-- Displays Telegram -->
+
+                <span class="arrow">→</span>
+                <!-- Displays right arrow -->
+
+            </a>
+
+
+            <!-- =================================================
+                 EMAIL
+                 ================================================= -->
+
+            <a
+                href="mailto:koriviyaswanth2005@gmail.com"
+                class="social-link email"
+            >
+                <!-- Opens the user's default email application -->
+
+                <span class="social-icon">✉</span>
+                <!-- Email icon -->
+
+                <span class="social-name">
+                    Email Me
+                </span>
+                <!-- Displays Email -->
+
+                <span class="arrow">→</span>
+                <!-- Displays right arrow -->
+
+            </a>
+
+
+            <!-- =================================================
+                 PHONE CALL
+                 ================================================= -->
+
+            <a
+                href="tel:+918125807927"
+                class="social-link call"
+            >
+                <!-- Opens the phone dialer on supported devices -->
+
+                <span class="social-icon">☎</span>
+                <!-- Telephone icon -->
+
+                <span class="social-name">
+                    Call Me
+                </span>
+                <!-- Displays Call Me -->
+
+                <span class="arrow">→</span>
+                <!-- Displays right arrow -->
+
+            </a>
+
+
+            <!-- =================================================
+                 SMS
+                 ================================================= -->
+
+            <a
+                href="sms:+918125807927"
+                class="social-link sms"
+            >
+                <!-- Opens the SMS application on supported devices -->
+
+                <span class="social-icon">✉</span>
+                <!-- Message icon -->
+
+                <span class="social-name">
+                    Send Text Message
+                </span>
+                <!-- Displays SMS option -->
+
+                <span class="arrow">→</span>
+                <!-- Displays right arrow -->
+
+            </a>
+
+
+        </div>
+        <!-- Ends all social links -->
+
+
+        <div class="footer">
+            © 2026 Korivi Yaswanth
+        </div>
+        <!-- Displays the footer -->
+
+    </div>
+    <!-- Ends the social media card -->
+
+
+</body>
+<!-- Ends the body -->
+
+
+</html>
+<!-- Ends the HTML document -->

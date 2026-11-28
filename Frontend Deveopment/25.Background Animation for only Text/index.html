@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<!-- Tells the browser that this document uses HTML5 -->
+
+
+<html lang="en">
+<!-- Starts the HTML document.
+     lang="en" tells the browser that the page language is English -->
+
+
+<head>
+<!-- Starts the head section.
+     Information and CSS are written inside the head -->
+
+
+    <meta charset="UTF-8">
+    <!-- Sets the character encoding to UTF-8.
+         This allows normal text, symbols, and special characters
+         to be displayed correctly -->
+
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Makes the webpage responsive.
+         
+         width=device-width:
+         Makes the webpage width equal to the device screen width.
+         
+         initial-scale=1.0:
+         Sets the initial zoom level to 100% -->
+
+
+    <title>Working Text Background Animation</title>
+    <!-- Sets the title displayed in the browser tab -->
+
+
+    <style>
+    <!-- The <style> section contains CSS code -->
+
+
+        body {
+        /* Selects the entire webpage body */
+
+
+            margin: 0;
+            /* Removes the browser's default margin.
+               Without this, there may be empty space around the page */
+
+
+            height: 100vh;
+            /* Makes the body 100vh high.
+               
+               vh means "viewport height".
+               100vh means 100% of the browser window height */
+
+
+            display: flex;
+            /* Turns the body into a Flexbox container.
+               Flexbox makes it easy to position the WELCOME text */
+
+
+            justify-content: center;
+            /* Centers the content horizontally */
+
+
+            align-items: center;
+            /* Centers the content vertically */
+
+
+            background: #111;
+            /* Sets the page background to a very dark color */
+        }
+
+
+        /* =================================================
+           TEXT
+           ================================================= */
+
+        .text {
+        /* Selects the HTML element with class="text" */
+
+
+            font-size: 80px;
+            /* Makes the text 80 pixels large */
+
+
+            font-weight: bold;
+            /* Makes the text bold */
+
+
+            font-family: Arial, sans-serif;
+            /* Uses Arial as the font.
+               If Arial is unavailable, another sans-serif font is used */
+
+
+            text-transform: uppercase;
+            /* Converts the text to uppercase.
+               For example:
+               welcome → WELCOME */
+
+
+            /* =================================================
+               IMAGE INSIDE TEXT
+               ================================================= */
+
+            background-image: url("https://images.unsplash.com/photo-1506744038136-46273834b3fb");
+            /* Sets an image as the background of the text element.
+               
+               Normally, a background image fills the entire element.
+               Later, background-clip makes the image visible only
+               inside the letters */
+
+
+            /* =================================================
+               IMPORTANT FIX
+               ================================================= */
+
+            background-size: 300% 300%;
+            /* Makes the background image 3 times the size
+               of the text element in both width and height.
+               
+               This gives the image enough area to move during
+               the animation */
+
+
+            -webkit-background-clip: text;
+            /* Clips the background image so that it is visible
+               only inside the text.
+               
+               -webkit- is used for compatibility with
+               browsers based on WebKit/Blink */
+
+
+            -webkit-text-fill-color: transparent;
+            /* Makes the actual text color transparent.
+               
+               Because the text itself is transparent,
+               the background image becomes visible through
+               the letters */
+
+
+            /* =================================================
+               ANIMATION
+               ================================================= */
+
+            animation: moveBG 5s linear infinite;
+            /* Applies the moveBG animation to the text.
+               
+               moveBG:
+               Name of the animation.
+               
+               5s:
+               One complete animation takes 5 seconds.
+               
+               linear:
+               Animation moves at a constant speed.
+               
+               infinite:
+               Animation repeats forever. */
+        }
+
+
+        /* =================================================
+           FIXED ANIMATION
+           ================================================= */
+
+        @keyframes moveBG {
+        /* Creates an animation named "moveBG".
+           The animation controls the movement of the
+           background image inside the text */
+
+
+            0% {
+            /* 0% means the beginning of the animation */
+
+
+                background-position: 0% 50%;
+                /* Places the background image:
+                   
+                   0% horizontally = left side
+                   50% vertically = center
+                   
+                   So the image starts from the left-center position */
+            }
+
+
+            50% {
+            /* 50% means halfway through the animation */
+
+
+                background-position: 100% 50%;
+                /* Moves the background image:
+                   
+                   100% horizontally = right side
+                   50% vertically = center
+                   
+                   So the image moves from left to right */
+            }
+
+
+            100% {
+            /* 100% means the end of the animation */
+
+
+                background-position: 0% 50%;
+                /* Moves the background image back to:
+                   
+                   0% horizontally = left
+                   50% vertically = center
+                   
+                   This returns the image to its starting position
+                   before the animation repeats */
+            }
+
+        }
+        /* End of moveBG animation */
+
+
+    </style>
+    <!-- End of the CSS section -->
+
+
+</head>
+<!-- End of the head section -->
+
+
+<body>
+<!-- Starts the visible content of the webpage -->
+
+
+    <div class="text">WELCOME</div>
+    <!-- Creates a div containing the word WELCOME.
+         
+         class="text" connects this div to the CSS:
+         
+         .text {
+             ...
+         }
+         
+         The background image is applied to this div,
+         and the image becomes visible inside the letters -->
+
+
+</body>
+<!-- End of the body section -->
+
+
+</html>
+<!-- End of the HTML document -->

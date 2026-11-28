@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<!-- Declares this document as an HTML5 document -->
+
+<html lang="en">
+<!-- Root element of the webpage -->
+
+<head>
+    <!-- Starts the head section -->
+
+
+    <meta charset="UTF-8">
+    <!-- Supports letters, symbols, and special characters -->
+
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Makes the webpage responsive on mobile, tablet, and desktop -->
+
+
+    <title>Custom Scrollbars</title>
+    <!-- Sets the browser tab title -->
+
+
+    <style>
+
+        /* =====================================================
+           UNIVERSAL RESET
+           ===================================================== */
+
+        * {
+            /* Selects every HTML element */
+
+            margin: 0;
+            /* Removes default browser margin */
+
+            padding: 0;
+            /* Removes default browser padding */
+
+            box-sizing: border-box;
+            /* Includes padding and border in width and height */
+
+            font-family: Arial, sans-serif;
+            /* Sets the default font */
+        }
+
+
+        /* =====================================================
+           BODY
+           ===================================================== */
+
+        body {
+            /* Styles the complete webpage */
+
+            min-height: 100vh;
+            /* Makes the webpage at least the full screen height */
+
+            padding: 40px 20px;
+            /* Adds space around the content */
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #020617,
+                    #172554,
+                    #312e81,
+                    #581c87
+                );
+            /* Creates a dark blue-purple gradient */
+
+            color: white;
+            /* Makes the default text white */
+        }
+
+
+        /* =====================================================
+           MAIN CONTAINER
+           ===================================================== */
+
+        .container {
+            /* Contains all scrollbar examples */
+
+            width: 1000px;
+            /* Sets maximum content width */
+
+            max-width: 100%;
+            /* Prevents horizontal overflow */
+
+            margin: auto;
+            /* Centers the container */
+        }
+
+
+        /* =====================================================
+           HEADING
+           ===================================================== */
+
+        h1 {
+            /* Styles the main heading */
+
+            text-align: center;
+            /* Centers the heading */
+
+            font-size: 40px;
+            /* Sets heading size */
+
+            margin-bottom: 10px;
+            /* Adds space below heading */
+        }
+
+
+        /* =====================================================
+           DESCRIPTION
+           ===================================================== */
+
+        .intro {
+            /* Styles the introductory paragraph */
+
+            text-align: center;
+            /* Centers the paragraph */
+
+            color: #cbd5e1;
+            /* Uses a light gray color */
+
+            line-height: 1.6;
+            /* Improves text readability */
+
+            margin-bottom: 40px;
+            /* Adds space below paragraph */
+        }
+
+
+        /* =====================================================
+           DEMO SECTION
+           ===================================================== */
+
+        .section {
+            /* Styles every scrollbar demonstration */
+
+            margin-bottom: 30px;
+            /* Adds space between sections */
+
+            padding: 25px;
+            /* Adds space inside the section */
+
+            background: rgba(255, 255, 255, 0.08);
+            /* Creates a transparent glass background */
+
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            /* Adds a subtle border */
+
+            border-radius: 20px;
+            /* Rounds the section corners */
+
+            backdrop-filter: blur(12px);
+            /* Creates a glass blur effect */
+        }
+
+
+        .section h2 {
+            /* Styles section headings */
+
+            font-size: 21px;
+            /* Sets heading size */
+
+            margin-bottom: 15px;
+            /* Adds space below heading */
+        }
+
+
+        /* =====================================================
+           COMMON SCROLL BOX
+           ===================================================== */
+
+        .scroll-box {
+            /* Creates the area where scrolling happens */
+
+            height: 180px;
+            /* Limits the height so scrolling is required */
+
+            overflow-y: auto;
+            /* Enables vertical scrolling */
+
+            padding: 20px;
+            /* Adds space inside the scroll area */
+
+            line-height: 1.8;
+            /* Improves readability */
+
+            background: rgba(0, 0, 0, 0.25);
+            /* Adds a dark transparent background */
+
+            border-radius: 15px;
+            /* Rounds the scroll area */
+        }
+
+
+        /* =====================================================
+           TYPE 1 — THIN SCROLLBAR
+           ===================================================== */
+
+        .thin::-webkit-scrollbar {
+            /* Styles the scrollbar in Chrome, Edge and Safari */
+
+            width: 6px;
+            /* Makes the scrollbar very thin */
+        }
+
+
+        .thin::-webkit-scrollbar-track {
+            /* Styles the scrollbar background */
+
+            background: transparent;
+            /* Makes the track invisible */
+        }
+
+
+        .thin::-webkit-scrollbar-thumb {
+            /* Styles the draggable scrollbar */
+
+            background: #64748b;
+            /* Gives the scrollbar a gray color */
+
+            border-radius: 10px;
+            /* Makes the scrollbar rounded */
+        }
+
+
+        /* =====================================================
+           TYPE 2 — COLORFUL SCROLLBAR
+           ===================================================== */
+
+        .colorful::-webkit-scrollbar {
+            /* Styles the scrollbar */
+
+            width: 12px;
+            /* Sets scrollbar width */
+        }
+
+
+        .colorful::-webkit-scrollbar-track {
+            /* Styles scrollbar track */
+
+            background: #1e293b;
+            /* Gives the track a dark background */
+        }
+
+
+        .colorful::-webkit-scrollbar-thumb {
+            /* Styles scrollbar handle */
+
+            background: #f43f5e;
+            /* Makes the scrollbar pink */
+
+            border-radius: 10px;
+            /* Rounds the scrollbar */
+        }
+
+
+        /* =====================================================
+           TYPE 3 — GRADIENT SCROLLBAR
+           ===================================================== */
+
+        .gradient::-webkit-scrollbar {
+            /* Controls scrollbar width */
+
+            width: 12px;
+            /* Makes scrollbar 12px wide */
+        }
+
+
+        .gradient::-webkit-scrollbar-track {
+            /* Controls scrollbar track */
+
+            background: #0f172a;
+            /* Gives track a dark background */
+
+            border-radius: 10px;
+            /* Rounds the track */
+        }
+
+
+        .gradient::-webkit-scrollbar-thumb {
+            /* Controls scrollbar handle */
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #06b6d4,
+                    #6366f1,
+                    #a855f7
+                );
+            /* Creates a cyan-purple gradient */
+
+            border-radius: 10px;
+            /* Makes handle rounded */
+        }
+
+
+        /* =====================================================
+           TYPE 4 — NEON SCROLLBAR
+           ===================================================== */
+
+        .neon::-webkit-scrollbar {
+            /* Controls scrollbar width */
+
+            width: 14px;
+            /* Makes neon scrollbar wider */
+        }
+
+
+        .neon::-webkit-scrollbar-track {
+            /* Controls scrollbar track */
+
+            background: #020617;
+            /* Creates a black track */
+        }
+
+
+        .neon::-webkit-scrollbar-thumb {
+            /* Controls neon scrollbar handle */
+
+            background: #22d3ee;
+            /* Gives the handle a cyan color */
+
+            border-radius: 20px;
+            /* Makes the handle fully rounded */
+
+            border: 3px solid #020617;
+            /* Creates space around the handle */
+
+            box-shadow:
+                0 0 10px #22d3ee,
+                0 0 20px #22d3ee;
+            /* Creates the neon glow */
+        }
+
+
+        /* =====================================================
+           TYPE 5 — DARK SCROLLBAR
+           ===================================================== */
+
+        .dark::-webkit-scrollbar {
+            /* Controls scrollbar width */
+
+            width: 12px;
+            /* Sets scrollbar width */
+        }
+
+
+        .dark::-webkit-scrollbar-track {
+            /* Styles scrollbar track */
+
+            background: #020617;
+            /* Makes track almost black */
+        }
+
+
+        .dark::-webkit-scrollbar-thumb {
+            /* Styles scrollbar handle */
+
+            background: #475569;
+            /* Gives handle a dark gray color */
+
+            border-radius: 8px;
+            /* Rounds the handle */
+        }
+
+
+        .dark::-webkit-scrollbar-thumb:hover {
+            /* Runs when mouse is placed over handle */
+
+            background: #94a3b8;
+            /* Makes handle lighter */
+        }
+
+
+        /* =====================================================
+           TYPE 6 — GLASS SCROLLBAR
+           ===================================================== */
+
+        .glass::-webkit-scrollbar {
+            /* Controls scrollbar width */
+
+            width: 13px;
+            /* Sets scrollbar width */
+        }
+
+
+        .glass::-webkit-scrollbar-track {
+            /* Styles scrollbar track */
+
+            background: rgba(255, 255, 255, 0.05);
+            /* Creates transparent glass track */
+
+            border-radius: 20px;
+            /* Rounds the track */
+        }
+
+
+        .glass::-webkit-scrollbar-thumb {
+            /* Styles scrollbar handle */
+
+            background: rgba(255, 255, 255, 0.35);
+            /* Creates a transparent white handle */
+
+            border: 3px solid transparent;
+            /* Creates transparent spacing */
+
+            background-clip: padding-box;
+            /* Keeps the background inside its padding area */
+
+            border-radius: 20px;
+            /* Creates rounded glass handle */
+        }
+
+
+        /* =====================================================
+           TYPE 7 — MINIMAL SCROLLBAR
+           ===================================================== */
+
+        .minimal::-webkit-scrollbar {
+            /* Controls scrollbar width */
+
+            width: 5px;
+            /* Creates a very small scrollbar */
+        }
+
+
+        .minimal::-webkit-scrollbar-track {
+            /* Styles scrollbar track */
+
+            background: transparent;
+            /* Removes visible track */
+        }
+
+
+        .minimal::-webkit-scrollbar-thumb {
+            /* Styles scrollbar handle */
+
+            background: #94a3b8;
+            /* Gives handle a soft gray color */
+
+            border-radius: 20px;
+            /* Makes it completely rounded */
+        }
+
+
+        /* =====================================================
+           TYPE 8 — ORANGE SCROLLBAR
+           ===================================================== */
+
+        .orange::-webkit-scrollbar {
+            /* Controls scrollbar width */
+
+            width: 12px;
+            /* Sets scrollbar width */
+        }
+
+
+        .orange::-webkit-scrollbar-track {
+            /* Styles scrollbar track */
+
+            background: #431407;
+            /* Creates a dark orange background */
+        }
+
+
+        .orange::-webkit-scrollbar-thumb {
+            /* Styles scrollbar handle */
+
+            background: #f97316;
+            /* Gives handle an orange color */
+
+            border-radius: 10px;
+            /* Rounds the handle */
+        }
+
+
+        /* =====================================================
+           TYPE 9 — PURPLE SCROLLBAR
+           ===================================================== */
+
+        .purple::-webkit-scrollbar {
+            /* Controls scrollbar width */
+
+            width: 12px;
+            /* Sets scrollbar width */
+        }
+
+
+        .purple::-webkit-scrollbar-track {
+            /* Styles scrollbar track */
+
+            background: #2e1065;
+            /* Creates dark purple track */
+        }
+
+
+        .purple::-webkit-scrollbar-thumb {
+            /* Styles scrollbar handle */
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #c084fc,
+                    #7c3aed
+                );
+            /* Creates a purple gradient */
+
+            border-radius: 10px;
+            /* Makes handle rounded */
+        }
+
+
+        /* =====================================================
+           TYPE 10 — HORIZONTAL SCROLLBAR
+           ===================================================== */
+
+        .horizontal-box {
+            /* Creates horizontal scrolling area */
+
+            overflow-x: auto;
+            /* Enables horizontal scrolling */
+
+            white-space: nowrap;
+            /* Prevents text from moving to another line */
+
+            padding: 20px;
+            /* Adds internal space */
+
+            background: rgba(0, 0, 0, 0.25);
+            /* Adds a transparent dark background */
+
+            border-radius: 15px;
+            /* Rounds the container */
+        }
+
+
+        .horizontal-box::-webkit-scrollbar {
+            /* Controls horizontal scrollbar height */
+
+            height: 12px;
+            /* Sets scrollbar height */
+        }
+
+
+        .horizontal-box::-webkit-scrollbar-track {
+            /* Styles horizontal scrollbar track */
+
+            background: #1e293b;
+            /* Gives track a dark color */
+
+            border-radius: 10px;
+            /* Rounds the track */
+        }
+
+
+        .horizontal-box::-webkit-scrollbar-thumb {
+            /* Styles horizontal scrollbar handle */
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #06b6d4,
+                    #8b5cf6
+                );
+            /* Creates horizontal gradient */
+
+            border-radius: 10px;
+            /* Rounds the handle */
+        }
+
+
+        /* =====================================================
+           FIREFOX SUPPORT
+           ===================================================== */
+
+        .firefox-scroll {
+            /* Provides Firefox scrollbar support */
+
+            scrollbar-width: thin;
+            /* Makes Firefox scrollbar thin */
+
+            scrollbar-color: #60a5fa #1e293b;
+            /* First value is handle,
+               second value is track */
+        }
+
+
+        /* =====================================================
+           RESPONSIVE DESIGN
+           ===================================================== */
+
+        @media (max-width: 600px) {
+            /* Runs on small screens */
+
+            body {
+                /* Styles the mobile page */
+
+                padding: 20px 12px;
+                /* Reduces page spacing */
+            }
+
+
+            h1 {
+                /* Styles the mobile heading */
+
+                font-size: 30px;
+                /* Reduces heading size */
+            }
+
+
+            .section {
+                /* Styles mobile sections */
+
+                padding: 18px;
+                /* Reduces section padding */
+            }
+
+
+            .scroll-box {
+                /* Styles mobile scroll areas */
+
+                height: 160px;
+                /* Reduces scroll area height */
+            }
+        }
+
+        body {
+            margin-bottom: 100px;
+        }
+
+    </style>
+    <!-- Ends the CSS section -->
+
+</head>
+<!-- Ends the head section -->
+
+
+<body>
+<!-- Starts the visible webpage -->
+
+
+    <main class="container">
+    <!-- Main container for all content -->
+
+
+        <h1>Custom Scrollbars</h1>
+        <!-- Main page heading -->
+
+
+        <p class="intro">
+            Explore different scrollbar designs created using
+            HTML and CSS.
+        </p>
+        <!-- Description below the heading -->
+
+
+        <!-- =================================================
+             TYPE 1
+             ================================================= -->
+
+        <section class="section">
+
+            <h2>1. Thin Scrollbar</h2>
+            <!-- Section title -->
+
+            <div class="scroll-box thin">
+                <!-- Scrollable box using the thin scrollbar -->
+
+                <p>
+                    This is a thin custom scrollbar.
+                    Scroll down to see the effect.
+                </p>
+
+                <p>
+                    Custom scrollbars can improve the appearance
+                    of modern websites.
+                </p>
+
+                <p>
+                    CSS allows us to change the width, color,
+                    background, border radius, and hover effect.
+                </p>
+
+                <p>
+                    Keep scrolling to test this scrollbar.
+                </p>
+
+                <p>
+                    This example uses a very small scrollbar.
+                </p>
+
+                <p>
+                    End of the thin scrollbar example.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             TYPE 2
+             ================================================= -->
+
+        <section class="section">
+
+            <h2>2. Colorful Scrollbar</h2>
+
+            <div class="scroll-box colorful">
+
+                <p>
+                    This scrollbar uses a bright pink color.
+                </p>
+
+                <p>
+                    The track is dark and the handle is colorful.
+                </p>
+
+                <p>
+                    Scroll down to test the colorful scrollbar.
+                </p>
+
+                <p>
+                    Custom colors can match your website branding.
+                </p>
+
+                <p>
+                    End of colorful scrollbar.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             TYPE 3
+             ================================================= -->
+
+        <section class="section">
+
+            <h2>3. Gradient Scrollbar</h2>
+
+            <div class="scroll-box gradient">
+
+                <p>
+                    This scrollbar uses a cyan,
+                    blue, and purple gradient.
+                </p>
+
+                <p>
+                    Gradients are useful for modern portfolio
+                    and UI designs.
+                </p>
+
+                <p>
+                    Scroll down to see the gradient handle.
+                </p>
+
+                <p>
+                    You can change the gradient colors easily.
+                </p>
+
+                <p>
+                    End of gradient scrollbar.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             TYPE 4
+             ================================================= -->
+
+        <section class="section">
+
+            <h2>4. Neon Scrollbar</h2>
+
+            <div class="scroll-box neon">
+
+                <p>
+                    This scrollbar has a bright neon cyan glow.
+                </p>
+
+                <p>
+                    The box-shadow property creates the glowing effect.
+                </p>
+
+                <p>
+                    Neon scrollbars work well with dark websites.
+                </p>
+
+                <p>
+                    Scroll down to see the glow.
+                </p>
+
+                <p>
+                    End of neon scrollbar.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             TYPE 5
+             ================================================= -->
+
+        <section class="section">
+
+            <h2>5. Dark Scrollbar</h2>
+
+            <div class="scroll-box dark">
+
+                <p>
+                    This is a simple dark scrollbar.
+                </p>
+
+                <p>
+                    Move your mouse over the scrollbar handle.
+                </p>
+
+                <p>
+                    The handle becomes lighter when hovered.
+                </p>
+
+                <p>
+                    This design is suitable for dark websites.
+                </p>
+
+                <p>
+                    End of dark scrollbar.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             TYPE 6
+             ================================================= -->
+
+        <section class="section">
+
+            <h2>6. Glassmorphism Scrollbar</h2>
+
+            <div class="scroll-box glass">
+
+                <p>
+                    This scrollbar uses transparency
+                    for a glass-like appearance.
+                </p>
+
+                <p>
+                    Glassmorphism works well with gradients
+                    and blurred backgrounds.
+                </p>
+
+                <p>
+                    Scroll down to test the glass scrollbar.
+                </p>
+
+                <p>
+                    The transparent handle creates a modern effect.
+                </p>
+
+                <p>
+                    End of glass scrollbar.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             TYPE 7
+             ================================================= -->
+
+        <section class="section">
+
+            <h2>7. Minimal Scrollbar</h2>
+
+            <div class="scroll-box minimal">
+
+                <p>
+                    This is a very minimal scrollbar.
+                </p>
+
+                <p>
+                    The scrollbar is only a few pixels wide.
+                </p>
+
+                <p>
+                    Minimal scrollbars are useful when you
+                    don't want the scrollbar to attract attention.
+                </p>
+
+                <p>
+                    Scroll down to test it.
+                </p>
+
+                <p>
+                    End of minimal scrollbar.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             TYPE 8
+             ================================================= -->
+
+        <section class="section">
+
+            <h2>8. Orange Scrollbar</h2>
+
+            <div class="scroll-box orange">
+
+                <p>
+                    This scrollbar uses a bright orange handle.
+                </p>
+
+                <p>
+                    Orange can be used for energetic
+                    and creative website designs.
+                </p>
+
+                <p>
+                    Scroll down to continue.
+                </p>
+
+                <p>
+                    The dark orange track provides contrast.
+                </p>
+
+                <p>
+                    End of orange scrollbar.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             TYPE 9
+             ================================================= -->
+
+        <section class="section">
+
+            <h2>9. Purple Gradient Scrollbar</h2>
+
+            <div class="scroll-box purple">
+
+                <p>
+                    This scrollbar uses a purple gradient.
+                </p>
+
+                <p>
+                    Purple works well with modern portfolio
+                    and technology websites.
+                </p>
+
+                <p>
+                    Scroll down to see the complete effect.
+                </p>
+
+                <p>
+                    You can replace the colors with your
+                    preferred brand colors.
+                </p>
+
+                <p>
+                    End of purple scrollbar.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             TYPE 10
+             ================================================= -->
+
+        <section class="section">
+
+            <h2>10. Horizontal Scrollbar</h2>
+
+            <div class="horizontal-box">
+
+                This is a horizontal scrolling area.
+                &nbsp;&nbsp;&nbsp;&nbsp;
+                Keep scrolling horizontally →
+                &nbsp;&nbsp;&nbsp;&nbsp;
+                HTML
+                &nbsp;&nbsp;&nbsp;&nbsp;
+                CSS
+                &nbsp;&nbsp;&nbsp;&nbsp;
+                JavaScript
+                &nbsp;&nbsp;&nbsp;&nbsp;
+                Python
+                &nbsp;&nbsp;&nbsp;&nbsp;
+                React
+                &nbsp;&nbsp;&nbsp;&nbsp;
+                Node.js
+                &nbsp;&nbsp;&nbsp;&nbsp;
+                GitHub
+                &nbsp;&nbsp;&nbsp;&nbsp;
+                Web Development
+                &nbsp;&nbsp;&nbsp;&nbsp;
+                Portfolio
+                &nbsp;&nbsp;&nbsp;&nbsp;
+                End →
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             FIREFOX SUPPORT EXAMPLE
+             ================================================= -->
+
+        <section class="section">
+
+            <h2>11. Firefox Compatible Scrollbar</h2>
+
+            <div class="scroll-box firefox-scroll">
+
+                <p>
+                    Firefox uses different scrollbar properties
+                    compared with Chrome and Edge.
+                </p>
+
+                <p>
+                    scrollbar-width controls the scrollbar size.
+                </p>
+
+                <p>
+                    scrollbar-color controls the handle
+                    and track colors.
+                </p>
+
+                <p>
+                    This example uses both Firefox properties.
+                </p>
+
+                <p>
+                    End of Firefox scrollbar example.
+                </p>
+
+            </div>
+
+        </section>
+
+
+    </main>
+    <!-- Ends the main container -->
+
+<!-- Adding the JavaScript functionality -->
+<script>
+    alert("Welcome to the Custom Scrollbar Showcase!"); // Show welcome alert
+    // You can add more JavaScript functionality here if needed
+    alert("Feel free to explore the different scrollbar styles."); // Show additional alert
+    //Adding javascript animations to  make the scrollbars more interactive
+    // For example, you can add a hover effect or a click event to the scrollable areas
+    // Adding event listeners for scroll events to trigger animations or effects    
+</script>
+</body>
+
+
+
+</html>

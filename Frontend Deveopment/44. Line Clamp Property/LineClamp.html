@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<!-- Tells the browser that this document uses HTML5. -->
+
+<html lang="en">
+<!-- Starts the HTML document and sets the language to English. -->
+
+<head>
+<!-- Starts the head section. -->
+
+    <meta charset="UTF-8">
+    <!-- Allows the webpage to display characters correctly. -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Makes the webpage responsive on mobile devices. -->
+
+    <title>CSS Line Clamp Example</title>
+    <!-- Sets the title shown in the browser tab. -->
+
+
+    <style>
+    /* Starts the CSS section. */
+
+
+        * {
+        /* Selects all elements on the webpage. */
+
+            box-sizing: border-box;
+            /* Includes padding and border inside the element's total width. */
+
+        }
+
+
+        body {
+        /* Styles the complete webpage. */
+
+            margin: 0;
+            /* Removes the browser's default margin. */
+
+            min-height: 100vh;
+            /* Makes the body at least the full height of the screen. */
+
+            display: flex;
+            /* Enables Flexbox layout. */
+
+            justify-content: center;
+            /* Centers the card horizontally. */
+
+            align-items: center;
+            /* Centers the card vertically. */
+
+            padding: 20px;
+            /* Adds space around the card. */
+
+            font-family: Arial, sans-serif;
+            /* Sets Arial as the webpage font. */
+
+            background: linear-gradient(
+                135deg,
+                #667eea,
+                #764ba2
+            );
+            /* Creates a diagonal purple gradient background. */
+
+        }
+
+
+        .card {
+        /* Styles the main product card. */
+
+            width: 100%;
+            /* Allows the card to use the available width. */
+
+            max-width: 400px;
+            /* Prevents the card from becoming wider than 400px. */
+
+            background: white;
+            /* Gives the card a white background. */
+
+            padding: 25px;
+            /* Adds space inside the card. */
+
+            border-radius: 18px;
+            /* Rounds the corners of the card. */
+
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            /* Adds a soft shadow around the card. */
+
+        }
+
+
+        h2 {
+        /* Styles the product title. */
+
+            margin-top: 0;
+            /* Removes the default top margin. */
+
+            margin-bottom: 15px;
+            /* Adds space below the title. */
+
+            color: #333;
+            /* Sets the title color to dark gray. */
+
+        }
+
+
+        .description {
+        /* Styles the product description. */
+
+            color: #666;
+            /* Gives the description a gray color. */
+
+            font-size: 16px;
+            /* Sets the description font size. */
+
+            line-height: 1.6;
+            /* Sets the vertical spacing between lines. */
+
+            display: -webkit-box;
+            /* Creates a flexible box required by the WebKit line-clamp method. */
+
+            -webkit-box-orient: vertical;
+            /* Sets the box orientation vertically. */
+
+            -webkit-line-clamp: 3;
+            /* Limits the paragraph to exactly 3 lines. */
+
+            overflow: hidden;
+            /* Hides all text that goes beyond the allowed lines. */
+
+            margin-bottom: 20px;
+            /* Adds space below the description. */
+
+        }
+
+
+        button {
+        /* Styles the Read More button. */
+
+            width: 100%;
+            /* Makes the button occupy the full card width. */
+
+            padding: 12px 20px;
+            /* Adds space inside the button. */
+
+            border: none;
+            /* Removes the default button border. */
+
+            border-radius: 10px;
+            /* Rounds the button corners. */
+
+            background: linear-gradient(
+                135deg,
+                #667eea,
+                #764ba2
+            );
+            /* Gives the button a purple gradient. */
+
+            color: white;
+            /* Makes the button text white. */
+
+            font-size: 16px;
+            /* Sets the button text size. */
+
+            font-weight: bold;
+            /* Makes the button text bold. */
+
+            cursor: pointer;
+            /* Changes the mouse cursor into a pointer. */
+
+            transition: 0.3s;
+            /* Makes hover effects smooth. */
+
+        }
+
+
+        button:hover {
+        /* Applies styles when the mouse moves over the button. */
+
+            transform: translateY(-2px);
+            /* Moves the button slightly upward. */
+
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            /* Adds a shadow while hovering. */
+
+        }
+
+
+    </style>
+    <!-- Ends the CSS section. -->
+
+
+</head>
+<!-- Ends the head section. -->
+
+
+<body>
+<!-- Starts the visible webpage content. -->
+
+
+    <div class="card">
+    <!-- Creates the product card container. -->
+
+
+        <!-- TITLE -->
+        <!-- This comment identifies the product title section. -->
+
+        <h2>
+            Product Title
+        </h2>
+        <!-- Displays the product title. -->
+
+
+        <!-- LINE CLAMP TEXT -->
+        <!-- This comment identifies the text that will be limited to 3 lines. -->
+
+
+        <p class="description">
+            This is a long paragraph used to demonstrate CSS line clamp effect.
+            It will show only 3 lines and hide the rest of the text with ellipsis.
+            Line clamp is very useful in cards, blogs, product descriptions,
+            and UI design where space is limited but text is large.
+            This extra text will not be visible due to line clamp.
+        </p>
+        <!--
+            Creates the product description.
+
+            The CSS line-clamp property limits this paragraph
+            to only 3 visible lines.
+
+            Any additional text is hidden.
+        -->
+
+
+        <!-- BUTTON -->
+        <!-- This comment identifies the button section. -->
+
+
+        <button>
+            Read More
+        </button>
+        <!-- Creates the Read More button. -->
+
+
+    </div>
+    <!-- Ends the product card. -->
+
+
+</body>
+<!-- Ends the body section. -->
+
+
+</html>
+<!-- Ends the HTML document. -->
+

@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<!-- Tells the browser that this document uses HTML5 -->
+
+<html lang="en">
+<!-- Root HTML element.
+     lang="en" tells the browser that the page language is English -->
+
+<head>
+<!-- Starts the head section -->
+
+    <meta charset="UTF-8">
+    <!-- Defines UTF-8 character encoding.
+         Supports letters, numbers, symbols, emojis, etc. -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Makes the webpage responsive on mobile, tablet, and desktop -->
+
+    <title>All Gradients</title>
+    <!-- Text displayed in the browser tab -->
+
+
+    <style>
+    /* Starts the CSS section */
+
+
+    /* =====================================================
+       RESET
+       ===================================================== */
+
+    * {
+        /* * selects ALL HTML elements */
+
+        margin: 0;
+        /* Removes default margin from all elements */
+
+        padding: 0;
+        /* Removes default padding from all elements */
+
+        box-sizing: border-box;
+        /* Makes width and height include padding and border */
+
+        font-family: Arial, sans-serif;
+        /* Sets Arial as the default font */
+    }
+
+
+    /* =====================================================
+       PAGE LAYOUT
+       ===================================================== */
+
+    body {
+        /* Selects the entire webpage body */
+
+        background: #111;
+        /* Sets a very dark background */
+
+        color: #fff;
+        /* Makes the default text color white */
+
+        display: grid;
+        /* Makes the body a CSS Grid container */
+
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        /* Creates responsive columns.
+           
+           repeat() = repeats the column pattern
+           auto-fit = automatically fits as many columns as possible
+           minmax(250px, 1fr) =
+               minimum width = 250px
+               maximum width = 1 fraction of available space */
+
+        gap: 25px;
+        /* Creates 25px space between the boxes */
+
+        padding: 30px;
+        /* Creates 30px space around the page */
+
+        text-align: center;
+        /* Centers text inside the boxes */
+    }
+
+
+    /* =====================================================
+       COMMON BOX
+       ===================================================== */
+
+    .box {
+        /* Common styling for all gradient boxes */
+
+        padding: 20px;
+        /* Adds 20px space inside each box */
+
+        border-radius: 12px;
+        /* Rounds the corners of each box */
+    }
+
+
+    /* =====================================================
+       1. LINEAR GRADIENT
+       ===================================================== */
+
+    .linear {
+        /* Selects the box with class="linear" */
+
+        background: linear-gradient(45deg, red, yellow);
+        /* Creates a linear gradient.
+           
+           45deg = diagonal direction
+           red = starting color
+           yellow = ending color */
+    }
+
+
+    /* =====================================================
+       2. RADIAL GRADIENT
+       ===================================================== */
+
+    .radial {
+        /* Selects the box with class="radial" */
+
+        background: radial-gradient(circle, #00f, #000);
+        /* Creates a radial gradient.
+           
+           circle = circular shape
+           #00f = blue starting color
+           #000 = black ending color
+           
+           The color spreads outward from the center */
+    }
+
+
+    /* =====================================================
+       3. CONIC GRADIENT
+       ===================================================== */
+
+    .conic {
+        /* Selects the box with class="conic" */
+
+        background: conic-gradient(
+            red,
+            yellow,
+            lime,
+            cyan,
+            blue,
+            magenta,
+            red
+        );
+        /* Creates a conic/angular gradient.
+           
+           Colors rotate around a center point,
+           creating a color-wheel effect */
+    }
+
+
+    /* =====================================================
+       4. MULTI-COLOR GRADIENT
+       ===================================================== */
+
+    .multi {
+        /* Selects the box with class="multi" */
+
+        background: linear-gradient(
+            90deg,
+            red,
+            orange,
+            yellow,
+            green,
+            blue
+        );
+        /* Creates a horizontal multi-color gradient.
+           
+           90deg = left-to-right direction
+           Multiple colors are blended together */
+    }
+
+
+    /* =====================================================
+       5. ANIMATED GRADIENT
+       ===================================================== */
+
+    .animated {
+        /* Selects the animated gradient box */
+
+        background: linear-gradient(
+            270deg,
+            red,
+            blue,
+            green
+        );
+        /* Creates the initial gradient */
+
+        background-size: 600% 600%;
+        /* Makes the gradient much larger than the box.
+           
+           This gives the background enough space to move
+           during the animation */
+
+        animation: move 5s infinite;
+        /* Runs the "move" animation.
+           
+           5s = animation duration
+           infinite = repeats forever */
+    }
+
+
+    /* =====================================================
+       ANIMATION
+       ===================================================== */
+
+    @keyframes move {
+        /* Creates an animation called "move" */
+
+        0% {
+            /* Starting point of the animation */
+
+            background-position: 0%;
+            /* Background starts at the first position */
+        }
+
+        100% {
+            /* Ending point of the animation */
+
+            background-position: 100%;
+            /* Background moves to the other position */
+        }
+    }
+
+
+    /* =====================================================
+       6. GRADIENT TEXT
+       ===================================================== */
+
+    .text {
+        /* Selects the gradient text */
+
+        background: linear-gradient(45deg, pink, cyan);
+        /* Creates a pink-to-cyan gradient */
+
+        -webkit-background-clip: text;
+        /* Clips the background to the shape of the text */
+
+        color: transparent;
+        /* Makes the actual text color transparent.
+           This allows the gradient to appear inside the letters */
+
+        font-size: 22px;
+        /* Sets the text size to 22px */
+    }
+
+
+    /* =====================================================
+       7. BORDER GRADIENT - METHOD 1
+       ===================================================== */
+
+    .border1 {
+        /* Selects the first gradient-border box */
+
+        border: 5px solid;
+        /* Creates a 5px solid border.
+           A border is required for border-image to work */
+
+        border-image: linear-gradient(red, yellow) 1;
+        /* Applies a red-to-yellow gradient to the border.
+           
+           The "1" tells the browser how to slice
+           the border image */
+    }
+
+
+    /* =====================================================
+       8. BORDER GRADIENT - WRAPPER METHOD
+       ===================================================== */
+
+    .border2 {
+        /* Selects the outer wrapper */
+
+        padding: 5px;
+        /* Creates a 5px gap between the gradient
+           background and the inner box */
+
+        background: linear-gradient(45deg, red, blue);
+        /* Creates the gradient that looks like a border */
+    }
+
+
+    .border2-inner {
+        /* Selects the inner box */
+
+        background: #222;
+        /* Gives the inside a dark background */
+
+        padding: 15px;
+        /* Adds space inside the inner box */
+    }
+
+
+    /* =====================================================
+       9. GLOW BORDER
+       ===================================================== */
+
+    .glow {
+        /* Selects the glow-border box */
+
+        border: 2px solid transparent;
+        /* Creates a 2px transparent border */
+
+        background:
+            linear-gradient(#222, #222) padding-box,
+            linear-gradient(45deg, cyan, magenta) border-box;
+        /* Uses TWO background layers.
+           
+           First layer:
+           linear-gradient(#222, #222) padding-box
+           = dark background inside the element.
+           
+           Second layer:
+           linear-gradient(45deg, cyan, magenta) border-box
+           = cyan-to-magenta gradient around the border */
+    }
+
+
+    /* =====================================================
+       10. HOVER GRADIENT
+       ===================================================== */
+
+    .hover {
+        /* Selects the hover box */
+
+        background: #333;
+        /* Normal background before the mouse enters */
+
+        transition: 0.5s;
+        /* Makes the background change smoothly
+           over 0.5 seconds */
+    }
+
+
+    .hover:hover {
+        /* :hover activates these styles
+           when the mouse pointer is over the box */
+
+        background: linear-gradient(45deg, red, blue);
+        /* Changes the background to a red-to-blue gradient */
+    }
+
+
+    /* =====================================================
+       11. REPEATING LINEAR GRADIENT
+       ===================================================== */
+
+    .repeating-linear {
+        /* Selects the repeating linear gradient box */
+
+        background: repeating-linear-gradient(
+            45deg,
+            red 0px,
+            red 20px,
+            yellow 20px,
+            yellow 40px
+        );
+        /* Creates a repeating diagonal gradient.
+           
+           red appears from 0px to 20px.
+           yellow appears from 20px to 40px.
+           
+           The pattern then repeats automatically */
+    }
+
+
+    /* =====================================================
+       12. REPEATING RADIAL GRADIENT
+       ===================================================== */
+
+    .repeating-radial {
+        /* Selects the repeating radial gradient box */
+
+        background: repeating-radial-gradient(
+            circle,
+            red 0px,
+            red 15px,
+            yellow 15px,
+            yellow 30px
+        );
+        /* Creates repeating circular rings.
+           
+           Red covers one section.
+           Yellow covers the next section.
+           The pattern repeats outward */
+    }
+
+
+    /* =====================================================
+       13. REPEATING CONIC GRADIENT
+       ===================================================== */
+
+    .repeating-conic {
+        /* Selects the repeating conic gradient box */
+
+        background: repeating-conic-gradient(
+            red 0deg 30deg,
+            yellow 30deg 60deg
+        );
+        /* Creates repeating angular sections.
+           
+           Red occupies 0° to 30°.
+           Yellow occupies 30° to 60°.
+           
+           The pattern repeats around the center */
+    }
+
+
+    /* =====================================================
+       14. GRADIENT OVERLAY
+       ===================================================== */
+
+    .overlay {
+        /* Selects the gradient overlay box */
+
+        background:
+            linear-gradient(
+                rgba(255, 0, 0, 0.5),
+                rgba(0, 0, 255, 0.5)
+            ),
+            url("https://images.unsplash.com/photo-1506744038136-46273834b3fb");
+        /* Creates two background layers.
+           
+           FIRST layer:
+           A semi-transparent red-to-blue gradient.
+           
+           SECOND layer:
+           The image.
+           
+           The gradient is placed above the image,
+           creating a color overlay effect */
+
+        background-size: cover;
+        /* Makes the image cover the entire box */
+
+        background-position: center;
+        /* Keeps the image centered */
+    }
+
+
+    /* =====================================================
+       15. GRADIENT WITH COLOR STOPS
+       ===================================================== */
+
+    .stops {
+        /* Selects the color-stop gradient box */
+
+        background: linear-gradient(
+            90deg,
+            red 0%,
+            yellow 30%,
+            green 60%,
+            blue 100%
+        );
+        /* Creates a gradient with exact color positions.
+           
+           red starts at 0%.
+           yellow appears at 30%.
+           green appears at 60%.
+           blue ends at 100%.
+           
+           Color stops allow precise control over
+           where each color appears */
+    }
+
+
+    /* =====================================================
+       16. TRANSPARENT GRADIENT
+       ===================================================== */
+
+    .transparent-gradient {
+        /* Selects the transparent gradient box */
+
+        background: linear-gradient(
+            90deg,
+            rgba(255, 0, 0, 0),
+            rgba(255, 0, 0, 1)
+        );
+        /* Creates a transparent-to-solid-red gradient.
+           
+           rgba(..., 0) = completely transparent.
+           rgba(..., 1) = completely visible.
+           
+           This is useful for overlays and fade effects */
+    }
+
+
+    /* =====================================================
+       TITLE STYLE
+       ===================================================== */
+
+    h3 {
+        /* Selects all h3 headings */
+
+        margin-bottom: 10px;
+        /* Adds 10px space below each heading */
+    }
+
+
+    </style>
+    <!-- Ends the CSS section -->
+
+</head>
+<!-- Ends the head section -->
+
+
+<body>
+<!-- Starts the visible webpage content -->
+
+
+    <!-- =================================================
+         1. LINEAR GRADIENT
+         ================================================= -->
+
+    <div class="box linear">
+        <!-- Creates a box.
+             "box" gives common styling.
+             "linear" gives the linear gradient -->
+
+        <h3>Linear Gradient</h3>
+        <!-- Displays the title -->
+    </div>
+
+
+    <!-- =================================================
+         2. RADIAL GRADIENT
+         ================================================= -->
+
+    <div class="box radial">
+        <!-- Creates a radial gradient box -->
+
+        <h3>Radial Gradient</h3>
+        <!-- Displays the title -->
+    </div>
+
+
+    <!-- =================================================
+         3. CONIC GRADIENT
+         ================================================= -->
+
+    <div class="box conic">
+        <!-- Creates a conic gradient box -->
+
+        <h3>Conic Gradient</h3>
+        <!-- Displays the title -->
+    </div>
+
+
+    <!-- =================================================
+         4. MULTI-COLOR GRADIENT
+         ================================================= -->
+
+    <div class="box multi">
+        <!-- Creates a multi-color gradient box -->
+
+        <h3>Multi Color</h3>
+        <!-- Displays the title -->
+    </div>
+
+
+    <!-- =================================================
+         5. ANIMATED GRADIENT
+         ================================================= -->
+
+    <div class="box animated">
+        <!-- Creates an animated gradient box -->
+
+        <h3>Animated Gradient</h3>
+        <!-- Displays the title -->
+    </div>
+
+
+    <!-- =================================================
+         6. GRADIENT TEXT
+         ================================================= -->
+
+    <div class="box">
+        <!-- Creates a normal box -->
+
+        <h3 class="text">Gradient Text</h3>
+        <!-- The "text" class applies the gradient
+             inside the letters -->
+    </div>
+
+
+    <!-- =================================================
+         7. BORDER IMAGE GRADIENT
+         ================================================= -->
+
+    <div class="box border1">
+        <!-- Creates a box with gradient border -->
+
+        <h3>Border Image</h3>
+        <!-- Displays the title -->
+    </div>
+
+
+    <!-- =================================================
+         8. WRAPPER BORDER GRADIENT
+         ================================================= -->
+
+    <div class="box border2">
+        <!-- Outer box contains the gradient -->
+
+        <div class="border2-inner">
+            <!-- Inner box covers the center,
+                 leaving the gradient visible around it -->
+
+            <h3>Wrapper Border</h3>
+            <!-- Displays the title -->
+
+        </div>
+    </div>
+
+
+    <!-- =================================================
+         9. GLOW BORDER
+         ================================================= -->
+
+    <div class="box glow">
+        <!-- Creates a box with a gradient border -->
+
+        <h3>Glow Border</h3>
+        <!-- Displays the title -->
+    </div>
+
+
+    <!-- =================================================
+         10. HOVER GRADIENT
+         ================================================= -->
+
+    <div class="box hover">
+        <!-- Creates a box whose background changes
+             when the mouse moves over it -->
+
+        <h3>Hover Gradient</h3>
+        <!-- Displays the title -->
+    </div>
+
+
+    <!-- =================================================
+         11. REPEATING LINEAR GRADIENT
+         ================================================= -->
+
+    <div class="box repeating-linear">
+        <!-- Creates a repeating linear gradient -->
+
+        <h3>Repeating Linear</h3>
+        <!-- Displays the title -->
+    </div>
+
+
+    <!-- =================================================
+         12. REPEATING RADIAL GRADIENT
+         ================================================= -->
+
+    <div class="box repeating-radial">
+        <!-- Creates a repeating radial gradient -->
+
+        <h3>Repeating Radial</h3>
+        <!-- Displays the title -->
+    </div>
+
+
+    <!-- =================================================
+         13. REPEATING CONIC GRADIENT
+         ================================================= -->
+
+    <div class="box repeating-conic">
+        <!-- Creates a repeating conic gradient -->
+
+        <h3>Repeating Conic</h3>
+        <!-- Displays the title -->
+    </div>
+
+
+    <!-- =================================================
+         14. GRADIENT OVERLAY
+         ================================================= -->
+
+    <div class="box overlay">
+        <!-- Creates a box with an image and
+             a gradient placed over the image -->
+
+        <h3>Gradient Overlay</h3>
+        <!-- Displays the title -->
+    </div>
+
+
+    <!-- =================================================
+         15. COLOR STOPS
+         ================================================= -->
+
+    <div class="box stops">
+        <!-- Creates a gradient using specific
+             percentage positions -->
+
+        <h3>Color Stops</h3>
+        <!-- Displays the title -->
+    </div>
+
+
+    <!-- =================================================
+         16. TRANSPARENT GRADIENT
+         ================================================= -->
+
+    <div class="box transparent-gradient">
+        <!-- Creates a transparent-to-solid gradient -->
+
+        <h3>Transparent Gradient</h3>
+        <!-- Displays the title -->
+    </div>
+
+
+</body>
+<!-- Ends the body -->
+
+</html>
+<!-- Ends the HTML document -->

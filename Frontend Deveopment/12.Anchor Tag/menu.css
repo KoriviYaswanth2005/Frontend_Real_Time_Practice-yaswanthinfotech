@@ -1,0 +1,124 @@
+/* 
+   This is a CSS comment.
+
+   CSS is used to DESIGN
+   our HTML webpage.
+*/
+
+
+body {
+    /* Selects the complete webpage */
+
+    font-family: Arial;
+    /* Changes the text style to Arial */
+
+    background-color: lightgray;
+    /* Makes the webpage background light gray */
+
+    padding: 50px;
+    /* Creates 50px space around the card */
+}
+
+
+/* 
+   .card means:
+
+   Find the HTML element
+   whose class is "card"
+*/
+
+.card {
+
+    width: 300px;
+    /* Makes the card 300px wide */
+
+    background-color: white;
+    /* Makes the card background white */
+
+    padding: 15px;
+    /* Creates 15px space inside the card */
+
+    border-radius: 10px;
+    /* Makes the card corners rounded */
+
+    box-shadow: 0 0 10px gray;
+    /* Adds a shadow around the card */
+}
+
+
+/*
+   Selects the image
+   inside the card
+*/
+
+.card img {
+
+    width: 100%;
+    /* Makes the image take the full card width */
+
+    height: 200px;
+    /* Makes the image 200px tall */
+
+    object-fit: cover;
+    /* Makes the image fit nicely */
+
+    border-radius: 10px;
+    /* Makes the image corners rounded */
+}
+
+
+/*
+   Selects the h2
+   inside the card
+*/
+
+.card h2 {
+
+    margin: 10px 0;
+    /* Adds space above and below the heading */
+}
+
+
+/*
+   Selects all paragraphs
+   inside the card
+*/
+
+.card p {
+
+    color: gray;
+    /* Makes paragraph text gray */
+
+    margin: 8px 0;
+    /* Adds space above and below each paragraph */
+}
+
+
+/*
+   Selects the button
+   inside the card
+*/
+
+.card button {
+
+    width: 100%;
+    /* Makes the button full card width */
+
+    padding: 12px;
+    /* Makes the button bigger */
+
+    background-color: orange;
+    /* Makes the button orange */
+
+    color: white;
+    /* Makes button text white */
+
+    border: none;
+    /* Removes the button border */
+
+    border-radius: 8px;
+    /* Makes button corners rounded */
+
+    cursor: pointer;
+    /* Changes mouse cursor to a hand */
+}

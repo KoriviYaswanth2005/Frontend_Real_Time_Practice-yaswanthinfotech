@@ -1,0 +1,170 @@
+<!-- This HTML document demonstrates the use of CSS clip-path to create various shapes. The shapes include a circle, triangle, diamond, and hexagon, each styled with different background colors and centered text. The layout is responsive and adjusts for smaller screens. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <!-- Defines the character encoding -->
+    <meta charset="UTF-8">
+
+    <!-- Makes the webpage responsive on mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Title displayed on the browser tab -->
+    <title>CSS Clip Path Example</title>
+
+    <style>
+
+        /* Removes the default margin from the webpage */
+        body {
+            margin: 0;
+
+            /* Sets the font */
+            font-family: Arial, sans-serif;
+
+            /* Sets the background color */
+            background-color: #f2f2f2;
+        }
+
+        /* Main heading */
+        h1 {
+            text-align: center;
+            /* Places the heading in the center */
+
+            margin-top: 30px;
+            /* Adds space above the heading */
+        }
+
+        /* Main container */
+        .container {
+            display: flex;
+            /* Places the shapes in a row */
+
+            justify-content: center;
+            /* Centers the shapes horizontally */
+
+            gap: 30px;
+            /* Adds space between shapes */
+
+            margin-top: 40px;
+            /* Adds space above the shapes */
+
+            flex-wrap: wrap;
+            /* Moves shapes to the next line on small screens */
+        }
+
+        /* Common style for all shapes */
+        .shape {
+            width: 200px;
+            /* Sets the width */
+
+            height: 200px;
+            /* Sets the height */
+
+            display: flex;
+            /* Enables flexbox */
+
+            justify-content: center;
+            /* Centers text horizontally */
+
+            align-items: center;
+            /* Centers text vertically */
+
+            color: white;
+            /* Makes the text white */
+
+            font-size: 20px;
+            /* Sets the text size */
+
+            font-weight: bold;
+            /* Makes the text bold */
+        }
+
+        /* Circle shape */
+        .circle {
+            background-color: tomato;
+            /* Sets the background color */
+
+            clip-path: circle(50%);
+            /* Clips the square into a circle */
+        }
+
+        /* Triangle shape */
+        .triangle {
+            background-color: royalblue;
+            /* Sets the background color */
+
+            clip-path: polygon(
+                50% 0%,
+                100% 100%,
+                0% 100%
+            );
+            /* Creates a triangle using three points */
+        }
+
+        /* Diamond shape */
+        .diamond {
+            background-color: seagreen;
+            /* Sets the background color */
+
+            clip-path: polygon(
+                50% 0%,
+                100% 50%,
+                50% 100%,
+                0% 50%
+            );
+            /* Creates a diamond using four points */
+        }
+
+        /* Hexagon shape */
+        .hexagon {
+            background-color: purple;
+            /* Sets the background color */
+
+            clip-path: polygon(
+                25% 0%,
+                75% 0%,
+                100% 50%,
+                75% 100%,
+                25% 100%,
+                0% 50%
+            );
+            /* Creates a six-sided hexagon */
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Main heading -->
+    <h1>CSS Clip Path Shapes</h1>
+
+    <!-- Container holding all shapes -->
+    <div class="container">
+
+        <!-- Circle -->
+        <div class="shape circle">
+            Circle
+        </div>
+
+        <!-- Triangle -->
+        <div class="shape triangle">
+            Triangle
+        </div>
+
+        <!-- Diamond -->
+        <div class="shape diamond">
+            Diamond
+        </div>
+
+        <!-- Hexagon -->
+        <div class="shape hexagon">
+            Hexagon
+        </div>
+
+    </div>
+
+</body>
+</html>
+<!-- This HTML document demonstrates the use of CSS clip-path to create various shapes. The shapes include a circle, triangle, diamond, and hexagon, each styled with different background colors and centered text. The layout is responsive and adjusts for smaller screens. -->

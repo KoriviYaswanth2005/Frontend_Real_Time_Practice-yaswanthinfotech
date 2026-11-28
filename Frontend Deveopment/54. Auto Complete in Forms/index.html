@@ -1,0 +1,820 @@
+
+<!DOCTYPE html>
+<!-- Tells the browser that this document uses HTML5. -->
+
+<html lang="en">
+<!-- Starts the HTML document and sets the language to English. -->
+
+
+<head>
+<!-- Starts the head section. -->
+
+
+    <meta charset="UTF-8">
+    <!-- Allows the webpage to display characters correctly. -->
+
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Makes the webpage responsive on mobile and desktop devices. -->
+
+
+    <title>HTML Form Autocomplete</title>
+    <!-- Sets the title displayed in the browser tab. -->
+
+
+    <style>
+    /* ========================================================= */
+    /*                       CSS SECTION                        */
+    /* ========================================================= */
+
+
+        * {
+        /* Selects every element on the webpage. */
+
+            box-sizing: border-box;
+            /* Includes padding and border inside the element's total size. */
+
+        }
+
+
+        body {
+        /* Styles the complete webpage. */
+
+            margin: 0;
+            /* Removes the browser's default margin. */
+
+            padding: 40px 20px;
+            /* Adds space around the webpage. */
+
+            font-family: Arial, sans-serif;
+            /* Sets the main font of the webpage. */
+
+            background: linear-gradient(
+                135deg,
+                #667eea,
+                #764ba2
+            );
+            /* Creates a diagonal purple gradient background. */
+
+            min-height: 100vh;
+            /* Makes the body at least the full height of the screen. */
+
+        }
+
+
+        .container {
+        /* Creates the main form container. */
+
+            max-width: 800px;
+            /* Prevents the form from becoming too wide. */
+
+            margin: auto;
+            /* Centers the form horizontally. */
+
+            padding: 35px;
+            /* Adds space inside the container. */
+
+            background: white;
+            /* Gives the form a white background. */
+
+            border-radius: 20px;
+            /* Rounds the container corners. */
+
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            /* Adds a soft shadow around the container. */
+
+        }
+
+
+        h1 {
+        /* Styles the main heading. */
+
+            text-align: center;
+            /* Centers the heading. */
+
+            color: #333;
+            /* Sets the heading color. */
+
+            margin-top: 0;
+            /* Removes the default top margin. */
+
+        }
+
+
+        .description {
+        /* Styles the description below the heading. */
+
+            text-align: center;
+            /* Centers the description. */
+
+            color: #666;
+            /* Sets the description color. */
+
+            margin-bottom: 30px;
+            /* Adds space below the description. */
+
+        }
+
+
+        fieldset {
+        /* Styles the fieldset groups. */
+
+            border: 2px solid #667eea;
+            /* Creates a purple border around the fieldset. */
+
+            border-radius: 15px;
+            /* Rounds the fieldset corners. */
+
+            padding: 25px;
+            /* Adds space inside the fieldset. */
+
+            margin-bottom: 25px;
+            /* Adds space below each fieldset. */
+
+            background: #fafbff;
+            /* Gives the fieldset a very light background. */
+
+        }
+
+
+        legend {
+        /* Styles the fieldset legend. */
+
+            padding: 8px 18px;
+            /* Adds space around the legend text. */
+
+            background: linear-gradient(
+                135deg,
+                #667eea,
+                #764ba2
+            );
+            /* Gives the legend a gradient background. */
+
+            color: white;
+            /* Makes the legend text white. */
+
+            font-weight: bold;
+            /* Makes the legend text bold. */
+
+            border-radius: 20px;
+            /* Creates rounded pill-shaped corners. */
+
+        }
+
+
+        .form-group {
+        /* Creates spacing around each form field. */
+
+            margin-bottom: 20px;
+            /* Adds space below each field. */
+
+        }
+
+
+        label {
+        /* Styles all labels. */
+
+            display: block;
+            /* Places the label on its own line. */
+
+            margin-bottom: 8px;
+            /* Adds space between label and input. */
+
+            font-weight: bold;
+            /* Makes the label text bold. */
+
+            color: #333;
+            /* Sets the label color. */
+
+        }
+
+
+        input,
+        select {
+        /* Selects input and select elements. */
+
+            width: 100%;
+            /* Makes the fields use the complete available width. */
+
+            padding: 13px 15px;
+            /* Adds space inside the fields. */
+
+            border: 2px solid #ddd;
+            /* Creates a light-gray border. */
+
+            border-radius: 10px;
+            /* Rounds the input corners. */
+
+            font-size: 16px;
+            /* Sets the input text size. */
+
+            outline: none;
+            /* Removes the browser's default outline. */
+
+            transition: 0.3s;
+            /* Makes focus effects smooth. */
+
+        }
+
+
+        input:focus,
+        select:focus {
+        /* Applies styles when an input is selected. */
+
+            border-color: #667eea;
+            /* Changes the border color to purple. */
+
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.12);
+            /* Adds a soft purple glow around the field. */
+
+        }
+
+
+        .two-column {
+        /* Creates a two-column layout. */
+
+            display: grid;
+            /* Enables CSS Grid. */
+
+            grid-template-columns: 1fr 1fr;
+            /* Creates two equal-width columns. */
+
+            gap: 20px;
+            /* Adds space between the columns. */
+
+        }
+
+
+        .hint {
+        /* Styles the small explanation text. */
+
+            display: block;
+            /* Places the hint on its own line. */
+
+            margin-top: 6px;
+            /* Adds space above the hint. */
+
+            font-size: 13px;
+            /* Makes the hint text smaller. */
+
+            color: #777;
+            /* Gives the hint a gray color. */
+
+        }
+
+
+        button {
+        /* Styles the submit button. */
+
+            width: 100%;
+            /* Makes the button use the full available width. */
+
+            padding: 14px;
+            /* Adds space inside the button. */
+
+            border: none;
+            /* Removes the default button border. */
+
+            border-radius: 10px;
+            /* Rounds the button corners. */
+
+            background: linear-gradient(
+                135deg,
+                #667eea,
+                #764ba2
+            );
+            /* Gives the button a gradient background. */
+
+            color: white;
+            /* Makes the button text white. */
+
+            font-size: 16px;
+            /* Sets the button text size. */
+
+            font-weight: bold;
+            /* Makes the button text bold. */
+
+            cursor: pointer;
+            /* Changes the cursor to a pointer. */
+
+            transition: 0.3s;
+            /* Makes hover animation smooth. */
+
+        }
+
+
+        button:hover {
+        /* Applies when the mouse moves over the button. */
+
+            transform: translateY(-2px);
+            /* Moves the button slightly upward. */
+
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            /* Adds a shadow when hovering. */
+
+        }
+
+
+        @media (max-width: 600px) {
+        /* Starts responsive styling for small screens. */
+
+            .container {
+            /* Selects the main form container. */
+
+                padding: 20px;
+                /* Reduces the container padding on mobile. */
+
+            }
+
+
+            .two-column {
+            /* Selects the two-column layout. */
+
+                grid-template-columns: 1fr;
+                /* Changes two columns into one column. */
+
+            }
+
+        }
+
+
+    </style>
+    <!-- Ends the CSS section. -->
+
+
+</head>
+<!-- Ends the head section. -->
+
+
+<body>
+<!-- Starts the visible webpage content. -->
+
+
+    <div class="container">
+    <!-- Creates the main form card. -->
+
+
+        <h1>
+            📝 Customer Registration
+        </h1>
+        <!-- Displays the main heading. -->
+
+
+        <p class="description">
+            HTML Autocomplete Form Examples
+        </p>
+        <!-- Displays a short description. -->
+
+
+        <form
+            action="#"
+            method="post"
+            autocomplete="on"
+        >
+        <!--
+            Starts the form.
+
+            action="#":
+            Specifies where the submitted data will be sent.
+
+            method="post":
+            Sends form data using POST.
+
+            autocomplete="on":
+            Allows the browser to suggest previously entered
+            information for the form fields.
+        -->
+
+
+            <fieldset>
+            <!-- Groups personal information fields together. -->
+
+
+                <legend>
+                    👤 Personal Information
+                </legend>
+                <!-- Creates the title for the fieldset. -->
+
+
+                <div class="two-column">
+                <!-- Creates two columns for the fields. -->
+
+
+                    <div class="form-group">
+                    <!-- Creates the first-name field container. -->
+
+
+                        <label for="firstName">
+                            First Name
+                        </label>
+                        <!-- Creates a label connected to the first-name input. -->
+
+
+                        <input
+                            type="text"
+                            id="firstName"
+                            name="firstName"
+                            autocomplete="given-name"
+                            placeholder="Enter your first name"
+                            required
+                        >
+                        <!--
+                            type="text":
+                            Creates a normal text input.
+
+                            id="firstName":
+                            Gives the input a unique ID.
+
+                            name="firstName":
+                            Identifies the submitted field.
+
+                            autocomplete="given-name":
+                            Tells the browser that this field contains
+                            the user's first/given name.
+
+                            placeholder:
+                            Displays temporary hint text.
+
+                            required:
+                            Makes the field compulsory.
+                        -->
+
+
+                    </div>
+                    <!-- Ends the first-name field. -->
+
+
+                    <div class="form-group">
+                    <!-- Creates the last-name field container. -->
+
+
+                        <label for="lastName">
+                            Last Name
+                        </label>
+                        <!-- Creates a label connected to the last-name input. -->
+
+
+                        <input
+                            type="text"
+                            id="lastName"
+                            name="lastName"
+                            autocomplete="family-name"
+                            placeholder="Enter your last name"
+                            required
+                        >
+                        <!--
+                            autocomplete="family-name":
+                            Tells the browser that this field contains
+                            the user's family/last name.
+                        -->
+
+
+                    </div>
+                    <!-- Ends the last-name field. -->
+
+
+                </div>
+                <!-- Ends the two-column layout. -->
+
+
+                <div class="form-group">
+                <!-- Creates the email field container. -->
+
+
+                    <label for="email">
+                        Email Address
+                    </label>
+                    <!-- Creates the email label. -->
+
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        autocomplete="email"
+                        placeholder="example@gmail.com"
+                        required
+                    >
+                    <!--
+                        type="email":
+                        Creates an email input.
+
+                        autocomplete="email":
+                        Tells the browser that this field expects
+                        an email address.
+                    -->
+
+
+                </div>
+                <!-- Ends the email field. -->
+
+
+                <div class="form-group">
+                <!-- Creates the phone field container. -->
+
+
+                    <label for="phone">
+                        Phone Number
+                    </label>
+                    <!-- Creates the phone label. -->
+
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        autocomplete="tel"
+                        placeholder="+91 9876543210"
+                    >
+                    <!--
+                        type="tel":
+                        Creates a telephone input.
+
+                        autocomplete="tel":
+                        Tells the browser that this field expects
+                        a telephone number.
+                    -->
+
+
+                </div>
+                <!-- Ends the phone field. -->
+
+
+            </fieldset>
+            <!-- Ends the Personal Information fieldset. -->
+
+
+            <fieldset>
+            <!-- Groups address information together. -->
+
+
+                <legend>
+                    🏠 Address Information
+                </legend>
+                <!-- Creates the Address Information title. -->
+
+
+                <div class="form-group">
+                <!-- Creates the address field container. -->
+
+
+                    <label for="address">
+                        Street Address
+                    </label>
+                    <!-- Creates the street address label. -->
+
+
+                    <input
+                        type="text"
+                        id="address"
+                        name="address"
+                        autocomplete="street-address"
+                        placeholder="Enter your complete address"
+                    >
+                    <!--
+                        autocomplete="street-address":
+                        Tells the browser that the field contains
+                        a street address.
+                    -->
+
+
+                </div>
+                <!-- Ends the street address field. -->
+
+
+                <div class="two-column">
+                <!-- Creates two columns for city and PIN. -->
+
+
+                    <div class="form-group">
+                    <!-- Creates the city field container. -->
+
+
+                        <label for="city">
+                            City
+                        </label>
+                        <!-- Creates the city label. -->
+
+
+                        <input
+                            type="text"
+                            id="city"
+                            name="city"
+                            autocomplete="address-level2"
+                            placeholder="Enter city"
+                        >
+                        <!--
+                            autocomplete="address-level2":
+                            Identifies this field as the city/locality.
+                        -->
+
+
+                    </div>
+                    <!-- Ends the city field. -->
+
+
+                    <div class="form-group">
+                    <!-- Creates the PIN-code field container. -->
+
+
+                        <label for="pincode">
+                            PIN Code
+                        </label>
+                        <!-- Creates the PIN-code label. -->
+
+
+                        <input
+                            type="text"
+                            id="pincode"
+                            name="pincode"
+                            autocomplete="postal-code"
+                            inputmode="numeric"
+                            pattern="[0-9]{6}"
+                            maxlength="6"
+                            placeholder="Enter 6-digit PIN"
+                        >
+                        <!--
+                            autocomplete="postal-code":
+                            Tells the browser that this field expects
+                            a postal or ZIP code.
+
+                            inputmode="numeric":
+                            Suggests a numeric keyboard on mobile.
+
+                            pattern="[0-9]{6}":
+                            Allows exactly six digits.
+
+                            maxlength="6":
+                            Limits the input to six characters.
+                        -->
+
+
+                    </div>
+                    <!-- Ends the PIN-code field. -->
+
+
+                </div>
+                <!-- Ends the two-column layout. -->
+
+
+                <div class="form-group">
+                <!-- Creates the country field container. -->
+
+
+                    <label for="country">
+                        Country
+                    </label>
+                    <!-- Creates the country label. -->
+
+
+                    <input
+                        type="text"
+                        id="country"
+                        name="country"
+                        autocomplete="country-name"
+                        placeholder="Enter country"
+                    >
+                    <!--
+                        autocomplete="country-name":
+                        Tells the browser that this field contains
+                        the country name.
+                    -->
+
+
+                </div>
+                <!-- Ends the country field. -->
+
+
+            </fieldset>
+            <!-- Ends the Address Information fieldset. -->
+
+
+            <fieldset>
+            <!-- Groups account information together. -->
+
+
+                <legend>
+                    🔐 Account Information
+                </legend>
+                <!-- Creates the Account Information title. -->
+
+
+                <div class="form-group">
+                <!-- Creates the username field container. -->
+
+
+                    <label for="username">
+                        Username
+                    </label>
+                    <!-- Creates the username label. -->
+
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        autocomplete="username"
+                        placeholder="Enter username"
+                    >
+                    <!--
+                        autocomplete="username":
+                        Tells the browser that this field contains
+                        a username.
+                    -->
+
+
+                </div>
+                <!-- Ends the username field. -->
+
+
+                <div class="two-column">
+                <!-- Creates two columns for password fields. -->
+
+
+                    <div class="form-group">
+                    <!-- Creates the password field container. -->
+
+
+                        <label for="password">
+                            Password
+                        </label>
+                        <!-- Creates the password label. -->
+
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            autocomplete="new-password"
+                            placeholder="Create a password"
+                        >
+                        <!--
+                            type="password":
+                            Hides the entered characters.
+
+                            autocomplete="new-password":
+                            Tells the browser that this is a new
+                            password being created.
+                        -->
+
+
+                    </div>
+                    <!-- Ends the password field. -->
+
+
+                    <div class="form-group">
+                    <!-- Creates the confirm-password field. -->
+
+
+                        <label for="confirmPassword">
+                            Confirm Password
+                        </label>
+                        <!-- Creates the confirmation label. -->
+
+
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            name="confirmPassword"
+                            autocomplete="new-password"
+                            placeholder="Confirm password"
+                        >
+                        <!--
+                            autocomplete="new-password":
+                            Allows password managers to treat this
+                            as a new-password field.
+                        -->
+
+
+                    </div>
+                    <!-- Ends the confirmation field. -->
+
+
+                </div>
+                <!-- Ends the password columns. -->
+
+
+            </fieldset>
+            <!-- Ends the Account Information fieldset. -->
+
+
+            <button type="submit">
+                🚀 Submit Registration
+            </button>
+            <!-- Creates the form submission button. -->
+
+
+        </form>
+        <!-- Ends the HTML form. -->
+
+
+    </div>
+    <!-- Ends the main container. -->
+
+
+</body>
+<!-- Ends the body section. -->
+
+
+</html>
+<!-- Ends the HTML document. -->
